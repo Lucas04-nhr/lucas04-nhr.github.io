@@ -128,6 +128,14 @@ export default defineThemeConfig({
       navbar: enNavbar,
       collections: enCollections,
 
+      /**
+       * Tools collection 的侧边栏只匹配 `/tool/` 前缀，而网络工具的 permalink 使用 `/tools/`。
+       * 这里为 `/tools/` 复用同一份根据 `docs/tools/` 自动生成的侧边栏，保持现有链接不变。
+       */
+      sidebar: {
+        "/tools/": { items: "auto", prefix: "/tools/" },
+      },
+
       // notFound: {
       //   code: "",
       // },

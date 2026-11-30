@@ -278,11 +278,11 @@ importers:
         specifier: 2.0.0-rc.33
         version: 2.0.0-rc.33(@vue/compiler-sfc@3.5.46)(@vuepress/bundler-vite@2.0.0-rc.33(@types/node@26.6.11)(@vue/compiler-sfc@3.5.46)(supports-color@7.2.0)(typescript@5.9.3))(rolldown@1.2.16)(supports-color@7.2.0)(typescript@5.9.3)(vite@8.4.0(@types/node@26.6.11))(vue@3.5.46(typescript@5.9.3))
       vuepress-plugin-md-power:
-        specifier: 1.0.0-rc.219
-        version: 1.0.0-rc.219(@types/markdown-it@14.2.0)(@vuepress/bundler-vite@2.0.0-rc.33(@types/node@26.6.11)(@vue/compiler-sfc@3.5.46)(supports-color@7.2.0)(typescript@5.9.3))(artplayer@5.4.0)(dashjs@5.3.0(@svta/cml-cta@1.0.9(@svta/cml-structured-field-values@1.1.6(@svta/cml-utils@1.6.1))(@svta/cml-utils@1.6.1))(@svta/cml-structured-field-values@1.1.6(@svta/cml-utils@1.6.1))(@svta/cml-utils@1.6.1))(hls.js@1.7.4)(markdown-it@14.3.3)(mpegts.js@1.8.2)(pyodide@314.0.8)(typescript@5.9.3)(vite@8.4.0(@types/node@26.6.11))(vuepress@2.0.0-rc.33(@vue/compiler-sfc@3.5.46)(@vuepress/bundler-vite@2.0.0-rc.33(@types/node@26.6.11)(@vue/compiler-sfc@3.5.46)(supports-color@7.2.0)(typescript@5.9.3))(rolldown@1.2.16)(supports-color@7.2.0)(typescript@5.9.3)(vite@8.4.0(@types/node@26.6.11))(vue@3.5.46(typescript@5.9.3)))
+        specifier: 1.0.0-rc.220
+        version: 1.0.0-rc.220(@types/markdown-it@14.2.0)(@vuepress/bundler-vite@2.0.0-rc.33(@types/node@26.6.11)(@vue/compiler-sfc@3.5.46)(supports-color@7.2.0)(typescript@5.9.3))(artplayer@5.4.0)(dashjs@5.3.0(@svta/cml-cta@1.0.9(@svta/cml-structured-field-values@1.1.6(@svta/cml-utils@1.6.1))(@svta/cml-utils@1.6.1))(@svta/cml-structured-field-values@1.1.6(@svta/cml-utils@1.6.1))(@svta/cml-utils@1.6.1))(hls.js@1.7.4)(markdown-it@14.3.3)(mpegts.js@1.8.2)(pyodide@314.0.8)(typescript@5.9.3)(vite@8.4.0(@types/node@26.6.11))(vuepress@2.0.0-rc.33(@vue/compiler-sfc@3.5.46)(@vuepress/bundler-vite@2.0.0-rc.33(@types/node@26.6.11)(@vue/compiler-sfc@3.5.46)(supports-color@7.2.0)(typescript@5.9.3))(rolldown@1.2.16)(supports-color@7.2.0)(typescript@5.9.3)(vite@8.4.0(@types/node@26.6.11))(vue@3.5.46(typescript@5.9.3)))
       vuepress-theme-plume:
-        specifier: 1.0.0-rc.219
-        version: 1.0.0-rc.219(a38f42c7caddbc673a133648ff92ff0e)
+        specifier: 1.0.0-rc.220
+        version: 1.0.0-rc.220(a38f42c7caddbc673a133648ff92ff0e)
 
 packages:
 
@@ -940,15 +940,6 @@ packages:
       markdown-it:
         optional: true
 
-  '@mdit/plugin-mark@2.2.0':
-    resolution: {integrity: sha512-c9W5B7I1B+2GbZ54D0s92Zd+WpLA3j1o9J2cmQgFXit56zlCtafsoBiX+vouF+UgBMP2xI7g7uh9KwK3HT5hOg==}
-    engines: {node: '>=22'}
-    peerDependencies:
-      markdown-it: ^15.0.3
-    peerDependenciesMeta:
-      markdown-it:
-        optional: true
-
   '@mdit/plugin-mathjax-slim@2.1.1':
     resolution: {integrity: sha512-1QpK8t3rhtqpwhVQLeFAQdW9hUPzlYJSn8H+GzN7MtWxM8UTGzdhHQseWL5Bpb74YhNZKJgkRdQVo+oXlkwK8w==}
     engines: {node: '>=22'}
@@ -1507,15 +1498,15 @@ packages:
   '@vue/shared@3.5.46':
     resolution: {integrity: sha512-P1WePbdzHrcIciWtmY2Im9EFhdakd3rZxYqvalOa3SfoxtF35Q8Uhmj1tKn6bWP4utcOpN8ao6BoJUItq0Uf+g==}
 
-  '@vuepress-plume/plugin-fonts@1.0.0-rc.219':
-    resolution: {integrity: sha512-4HTqPweHMcogzguK5Tfrwjt+eEBl8g6ib4g7CIb0dNLbTj7TQtjzsYxBrFcK3NwYD+G0fx1sVC4e+ZCb5mrxAg==}
+  '@vuepress-plume/plugin-fonts@1.0.0-rc.220':
+    resolution: {integrity: sha512-z95aiBqr6YdN70EiM1KN3Ra1KkrH99Dd6t/HIUJuEXuqbdZGXROj2riVTIKpFBFxS8N1pmK9fXLEDTahzJLhAA==}
     peerDependencies:
-      vuepress: 2.0.0-rc.32
+      vuepress: 2.0.0-rc.33
 
-  '@vuepress-plume/plugin-search@1.0.0-rc.219':
-    resolution: {integrity: sha512-0js1ZZkdnPpSsRazkYWBZZD/VpdAieEKBQui64HLT2bS+xK9bXN5pmGZpdS7nQTRjolG0nKTQ+uwCZ56eZ5PcA==}
+  '@vuepress-plume/plugin-search@1.0.0-rc.220':
+    resolution: {integrity: sha512-YU1AgVjSqKm1ukB1kR3k+Zdp9qQFT/qUaBnw4A3dhKtSglQeBwty5DFxrHilExgeA8yDzJscWvFz3IA9kLB+bw==}
     peerDependencies:
-      vuepress: 2.0.0-rc.32
+      vuepress: 2.0.0-rc.33
 
   '@vuepress/bundler-vite@2.0.0-rc.33':
     resolution: {integrity: sha512-fq56h41051Vp7FYWoeXprp+LtO1EIVVyOPVZn+Xk91TMjZSusv90gKhHBO8mEUpg54C54JftEa9+wuTkPmEuCQ==}
@@ -1545,13 +1536,13 @@ packages:
       '@vuepress/bundler-webpack':
         optional: true
 
-  '@vuepress/helper@2.0.0-rc.138':
-    resolution: {integrity: sha512-juiYgKF9i6HrLwH+chiZLFXXTH7JMkDSEy5rjbXd+YyVqljcxpdyrXO9iCATlLx7WHxu6MBvurXBTyL6Hm1z+w==}
+  '@vuepress/helper@2.0.0-rc.142':
+    resolution: {integrity: sha512-6u334Btb6LSJBtnnEjYsluzT34GSnmvJefLu0O1SMOzqICvUyoGGj1kGQPhR13/xA00OjBbTvkqjWT+h/YgP1g==}
     peerDependencies:
-      '@vuepress/bundler-rspack': 2.0.0-rc.32
-      '@vuepress/bundler-vite': 2.0.0-rc.32
-      '@vuepress/bundler-webpack': 2.0.0-rc.32
-      vuepress: 2.0.0-rc.32
+      '@vuepress/bundler-rspack': 2.0.0-rc.33
+      '@vuepress/bundler-vite': 2.0.0-rc.33
+      '@vuepress/bundler-webpack': 2.0.0-rc.33
+      vuepress: 2.0.0-rc.33
     peerDependenciesMeta:
       '@vuepress/bundler-rspack':
         optional: true
@@ -1560,12 +1551,12 @@ packages:
       '@vuepress/bundler-webpack':
         optional: true
 
-  '@vuepress/highlighter-helper@2.0.0-rc.138':
-    resolution: {integrity: sha512-ROCXu2e5utUVYkzHex3grDENzwFO+vmj77RHgaQU9w1Zy3cNaE4p2uWMOy4YyVmex2wvISzSOczyEZubeVfxcA==}
+  '@vuepress/highlighter-helper@2.0.0-rc.142':
+    resolution: {integrity: sha512-4zUrsBP/eKfgDA7fT2fgFkW8JGlSUSRod3gD5AqdmjO8PkR8n+Whl5FcGh092tTDkjISOk/VdmAI+f+EK5mccA==}
     peerDependencies:
-      '@vuepress/helper': 2.0.0-rc.138
-      '@vueuse/core': ^15.0.0
-      vuepress: 2.0.0-rc.32
+      '@vuepress/helper': 2.0.0-rc.142
+      '@vueuse/core': ^15.1.0
+      vuepress: 2.0.0-rc.33
     peerDependenciesMeta:
       '@vueuse/core':
         optional: true
@@ -1573,18 +1564,18 @@ packages:
   '@vuepress/markdown@2.0.0-rc.33':
     resolution: {integrity: sha512-hMzxbiFvq/YrBFIExSLQX1EP3OyWiGdm2RZw7wXQjmUb0wz/5D8lIcUxSOkzry/EvgZzBItpmwbwCsX5ww/U6w==}
 
-  '@vuepress/plugin-cache@2.0.0-rc.138':
-    resolution: {integrity: sha512-QmZ/UAJtPu5QIBsS+uDtPmBfdc7F9B4o/m189hEW1aG2WLuPnQjEv8l36N14GqqbHBa0aNQ+5UmihyvRVpyYuw==}
+  '@vuepress/plugin-cache@2.0.0-rc.142':
+    resolution: {integrity: sha512-lNdlT5SYOSW/lxQLNRfjNKOIoS6SPW+88S05GamPHTMh53VRS6mFQ3w0NPRx282hddqFjWOctMD1vWdHZJCKUg==}
     peerDependencies:
-      vuepress: 2.0.0-rc.32
+      vuepress: 2.0.0-rc.33
 
-  '@vuepress/plugin-comment@2.0.0-rc.138':
-    resolution: {integrity: sha512-Z2hl41GDJB94w83XeAl0YXA5Auf7h82vU3bdxT6cT2hSyD4nYcgguXG1pmcDv0vpTOn2BRq8ytqj5M6+NytQpw==}
+  '@vuepress/plugin-comment@2.0.0-rc.142':
+    resolution: {integrity: sha512-9lmxu5owsFByWM4IeGGNI4egvsH8919IdHHUs0NFO7aaNPZ4YUydANo+vvCJ9UpBinO6Tp5kEqgrCripLW//sA==}
     peerDependencies:
       '@waline/client': ^3.16.2
       artalk: ^2.10.1
       twikoo: ^1.7.2 || ^2.0.0
-      vuepress: 2.0.0-rc.32
+      vuepress: 2.0.0-rc.33
     peerDependenciesMeta:
       '@waline/client':
         optional: true
@@ -1593,33 +1584,33 @@ packages:
       twikoo:
         optional: true
 
-  '@vuepress/plugin-copy-code@2.0.0-rc.138':
-    resolution: {integrity: sha512-1+dBJorTRxxVHs1QvbhHvEuxWlHAZwoZ8MCsUmzVlZ1bDIE7Gb0PkfSVIq7Pz1/oFT8BdK7kLlAxPYUMMexuUQ==}
+  '@vuepress/plugin-copy-code@2.0.0-rc.142':
+    resolution: {integrity: sha512-q2Ln5yeA4f6IR4TxCN9nBllxfogrbRIlfxjAFERP+hXQ2paDYgfAGQnQiOg7UuZ5+YLip74EvDm0hsWOSnIoLw==}
     peerDependencies:
-      vuepress: 2.0.0-rc.32
+      vuepress: 2.0.0-rc.33
 
-  '@vuepress/plugin-docsearch@2.0.0-rc.138':
-    resolution: {integrity: sha512-Diim+VnMfYFN0kCnCjnX1wrUNUhfxdeJSddSKfbiIXy9fcJtMLmTE6X1RlkgaVKG1Jwec7iLXpEfjfBdmul9sw==}
+  '@vuepress/plugin-docsearch@2.0.0-rc.142':
+    resolution: {integrity: sha512-uNjPgB1Hh17avcSiG2P7XIKcq8PJ/ohrylxanai7aPMF2xpg2enFC5ZLko80U/N1847CZbo73HiXGohrvJxUVQ==}
     peerDependencies:
-      vuepress: 2.0.0-rc.32
+      vuepress: 2.0.0-rc.33
 
-  '@vuepress/plugin-git@2.0.0-rc.138':
-    resolution: {integrity: sha512-ayUZS1P64+HMR3KABU738k5RDtPIGp/LXDqPYKk2/tp96Lvimhop1QmYiuWdrHHZKLBopE3x1HXnuyaYLoY1sg==}
+  '@vuepress/plugin-git@2.0.0-rc.142':
+    resolution: {integrity: sha512-T3NTlOUdTN3T6KcLa8PGaYy1l0zi1YofiSlJBkbcPv0rmNieNvSSMawyvRUVVTcfczagaFHnCcnFpkhgr0peSA==}
     peerDependencies:
-      vuepress: 2.0.0-rc.32
+      vuepress: 2.0.0-rc.33
 
   '@vuepress/plugin-google-analytics@2.0.0-rc.142':
     resolution: {integrity: sha512-3rd2kfJ57HUiRaub1Y8bNpnVAKFaEdF4fHZHO8hjl9XyATNi7jXlpTj90rMxT1uiwouWttMmyd7iI9f+0/9QiQ==}
     peerDependencies:
       vuepress: 2.0.0-rc.33
 
-  '@vuepress/plugin-llms@2.0.0-rc.138':
-    resolution: {integrity: sha512-QqmJzNFF9ET6fslc5W4yDs5+d2Pt2uh1j3lJn0BpLW7MYoHQmxVD7rqNsSF6ZVKmsHPDL23wVfM5WmFWSheLgQ==}
+  '@vuepress/plugin-llms@2.0.0-rc.142':
+    resolution: {integrity: sha512-8WUajISBVK5udMyqDOwFDvgHRLcsQwbGqsm030OvXXU7LrnbmNxYsjeWz7yJWh8CkO6N+JxEonGqUPvL+8xAbg==}
     peerDependencies:
-      vuepress: 2.0.0-rc.32
+      vuepress: 2.0.0-rc.33
 
-  '@vuepress/plugin-markdown-chart@2.0.0-rc.138':
-    resolution: {integrity: sha512-oxbjGPxzI12PMCtHNd0AXdFbWyC/hpl5o71XOyp2KskUtmo+U0K583D6p/HyAzg60qiH33r4CYuNPISA1lS3Xw==}
+  '@vuepress/plugin-markdown-chart@2.0.0-rc.142':
+    resolution: {integrity: sha512-k25vwxS+dNTwqHP+zI3Zw2OpZVxCMIqU7U0D1yCjOFj3HPFQMROZKxVfBzxU4o9hAZw1bS26pqYl4uivGdK4WA==}
     peerDependencies:
       '@markmap/parse': ^1.0.0
       '@markmap/plugin-math': ^1.0.0
@@ -1630,7 +1621,7 @@ packages:
       echarts: ^6.1.0
       flowchart.ts: ^4.0.0
       mermaid: ^12.3.0
-      vuepress: 2.0.0-rc.32
+      vuepress: 2.0.0-rc.33
     peerDependenciesMeta:
       '@markmap/parse':
         optional: true
@@ -1651,76 +1642,76 @@ packages:
       mermaid:
         optional: true
 
-  '@vuepress/plugin-markdown-hint@2.0.0-rc.138':
-    resolution: {integrity: sha512-TK1xQDNLQv58G6Ue3MNemk3LcMLXgoDrCaqymArpc9x/AHbpc2MdhLY/YjrOKb8rKv5jbZaKk9Jj4LIkdGZZaA==}
+  '@vuepress/plugin-markdown-hint@2.0.0-rc.142':
+    resolution: {integrity: sha512-AB/in3FaK9gdeAnq3+R6EMk9A4o20gyzFXgtrcwIvjhW4krMJafhvvCX/MNY8rs7EX8kQGBDmTYFxF5YJJ0BBw==}
     peerDependencies:
-      vuepress: 2.0.0-rc.32
+      vuepress: 2.0.0-rc.33
 
-  '@vuepress/plugin-markdown-image@2.0.0-rc.138':
-    resolution: {integrity: sha512-myvZs/NIDtyx9UWhSnrg22MfB9m2x19kunRP1DLcHEesYQa6ZuLjiR9lCcGPgZGbHlhFWqA0q/fKdbf5aXGteQ==}
+  '@vuepress/plugin-markdown-image@2.0.0-rc.142':
+    resolution: {integrity: sha512-AZEmQ6qdl09XkAWeJmBPsiWQpxkRHkfF6tvwFUXzx64zMWRIxn+pzWJns5hy1Vtgv66i1tZ+hgPJs6vYW2XnAA==}
     peerDependencies:
-      vuepress: 2.0.0-rc.32
+      vuepress: 2.0.0-rc.33
 
-  '@vuepress/plugin-markdown-include@2.0.0-rc.138':
-    resolution: {integrity: sha512-iGiJaKab1F1BaNSw0qSw0UFH9mJSaYSdeZkSZJQTQglKArdLboTU99IK1WuzQRYfGQH+gJf9PROBh0Sae+ADGA==}
+  '@vuepress/plugin-markdown-include@2.0.0-rc.142':
+    resolution: {integrity: sha512-y7M8eT1FIAVQt0TYHiifC+NEo6U9HvyIENkWnu0nkEvDtYnE5HmUANiL9OUb2CfqNKtWH8CVxdBqtu5kpGc49A==}
     peerDependencies:
-      vuepress: 2.0.0-rc.32
+      vuepress: 2.0.0-rc.33
 
-  '@vuepress/plugin-markdown-math@2.0.0-rc.138':
-    resolution: {integrity: sha512-eSn304fR2WFdmFBI/RClJ2PMoxWs2KhQn6xWrHzqyvQpukc4P9i5BV10puHPqEKkVARNxQdyR79faspcPg9eLg==}
+  '@vuepress/plugin-markdown-math@2.0.0-rc.142':
+    resolution: {integrity: sha512-www6ueu6uxrgWSrMFPyNtgvxUmZ68qMIBf1ldWqV2Llbk+J8kRNvrly4WN4PS7jhnf1lMzih2ozJ/MZNn8CvaA==}
     peerDependencies:
       '@mathjax/src': ^4.1.3
       katex: ^0.19.1
-      vuepress: 2.0.0-rc.32
+      vuepress: 2.0.0-rc.33
     peerDependenciesMeta:
       '@mathjax/src':
         optional: true
       katex:
         optional: true
 
-  '@vuepress/plugin-nprogress@2.0.0-rc.138':
-    resolution: {integrity: sha512-KMpG+jxeaJ/v9V96ASsjq1IVw20TgKci63DR1abaIyR0uUk5E2BgeOTE/Q2+WaPo3Z055ZoZHkn2ETv1a+PtOg==}
+  '@vuepress/plugin-nprogress@2.0.0-rc.142':
+    resolution: {integrity: sha512-7pqnWqwHW4B5bi+zzSHLmTus68doT2DXbtNvuuIYgQ1/9zNzLVkhYq2H073Jl5ivtDfUwHA+bITwLkojXpCvxA==}
     peerDependencies:
-      vuepress: 2.0.0-rc.32
+      vuepress: 2.0.0-rc.33
 
-  '@vuepress/plugin-photo-swipe@2.0.0-rc.138':
-    resolution: {integrity: sha512-D7PAo73+AI0uGvHhQaQgJRM+HWvZtsVH1IkfxPgHk53H67J5oH5nqL7WBwg540dH60nwKSHKLj7s1MZbOxh9iA==}
+  '@vuepress/plugin-photo-swipe@2.0.0-rc.142':
+    resolution: {integrity: sha512-gqJUSqtdLQ1sqnVoXbKcjjVCZdUB9Cv0kaEitzp5KHfZyQ0sanjo8+dEzDAKivG3Hto8ouA1wGNcTLrJbZhWGA==}
     peerDependencies:
-      vuepress: 2.0.0-rc.32
+      vuepress: 2.0.0-rc.33
 
-  '@vuepress/plugin-reading-time@2.0.0-rc.138':
-    resolution: {integrity: sha512-7iWbGAyM+YMZ8mW64C7i7PZa7T7X9t4v6OOP47b5V4VcDo7GE9V8TG33B1lmBdjA75AvwJGtew6dQbMNqXpFCQ==}
+  '@vuepress/plugin-reading-time@2.0.0-rc.142':
+    resolution: {integrity: sha512-4raLzOAdTn95/r/vrlIdeSkBbqoMJKEGJb0svTisrf8ICOjpt/6lnDvnFf37tpozQuAAO86tV9TWMEvfCYZFLg==}
     peerDependencies:
-      vuepress: 2.0.0-rc.32
+      vuepress: 2.0.0-rc.33
 
-  '@vuepress/plugin-replace-assets@2.0.0-rc.138':
-    resolution: {integrity: sha512-SD/LtiEgkM61fnrM3y1XfiJWwQDRWFKTqHYPozWe+EOPmpcxT866xfejWxc01BAtQPOeIH37kL/aL9v1I+HjPw==}
+  '@vuepress/plugin-replace-assets@2.0.0-rc.142':
+    resolution: {integrity: sha512-w4Sc8ZaYGA8BnSE0+zojvGeUrBu3J57/d3Mrt3ZSd+3AO7pf7NEBdTW6nHMxldbF9Gzr2BznzsRa8bbqkRxstg==}
     peerDependencies:
-      vuepress: 2.0.0-rc.32
+      vuepress: 2.0.0-rc.33
 
-  '@vuepress/plugin-seo@2.0.0-rc.138':
-    resolution: {integrity: sha512-66kbYJmQVhIbd5B0Sb9fzlQxAi7E4/shhm74xeDPLPGwyov/pihk9K1yZvS/+jJiBsgqBI5WOLAVv13frHqEnA==}
+  '@vuepress/plugin-seo@2.0.0-rc.142':
+    resolution: {integrity: sha512-KznDxhqRZZaQLexHraXtu/SA+h3Jx0ZeRfTF/W2fTgHsT28Yoq7m3L8/TphPWYj3LRtWDz65hnGV0b9MF9bxUg==}
     peerDependencies:
-      vuepress: 2.0.0-rc.32
+      vuepress: 2.0.0-rc.33
 
-  '@vuepress/plugin-shiki@2.0.0-rc.138':
-    resolution: {integrity: sha512-iELJcPYNebl6nNFbhw9deE1ruOQENH9v7IQHWWrvWlee+Z1EsnOnAOBpLPXH2Rrm85AT9osAiQyqNLuxj91Xag==}
+  '@vuepress/plugin-shiki@2.0.0-rc.142':
+    resolution: {integrity: sha512-5vueWaW50BLhNsHJ3bt+GQejfAXsR157TIMxf3yUMWPOk5t7kW1ROUn5ueDQDWPg4V+3wVFmqRh9V//j+6xavg==}
     peerDependencies:
-      '@vuepress/shiki-twoslash': 2.0.0-rc.138
-      vuepress: 2.0.0-rc.32
+      '@vuepress/shiki-twoslash': 2.0.0-rc.142
+      vuepress: 2.0.0-rc.33
     peerDependenciesMeta:
       '@vuepress/shiki-twoslash':
         optional: true
 
-  '@vuepress/plugin-sitemap@2.0.0-rc.138':
-    resolution: {integrity: sha512-dOyCxsmjYY4kNGu5Y5HOf0lnMo8QN4u7LKV0EAAHBkBwNuXJn+x9HHtE0uglLxOTzncuEvnXtb/8z4yk1hWwng==}
+  '@vuepress/plugin-sitemap@2.0.0-rc.142':
+    resolution: {integrity: sha512-cQ58xkJohf80JpGANFyd/sUd9rEfCFToUo+VosNWk4QXy4N1GLIZ0cuhoFNPaOdEae4mHmRc2JcKZabD2lTfcQ==}
     peerDependencies:
-      vuepress: 2.0.0-rc.32
+      vuepress: 2.0.0-rc.33
 
-  '@vuepress/plugin-watermark@2.0.0-rc.138':
-    resolution: {integrity: sha512-oBeq5hS94zwqlSJ+KWrBgX5suNJMTF9yM563yPTAP4siozf+ULvAoGn4mLqWejlXsaQP6zkuOuZZRH6woWVNBg==}
+  '@vuepress/plugin-watermark@2.0.0-rc.142':
+    resolution: {integrity: sha512-Wtq26eXRDgFkPf+kGhv5oir70VAtw4fuqK05CavDK6Kjjtxuyj8EcdOLjm2OXcf2WDgnpqhho71/GuENVvvijg==}
     peerDependencies:
-      vuepress: 2.0.0-rc.32
+      vuepress: 2.0.0-rc.33
 
   '@vuepress/shared@2.0.0-rc.33':
     resolution: {integrity: sha512-230x27LOFLYRXsOImVy/c7X5M/B4OIUR/tLUxFPFuVF+YP5GB+wApQEO5f2nYMteiaEMCuhc8WcZQ6OhNWrDpQ==}
@@ -1847,8 +1838,8 @@ packages:
   async@3.2.6:
     resolution: {integrity: sha512-htCUDlxyyCLMgaM3xXg0C0LW2xqfuQ6p05pCEIsXuyQ+a1koYKTuBMzRNwmybfLgvJDMd0r1LTn4+E0Ti6C2AA==}
 
-  autoprefixer@10.7.0:
-    resolution: {integrity: sha512-M4rWhYFPp8YSAfqLDT/wRN9trfe/Z/aZLPxrLQJUQRTPrChss2T+hmgaV5770J52bLuGOMzt6Hjl8tEb6YWv5Q==}
+  autoprefixer@10.7.1:
+    resolution: {integrity: sha512-31gytPEDUG/d6BMWYKP32EyyLmA0fxcR1sRuLsaOXrxq4qNVFcRLx9SUuWRqqoNzpynlxcyDHvCuOMjnWNJ9mQ==}
     engines: {node: ^10 || ^12 || >=14}
     hasBin: true
     peerDependencies:
@@ -1914,8 +1905,8 @@ packages:
     resolution: {integrity: sha512-L28STB170nwWS63UjtlEOE3dldQApaJXZkOI1uMFfzf3rRuPegHaHesyee+YxQ+W6SvRDQV6UrdOdRiR153wJg==}
     engines: {node: '>=6'}
 
-  caniuse-lite@1.0.30001828:
-    resolution: {integrity: sha512-7MWeT+3DlrpuDybTWHl4Zb1Z80Z1fLLnOXuBjDXebzDVcqnEWUlV8JcbASg8B8BhcW8QT2UiR1KAtzYFIZHZYA==}
+  caniuse-lite@1.0.30001829:
+    resolution: {integrity: sha512-FeVvlaVr3r+cdHIYXyZhtVkqroSYjYaoNxItxQNjusurUE+IqODawDsbzk02HJgi2RdKiaGGFm+EKbXku+yITg==}
 
   ccount@2.0.1:
     resolution: {integrity: sha512-eyrF0jiFpY+3drT6383f1qhkbGsLSifNAjA61IUjZjmLCWjItY6LB9ft9YhoDgwfmclB2zhu51Lc7+95b8NRAg==}
@@ -2774,8 +2765,8 @@ packages:
   longest-streak@3.1.0:
     resolution: {integrity: sha512-9Ri+o0JYgehTaVBBDoMqIl8GXtbWg711O3srftcHhZ0dqnETqLaoIK0x17fUw9rFSlK/0NlsKe0Ahhyl5pXE2g==}
 
-  lru-cache@11.5.3:
-    resolution: {integrity: sha512-U4N8FgzmWxc8k1VH8Kr6lQg18U7Fjvby6wXHVRX/ZZ7IwWbRMgrRbP0Wrb5q5NVinryp4SQampHKdvtecItxUg==}
+  lru-cache@11.5.4:
+    resolution: {integrity: sha512-B8nJCTi8JuSaDBg0tBdnImV6j5O2CXaqKfdj24ZTCFbyivN8KZ2Z+RL3aHjwJAfLutD9cNnObG4SIgW4gMufiw==}
     engines: {node: 20 || >=22}
 
   lz-string@1.5.0:
@@ -2804,9 +2795,6 @@ packages:
     peerDependenciesMeta:
       '@types/markdown-it':
         optional: true
-
-  markdown-it-container@4.0.0:
-    resolution: {integrity: sha512-HaNccxUH0l7BNGYbFbjmGpf5aLHAMTinqRZQAEQbMr2cdD3z91Q6kIo1oUn1CQndkT03jat6ckrdRYuwwqLlQw==}
 
   markdown-it@14.3.3:
     resolution: {integrity: sha512-L//tDAkjTjJCU6pBUSBTgs3Kg4InVaZuUZog/b6V12UKhcDQ7S78877ibbCanRExwPuYP1CZD7Gd2dxSy1GXRg==}
@@ -2983,8 +2971,8 @@ packages:
   muggle-string@0.4.1:
     resolution: {integrity: sha512-VNTrAak/KhO2i8dqqnqnAHOa3cYBwXEZe9h+D5h/1ZqFSTEFHdM65lR7RoIqq3tBBYavsOXV84NoHXZ0AkPyqQ==}
 
-  muggle-string@1.0.5:
-    resolution: {integrity: sha512-p3QA1y3s9L+FVrdjgtzOtG84A0x8mM7Z/hEjY2VkOsLWyjgsGZmXHNbnAtLjMDX4uDg9oTeGHj8E+siSs9WIfA==}
+  muggle-string@1.0.6:
+    resolution: {integrity: sha512-kB/+YLCZXJP3ippQ1c3NG376og/Qz+pfojyYHKFQYf+2b43HJwGDy9tEY3HQfeAcrwqiuYg/Oe1ICQeNSviDTw==}
     engines: {node: '>=12'}
 
   nanoid@3.3.20:
@@ -3089,8 +3077,8 @@ packages:
     resolution: {integrity: sha512-ak9Qy5Q7jYb2Wwcey5Fpvg2KoAc/ZIhLSLOSBmRmygPsGwkVVt0fZa0qrtMz+m6tJTAHfZQ8FnmB4MG4LWy7/w==}
     engines: {node: '>=8'}
 
-  path-scurry@3.0.0:
-    resolution: {integrity: sha512-1pTbQqH1wIwMi/eleQ5leFTTCkzFsPcgXNjwOA8YGGW/W4/kHT3dssE7Z6NH+zuqNLOzOB0uaD61yl7cAcVhgg==}
+  path-scurry@3.0.3:
+    resolution: {integrity: sha512-Ie3c3F+7WJOUCr0r8V8uEunY5Sj4PGFDoBZvFw7JmHJs/+H5GZK+GsIM8tHMcZy7c27Zj+U1NOcVzqlC7tBJpg==}
     engines: {node: 18 || 20 || >=22}
 
   pathe@2.0.3:
@@ -3655,8 +3643,8 @@ packages:
       typescript:
         optional: true
 
-  vuepress-plugin-md-power@1.0.0-rc.219:
-    resolution: {integrity: sha512-Wl1+i5dpzg2qa/Jh1Mmlmh6C015JQEUSyvJOrpJtTugp09k9z3tjU4m0ivPHjq1uFS53KBrYPFcnUFd03E99lA==}
+  vuepress-plugin-md-power@1.0.0-rc.220:
+    resolution: {integrity: sha512-d/PDynAcsN7kzyJUkXR3NARuzI7pk7gCo9nC0LWaoAdhyWtTBsOwMjwx/bWv5xxuINJMIE6hOVYoYxKC2GSu9A==}
     peerDependencies:
       artplayer: ^5.4.0
       dashjs: ^5.3.0
@@ -3668,7 +3656,7 @@ packages:
       sass: ^1.108.2
       sass-embedded: ^1.108.2
       stylus: ^0.64.0
-      vuepress: 2.0.0-rc.32
+      vuepress: 2.0.0-rc.33
     peerDependenciesMeta:
       artplayer:
         optional: true
@@ -3691,20 +3679,20 @@ packages:
       stylus:
         optional: true
 
-  vuepress-theme-plume@1.0.0-rc.219:
-    resolution: {integrity: sha512-c/HtJ50z5aITG9kBiZXDs0Kk5kfN3PHGGqjADguqmW8r/F80VdDhoD0zZUZzqxPbTD/YH+oywCgrIQb4NuCvnA==}
-    engines: {node: ^20.19.0 || >=22.12.0}
+  vuepress-theme-plume@1.0.0-rc.220:
+    resolution: {integrity: sha512-MNfSmC/1HT2bPbuFPU4FyuULJWmnU436/7m0orh87o/7Bsh7JnwdPKDyMhUIJ91F6BvDwPR4YVkc0V7++0NvTw==}
+    engines: {node: ^22.12.0 || >=24.0.0}
     peerDependencies:
       '@iconify/json': '>=2'
       '@mathjax/src': ^4.1.3
-      '@vuepress/shiki-twoslash': 2.0.0-rc.138
+      '@vuepress/shiki-twoslash': 2.0.0-rc.142
       gsap: ^3.15.1
       ogl: ^1.0.11
       pinyin-pro: ^3.29.5
       postprocessing: ^6.39.6
       swiper: ^14.4.0
       three: ^0.187.0
-      vuepress: 2.0.0-rc.32
+      vuepress: 2.0.0-rc.33
     peerDependenciesMeta:
       '@iconify/json':
         optional: true
@@ -3742,8 +3730,8 @@ packages:
       '@vuepress/bundler-webpack':
         optional: true
 
-  watermark-js-plus@1.6.7:
-    resolution: {integrity: sha512-bO5wkxr5hHnafAwtc33Brtpqzdi3YCQT0h6B7VemgnLWVHk9fppqDOY24tlZz2gkDU/l8dQ/xjN8V+ANpk9hQw==}
+  watermark-js-plus@1.6.8:
+    resolution: {integrity: sha512-2bMCe5qMgj2QBxMhnmqWJ1XgHUVPjSP3GcQ7J77vPPw9/ZfCqqSA24Qdy9B/agAJAA4o2wvYxXWhC+Ud2RO2Pw==}
 
   web-namespaces@2.0.1:
     resolution: {integrity: sha512-bKr1DkiNa2krS7qxNtdrtHAmzuYGFQLiQ13TsorsdT6ULTkPLKuu5+GsFpDlg6JFjUTwX2DyhMPG2be8uPrqsQ==}
@@ -4500,13 +4488,6 @@ snapshots:
       katex: 0.19.1
       markdown-it: 14.3.3
 
-  '@mdit/plugin-mark@2.2.0(markdown-it@14.3.3)':
-    dependencies:
-      '@mdit/helper': 1.2.1(markdown-it@14.3.3)
-      '@mdit/plugin-inline-rule': 2.2.5(markdown-it@14.3.3)
-    optionalDependencies:
-      markdown-it: 14.3.3
-
   '@mdit/plugin-mathjax-slim@2.1.1(@mathjax/mathjax-newcm-font@4.1.3)(@mathjax/src@4.1.3)(markdown-it@14.3.3)':
     dependencies:
       '@mdit/plugin-tex': 1.3.0(markdown-it@14.3.3)
@@ -5063,13 +5044,13 @@ snapshots:
 
   '@vue/shared@3.5.46': {}
 
-  '@vuepress-plume/plugin-fonts@1.0.0-rc.219(vuepress@2.0.0-rc.33(@vue/compiler-sfc@3.5.46)(@vuepress/bundler-vite@2.0.0-rc.33(@types/node@26.6.11)(@vue/compiler-sfc@3.5.46)(supports-color@7.2.0)(typescript@5.9.3))(rolldown@1.2.16)(supports-color@7.2.0)(typescript@5.9.3)(vite@8.4.0(@types/node@26.6.11))(vue@3.5.46(typescript@5.9.3)))':
+  '@vuepress-plume/plugin-fonts@1.0.0-rc.220(vuepress@2.0.0-rc.33(@vue/compiler-sfc@3.5.46)(@vuepress/bundler-vite@2.0.0-rc.33(@types/node@26.6.11)(@vue/compiler-sfc@3.5.46)(supports-color@7.2.0)(typescript@5.9.3))(rolldown@1.2.16)(supports-color@7.2.0)(typescript@5.9.3)(vite@8.4.0(@types/node@26.6.11))(vue@3.5.46(typescript@5.9.3)))':
     dependencies:
       vuepress: 2.0.0-rc.33(@vue/compiler-sfc@3.5.46)(@vuepress/bundler-vite@2.0.0-rc.33(@types/node@26.6.11)(@vue/compiler-sfc@3.5.46)(supports-color@7.2.0)(typescript@5.9.3))(rolldown@1.2.16)(supports-color@7.2.0)(typescript@5.9.3)(vite@8.4.0(@types/node@26.6.11))(vue@3.5.46(typescript@5.9.3))
 
-  '@vuepress-plume/plugin-search@1.0.0-rc.219(@vue/compiler-sfc@3.5.46)(@vuepress/bundler-vite@2.0.0-rc.33(@types/node@26.6.11)(@vue/compiler-sfc@3.5.46)(supports-color@7.2.0)(typescript@5.9.3))(qrcode@1.5.4)(rolldown@1.2.16)(typescript@5.9.3)(vite@8.4.0(@types/node@26.6.11))(vuepress@2.0.0-rc.33(@vue/compiler-sfc@3.5.46)(@vuepress/bundler-vite@2.0.0-rc.33(@types/node@26.6.11)(@vue/compiler-sfc@3.5.46)(supports-color@7.2.0)(typescript@5.9.3))(rolldown@1.2.16)(supports-color@7.2.0)(typescript@5.9.3)(vite@8.4.0(@types/node@26.6.11))(vue@3.5.46(typescript@5.9.3)))':
+  '@vuepress-plume/plugin-search@1.0.0-rc.220(@vue/compiler-sfc@3.5.46)(@vuepress/bundler-vite@2.0.0-rc.33(@types/node@26.6.11)(@vue/compiler-sfc@3.5.46)(supports-color@7.2.0)(typescript@5.9.3))(qrcode@1.5.4)(rolldown@1.2.16)(typescript@5.9.3)(vite@8.4.0(@types/node@26.6.11))(vuepress@2.0.0-rc.33(@vue/compiler-sfc@3.5.46)(@vuepress/bundler-vite@2.0.0-rc.33(@types/node@26.6.11)(@vue/compiler-sfc@3.5.46)(supports-color@7.2.0)(typescript@5.9.3))(rolldown@1.2.16)(supports-color@7.2.0)(typescript@5.9.3)(vite@8.4.0(@types/node@26.6.11))(vue@3.5.46(typescript@5.9.3)))':
     dependencies:
-      '@vuepress/helper': 2.0.0-rc.138(@vuepress/bundler-vite@2.0.0-rc.33(@types/node@26.6.11)(@vue/compiler-sfc@3.5.46)(supports-color@7.2.0)(typescript@5.9.3))(typescript@5.9.3)(vuepress@2.0.0-rc.33(@vue/compiler-sfc@3.5.46)(@vuepress/bundler-vite@2.0.0-rc.33(@types/node@26.6.11)(@vue/compiler-sfc@3.5.46)(supports-color@7.2.0)(typescript@5.9.3))(rolldown@1.2.16)(supports-color@7.2.0)(typescript@5.9.3)(vite@8.4.0(@types/node@26.6.11))(vue@3.5.46(typescript@5.9.3)))
+      '@vuepress/helper': 2.0.0-rc.142(@vuepress/bundler-vite@2.0.0-rc.33(@types/node@26.6.11)(@vue/compiler-sfc@3.5.46)(supports-color@7.2.0)(typescript@5.9.3))(typescript@5.9.3)(vuepress@2.0.0-rc.33(@vue/compiler-sfc@3.5.46)(@vuepress/bundler-vite@2.0.0-rc.33(@types/node@26.6.11)(@vue/compiler-sfc@3.5.46)(supports-color@7.2.0)(typescript@5.9.3))(rolldown@1.2.16)(supports-color@7.2.0)(typescript@5.9.3)(vite@8.4.0(@types/node@26.6.11))(vue@3.5.46(typescript@5.9.3)))
       '@vueuse/core': 15.1.0(vue@3.5.46(typescript@5.9.3))
       '@vueuse/integrations': 15.1.0(focus-trap@8.2.6)(qrcode@1.5.4)(vue@3.5.46(typescript@5.9.3))
       chokidar: 6.0.0
@@ -5119,7 +5100,7 @@ snapshots:
       '@vuepress/core': 2.0.0-rc.33(@vue/compiler-sfc@3.5.46)(rolldown@1.2.16)(supports-color@7.2.0)(typescript@5.9.3)(vite@8.4.0(@types/node@26.6.11))
       '@vuepress/shared': 2.0.0-rc.33
       '@vuepress/utils': 2.0.0-rc.33(supports-color@7.2.0)
-      autoprefixer: 10.7.0(postcss@8.5.34)
+      autoprefixer: 10.7.1(postcss@8.5.34)
       connect-history-api-fallback: 2.0.0
       postcss: 8.5.34
       postcss-load-config: 6.0.1(postcss@8.5.34)
@@ -5265,7 +5246,7 @@ snapshots:
     transitivePeerDependencies:
       - typescript
 
-  '@vuepress/helper@2.0.0-rc.138(@vuepress/bundler-vite@2.0.0-rc.33(@types/node@26.6.11)(@vue/compiler-sfc@3.5.46)(supports-color@7.2.0)(typescript@5.9.3))(typescript@5.9.3)(vuepress@2.0.0-rc.33(@vue/compiler-sfc@3.5.46)(@vuepress/bundler-vite@2.0.0-rc.33(@types/node@26.6.11)(@vue/compiler-sfc@3.5.46)(supports-color@7.2.0)(typescript@5.9.3))(rolldown@1.2.16)(supports-color@7.2.0)(typescript@5.9.3)(vite@8.4.0(@types/node@26.6.11))(vue@3.5.46(typescript@5.9.3)))':
+  '@vuepress/helper@2.0.0-rc.142(@vuepress/bundler-vite@2.0.0-rc.33(@types/node@26.6.11)(@vue/compiler-sfc@3.5.46)(supports-color@7.2.0)(typescript@5.9.3))(typescript@5.9.3)(vuepress@2.0.0-rc.33(@vue/compiler-sfc@3.5.46)(@vuepress/bundler-vite@2.0.0-rc.33(@types/node@26.6.11)(@vue/compiler-sfc@3.5.46)(supports-color@7.2.0)(typescript@5.9.3))(rolldown@1.2.16)(supports-color@7.2.0)(typescript@5.9.3)(vite@8.4.0(@types/node@26.6.11))(vue@3.5.46(typescript@5.9.3)))':
     dependencies:
       '@vue/shared': 3.5.46
       '@vueuse/core': 15.1.0(vue@3.5.46(typescript@5.9.3))
@@ -5279,9 +5260,9 @@ snapshots:
     transitivePeerDependencies:
       - typescript
 
-  '@vuepress/highlighter-helper@2.0.0-rc.138(@vuepress/helper@2.0.0-rc.138(@vuepress/bundler-vite@2.0.0-rc.33(@types/node@26.6.11)(@vue/compiler-sfc@3.5.46)(supports-color@7.2.0)(typescript@5.9.3))(typescript@5.9.3)(vuepress@2.0.0-rc.33(@vue/compiler-sfc@3.5.46)(@vuepress/bundler-vite@2.0.0-rc.33(@types/node@26.6.11)(@vue/compiler-sfc@3.5.46)(supports-color@7.2.0)(typescript@5.9.3))(rolldown@1.2.16)(supports-color@7.2.0)(typescript@5.9.3)(vite@8.4.0(@types/node@26.6.11))(vue@3.5.46(typescript@5.9.3))))(@vueuse/core@15.1.0(vue@3.5.46(typescript@5.9.3)))(vuepress@2.0.0-rc.33(@vue/compiler-sfc@3.5.46)(@vuepress/bundler-vite@2.0.0-rc.33(@types/node@26.6.11)(@vue/compiler-sfc@3.5.46)(supports-color@7.2.0)(typescript@5.9.3))(rolldown@1.2.16)(supports-color@7.2.0)(typescript@5.9.3)(vite@8.4.0(@types/node@26.6.11))(vue@3.5.46(typescript@5.9.3)))':
+  '@vuepress/highlighter-helper@2.0.0-rc.142(@vuepress/helper@2.0.0-rc.142(@vuepress/bundler-vite@2.0.0-rc.33(@types/node@26.6.11)(@vue/compiler-sfc@3.5.46)(supports-color@7.2.0)(typescript@5.9.3))(typescript@5.9.3)(vuepress@2.0.0-rc.33(@vue/compiler-sfc@3.5.46)(@vuepress/bundler-vite@2.0.0-rc.33(@types/node@26.6.11)(@vue/compiler-sfc@3.5.46)(supports-color@7.2.0)(typescript@5.9.3))(rolldown@1.2.16)(supports-color@7.2.0)(typescript@5.9.3)(vite@8.4.0(@types/node@26.6.11))(vue@3.5.46(typescript@5.9.3))))(@vueuse/core@15.1.0(vue@3.5.46(typescript@5.9.3)))(vuepress@2.0.0-rc.33(@vue/compiler-sfc@3.5.46)(@vuepress/bundler-vite@2.0.0-rc.33(@types/node@26.6.11)(@vue/compiler-sfc@3.5.46)(supports-color@7.2.0)(typescript@5.9.3))(rolldown@1.2.16)(supports-color@7.2.0)(typescript@5.9.3)(vite@8.4.0(@types/node@26.6.11))(vue@3.5.46(typescript@5.9.3)))':
     dependencies:
-      '@vuepress/helper': 2.0.0-rc.138(@vuepress/bundler-vite@2.0.0-rc.33(@types/node@26.6.11)(@vue/compiler-sfc@3.5.46)(supports-color@7.2.0)(typescript@5.9.3))(typescript@5.9.3)(vuepress@2.0.0-rc.33(@vue/compiler-sfc@3.5.46)(@vuepress/bundler-vite@2.0.0-rc.33(@types/node@26.6.11)(@vue/compiler-sfc@3.5.46)(supports-color@7.2.0)(typescript@5.9.3))(rolldown@1.2.16)(supports-color@7.2.0)(typescript@5.9.3)(vite@8.4.0(@types/node@26.6.11))(vue@3.5.46(typescript@5.9.3)))
+      '@vuepress/helper': 2.0.0-rc.142(@vuepress/bundler-vite@2.0.0-rc.33(@types/node@26.6.11)(@vue/compiler-sfc@3.5.46)(supports-color@7.2.0)(typescript@5.9.3))(typescript@5.9.3)(vuepress@2.0.0-rc.33(@vue/compiler-sfc@3.5.46)(@vuepress/bundler-vite@2.0.0-rc.33(@types/node@26.6.11)(@vue/compiler-sfc@3.5.46)(supports-color@7.2.0)(typescript@5.9.3))(rolldown@1.2.16)(supports-color@7.2.0)(typescript@5.9.3)(vite@8.4.0(@types/node@26.6.11))(vue@3.5.46(typescript@5.9.3)))
       vuepress: 2.0.0-rc.33(@vue/compiler-sfc@3.5.46)(@vuepress/bundler-vite@2.0.0-rc.33(@types/node@26.6.11)(@vue/compiler-sfc@3.5.46)(supports-color@7.2.0)(typescript@5.9.3))(rolldown@1.2.16)(supports-color@7.2.0)(typescript@5.9.3)(vite@8.4.0(@types/node@26.6.11))(vue@3.5.46(typescript@5.9.3))
     optionalDependencies:
       '@vueuse/core': 15.1.0(vue@3.5.46(typescript@5.9.3))
@@ -5305,15 +5286,15 @@ snapshots:
     transitivePeerDependencies:
       - supports-color
 
-  '@vuepress/plugin-cache@2.0.0-rc.138(vuepress@2.0.0-rc.33(@vue/compiler-sfc@3.5.46)(@vuepress/bundler-vite@2.0.0-rc.33(@types/node@26.6.11)(@vue/compiler-sfc@3.5.46)(supports-color@7.2.0)(typescript@5.9.3))(rolldown@1.2.16)(supports-color@7.2.0)(typescript@5.9.3)(vite@8.4.0(@types/node@26.6.11))(vue@3.5.46(typescript@5.9.3)))':
+  '@vuepress/plugin-cache@2.0.0-rc.142(vuepress@2.0.0-rc.33(@vue/compiler-sfc@3.5.46)(@vuepress/bundler-vite@2.0.0-rc.33(@types/node@26.6.11)(@vue/compiler-sfc@3.5.46)(supports-color@7.2.0)(typescript@5.9.3))(rolldown@1.2.16)(supports-color@7.2.0)(typescript@5.9.3)(vite@8.4.0(@types/node@26.6.11))(vue@3.5.46(typescript@5.9.3)))':
     dependencies:
       ci-info: 4.5.0
-      lru-cache: 11.5.3
+      lru-cache: 11.5.4
       vuepress: 2.0.0-rc.33(@vue/compiler-sfc@3.5.46)(@vuepress/bundler-vite@2.0.0-rc.33(@types/node@26.6.11)(@vue/compiler-sfc@3.5.46)(supports-color@7.2.0)(typescript@5.9.3))(rolldown@1.2.16)(supports-color@7.2.0)(typescript@5.9.3)(vite@8.4.0(@types/node@26.6.11))(vue@3.5.46(typescript@5.9.3))
 
-  '@vuepress/plugin-comment@2.0.0-rc.138(@vuepress/bundler-vite@2.0.0-rc.33(@types/node@26.6.11)(@vue/compiler-sfc@3.5.46)(supports-color@7.2.0)(typescript@5.9.3))(typescript@5.9.3)(vuepress@2.0.0-rc.33(@vue/compiler-sfc@3.5.46)(@vuepress/bundler-vite@2.0.0-rc.33(@types/node@26.6.11)(@vue/compiler-sfc@3.5.46)(supports-color@7.2.0)(typescript@5.9.3))(rolldown@1.2.16)(supports-color@7.2.0)(typescript@5.9.3)(vite@8.4.0(@types/node@26.6.11))(vue@3.5.46(typescript@5.9.3)))':
+  '@vuepress/plugin-comment@2.0.0-rc.142(@vuepress/bundler-vite@2.0.0-rc.33(@types/node@26.6.11)(@vue/compiler-sfc@3.5.46)(supports-color@7.2.0)(typescript@5.9.3))(typescript@5.9.3)(vuepress@2.0.0-rc.33(@vue/compiler-sfc@3.5.46)(@vuepress/bundler-vite@2.0.0-rc.33(@types/node@26.6.11)(@vue/compiler-sfc@3.5.46)(supports-color@7.2.0)(typescript@5.9.3))(rolldown@1.2.16)(supports-color@7.2.0)(typescript@5.9.3)(vite@8.4.0(@types/node@26.6.11))(vue@3.5.46(typescript@5.9.3)))':
     dependencies:
-      '@vuepress/helper': 2.0.0-rc.138(@vuepress/bundler-vite@2.0.0-rc.33(@types/node@26.6.11)(@vue/compiler-sfc@3.5.46)(supports-color@7.2.0)(typescript@5.9.3))(typescript@5.9.3)(vuepress@2.0.0-rc.33(@vue/compiler-sfc@3.5.46)(@vuepress/bundler-vite@2.0.0-rc.33(@types/node@26.6.11)(@vue/compiler-sfc@3.5.46)(supports-color@7.2.0)(typescript@5.9.3))(rolldown@1.2.16)(supports-color@7.2.0)(typescript@5.9.3)(vite@8.4.0(@types/node@26.6.11))(vue@3.5.46(typescript@5.9.3)))
+      '@vuepress/helper': 2.0.0-rc.142(@vuepress/bundler-vite@2.0.0-rc.33(@types/node@26.6.11)(@vue/compiler-sfc@3.5.46)(supports-color@7.2.0)(typescript@5.9.3))(typescript@5.9.3)(vuepress@2.0.0-rc.33(@vue/compiler-sfc@3.5.46)(@vuepress/bundler-vite@2.0.0-rc.33(@types/node@26.6.11)(@vue/compiler-sfc@3.5.46)(supports-color@7.2.0)(typescript@5.9.3))(rolldown@1.2.16)(supports-color@7.2.0)(typescript@5.9.3)(vite@8.4.0(@types/node@26.6.11))(vue@3.5.46(typescript@5.9.3)))
       '@vueuse/core': 15.1.0(vue@3.5.46(typescript@5.9.3))
       giscus: 1.6.0
       vue: 3.5.46(typescript@5.9.3)
@@ -5324,9 +5305,9 @@ snapshots:
       - '@vuepress/bundler-webpack'
       - typescript
 
-  '@vuepress/plugin-copy-code@2.0.0-rc.138(@vuepress/bundler-vite@2.0.0-rc.33(@types/node@26.6.11)(@vue/compiler-sfc@3.5.46)(supports-color@7.2.0)(typescript@5.9.3))(typescript@5.9.3)(vuepress@2.0.0-rc.33(@vue/compiler-sfc@3.5.46)(@vuepress/bundler-vite@2.0.0-rc.33(@types/node@26.6.11)(@vue/compiler-sfc@3.5.46)(supports-color@7.2.0)(typescript@5.9.3))(rolldown@1.2.16)(supports-color@7.2.0)(typescript@5.9.3)(vite@8.4.0(@types/node@26.6.11))(vue@3.5.46(typescript@5.9.3)))':
+  '@vuepress/plugin-copy-code@2.0.0-rc.142(@vuepress/bundler-vite@2.0.0-rc.33(@types/node@26.6.11)(@vue/compiler-sfc@3.5.46)(supports-color@7.2.0)(typescript@5.9.3))(typescript@5.9.3)(vuepress@2.0.0-rc.33(@vue/compiler-sfc@3.5.46)(@vuepress/bundler-vite@2.0.0-rc.33(@types/node@26.6.11)(@vue/compiler-sfc@3.5.46)(supports-color@7.2.0)(typescript@5.9.3))(rolldown@1.2.16)(supports-color@7.2.0)(typescript@5.9.3)(vite@8.4.0(@types/node@26.6.11))(vue@3.5.46(typescript@5.9.3)))':
     dependencies:
-      '@vuepress/helper': 2.0.0-rc.138(@vuepress/bundler-vite@2.0.0-rc.33(@types/node@26.6.11)(@vue/compiler-sfc@3.5.46)(supports-color@7.2.0)(typescript@5.9.3))(typescript@5.9.3)(vuepress@2.0.0-rc.33(@vue/compiler-sfc@3.5.46)(@vuepress/bundler-vite@2.0.0-rc.33(@types/node@26.6.11)(@vue/compiler-sfc@3.5.46)(supports-color@7.2.0)(typescript@5.9.3))(rolldown@1.2.16)(supports-color@7.2.0)(typescript@5.9.3)(vite@8.4.0(@types/node@26.6.11))(vue@3.5.46(typescript@5.9.3)))
+      '@vuepress/helper': 2.0.0-rc.142(@vuepress/bundler-vite@2.0.0-rc.33(@types/node@26.6.11)(@vue/compiler-sfc@3.5.46)(supports-color@7.2.0)(typescript@5.9.3))(typescript@5.9.3)(vuepress@2.0.0-rc.33(@vue/compiler-sfc@3.5.46)(@vuepress/bundler-vite@2.0.0-rc.33(@types/node@26.6.11)(@vue/compiler-sfc@3.5.46)(supports-color@7.2.0)(typescript@5.9.3))(rolldown@1.2.16)(supports-color@7.2.0)(typescript@5.9.3)(vite@8.4.0(@types/node@26.6.11))(vue@3.5.46(typescript@5.9.3)))
       '@vueuse/core': 15.1.0(vue@3.5.46(typescript@5.9.3))
       vue: 3.5.46(typescript@5.9.3)
       vuepress: 2.0.0-rc.33(@vue/compiler-sfc@3.5.46)(@vuepress/bundler-vite@2.0.0-rc.33(@types/node@26.6.11)(@vue/compiler-sfc@3.5.46)(supports-color@7.2.0)(typescript@5.9.3))(rolldown@1.2.16)(supports-color@7.2.0)(typescript@5.9.3)(vite@8.4.0(@types/node@26.6.11))(vue@3.5.46(typescript@5.9.3))
@@ -5336,11 +5317,11 @@ snapshots:
       - '@vuepress/bundler-webpack'
       - typescript
 
-  '@vuepress/plugin-docsearch@2.0.0-rc.138(@vuepress/bundler-vite@2.0.0-rc.33(@types/node@26.6.11)(@vue/compiler-sfc@3.5.46)(supports-color@7.2.0)(typescript@5.9.3))(typescript@5.9.3)(vuepress@2.0.0-rc.33(@vue/compiler-sfc@3.5.46)(@vuepress/bundler-vite@2.0.0-rc.33(@types/node@26.6.11)(@vue/compiler-sfc@3.5.46)(supports-color@7.2.0)(typescript@5.9.3))(rolldown@1.2.16)(supports-color@7.2.0)(typescript@5.9.3)(vite@8.4.0(@types/node@26.6.11))(vue@3.5.46(typescript@5.9.3)))':
+  '@vuepress/plugin-docsearch@2.0.0-rc.142(@vuepress/bundler-vite@2.0.0-rc.33(@types/node@26.6.11)(@vue/compiler-sfc@3.5.46)(supports-color@7.2.0)(typescript@5.9.3))(typescript@5.9.3)(vuepress@2.0.0-rc.33(@vue/compiler-sfc@3.5.46)(@vuepress/bundler-vite@2.0.0-rc.33(@types/node@26.6.11)(@vue/compiler-sfc@3.5.46)(supports-color@7.2.0)(typescript@5.9.3))(rolldown@1.2.16)(supports-color@7.2.0)(typescript@5.9.3)(vite@8.4.0(@types/node@26.6.11))(vue@3.5.46(typescript@5.9.3)))':
     dependencies:
       '@docsearch/css': 5.2.0
       '@docsearch/js': 5.2.0
-      '@vuepress/helper': 2.0.0-rc.138(@vuepress/bundler-vite@2.0.0-rc.33(@types/node@26.6.11)(@vue/compiler-sfc@3.5.46)(supports-color@7.2.0)(typescript@5.9.3))(typescript@5.9.3)(vuepress@2.0.0-rc.33(@vue/compiler-sfc@3.5.46)(@vuepress/bundler-vite@2.0.0-rc.33(@types/node@26.6.11)(@vue/compiler-sfc@3.5.46)(supports-color@7.2.0)(typescript@5.9.3))(rolldown@1.2.16)(supports-color@7.2.0)(typescript@5.9.3)(vite@8.4.0(@types/node@26.6.11))(vue@3.5.46(typescript@5.9.3)))
+      '@vuepress/helper': 2.0.0-rc.142(@vuepress/bundler-vite@2.0.0-rc.33(@types/node@26.6.11)(@vue/compiler-sfc@3.5.46)(supports-color@7.2.0)(typescript@5.9.3))(typescript@5.9.3)(vuepress@2.0.0-rc.33(@vue/compiler-sfc@3.5.46)(@vuepress/bundler-vite@2.0.0-rc.33(@types/node@26.6.11)(@vue/compiler-sfc@3.5.46)(supports-color@7.2.0)(typescript@5.9.3))(rolldown@1.2.16)(supports-color@7.2.0)(typescript@5.9.3)(vite@8.4.0(@types/node@26.6.11))(vue@3.5.46(typescript@5.9.3)))
       '@vueuse/core': 15.1.0(vue@3.5.46(typescript@5.9.3))
       vue: 3.5.46(typescript@5.9.3)
       vuepress: 2.0.0-rc.33(@vue/compiler-sfc@3.5.46)(@vuepress/bundler-vite@2.0.0-rc.33(@types/node@26.6.11)(@vue/compiler-sfc@3.5.46)(supports-color@7.2.0)(typescript@5.9.3))(rolldown@1.2.16)(supports-color@7.2.0)(typescript@5.9.3)(vite@8.4.0(@types/node@26.6.11))(vue@3.5.46(typescript@5.9.3))
@@ -5350,9 +5331,9 @@ snapshots:
       - '@vuepress/bundler-webpack'
       - typescript
 
-  '@vuepress/plugin-git@2.0.0-rc.138(@vuepress/bundler-vite@2.0.0-rc.33(@types/node@26.6.11)(@vue/compiler-sfc@3.5.46)(supports-color@7.2.0)(typescript@5.9.3))(typescript@5.9.3)(vuepress@2.0.0-rc.33(@vue/compiler-sfc@3.5.46)(@vuepress/bundler-vite@2.0.0-rc.33(@types/node@26.6.11)(@vue/compiler-sfc@3.5.46)(supports-color@7.2.0)(typescript@5.9.3))(rolldown@1.2.16)(supports-color@7.2.0)(typescript@5.9.3)(vite@8.4.0(@types/node@26.6.11))(vue@3.5.46(typescript@5.9.3)))':
+  '@vuepress/plugin-git@2.0.0-rc.142(@vuepress/bundler-vite@2.0.0-rc.33(@types/node@26.6.11)(@vue/compiler-sfc@3.5.46)(supports-color@7.2.0)(typescript@5.9.3))(typescript@5.9.3)(vuepress@2.0.0-rc.33(@vue/compiler-sfc@3.5.46)(@vuepress/bundler-vite@2.0.0-rc.33(@types/node@26.6.11)(@vue/compiler-sfc@3.5.46)(supports-color@7.2.0)(typescript@5.9.3))(rolldown@1.2.16)(supports-color@7.2.0)(typescript@5.9.3)(vite@8.4.0(@types/node@26.6.11))(vue@3.5.46(typescript@5.9.3)))':
     dependencies:
-      '@vuepress/helper': 2.0.0-rc.138(@vuepress/bundler-vite@2.0.0-rc.33(@types/node@26.6.11)(@vue/compiler-sfc@3.5.46)(supports-color@7.2.0)(typescript@5.9.3))(typescript@5.9.3)(vuepress@2.0.0-rc.33(@vue/compiler-sfc@3.5.46)(@vuepress/bundler-vite@2.0.0-rc.33(@types/node@26.6.11)(@vue/compiler-sfc@3.5.46)(supports-color@7.2.0)(typescript@5.9.3))(rolldown@1.2.16)(supports-color@7.2.0)(typescript@5.9.3)(vite@8.4.0(@types/node@26.6.11))(vue@3.5.46(typescript@5.9.3)))
+      '@vuepress/helper': 2.0.0-rc.142(@vuepress/bundler-vite@2.0.0-rc.33(@types/node@26.6.11)(@vue/compiler-sfc@3.5.46)(supports-color@7.2.0)(typescript@5.9.3))(typescript@5.9.3)(vuepress@2.0.0-rc.33(@vue/compiler-sfc@3.5.46)(@vuepress/bundler-vite@2.0.0-rc.33(@types/node@26.6.11)(@vue/compiler-sfc@3.5.46)(supports-color@7.2.0)(typescript@5.9.3))(rolldown@1.2.16)(supports-color@7.2.0)(typescript@5.9.3)(vite@8.4.0(@types/node@26.6.11))(vue@3.5.46(typescript@5.9.3)))
       '@vueuse/core': 15.1.0(vue@3.5.46(typescript@5.9.3))
       rehype-parse: 9.0.1
       rehype-sanitize: 6.0.0
@@ -5370,10 +5351,10 @@ snapshots:
     dependencies:
       vuepress: 2.0.0-rc.33(@vue/compiler-sfc@3.5.46)(@vuepress/bundler-vite@2.0.0-rc.33(@types/node@26.6.11)(@vue/compiler-sfc@3.5.46)(supports-color@7.2.0)(typescript@5.9.3))(rolldown@1.2.16)(supports-color@7.2.0)(typescript@5.9.3)(vite@8.4.0(@types/node@26.6.11))(vue@3.5.46(typescript@5.9.3))
 
-  '@vuepress/plugin-llms@2.0.0-rc.138(@vuepress/bundler-vite@2.0.0-rc.33(@types/node@26.6.11)(@vue/compiler-sfc@3.5.46)(supports-color@7.2.0)(typescript@5.9.3))(supports-color@7.2.0)(typescript@5.9.3)(vuepress@2.0.0-rc.33(@vue/compiler-sfc@3.5.46)(@vuepress/bundler-vite@2.0.0-rc.33(@types/node@26.6.11)(@vue/compiler-sfc@3.5.46)(supports-color@7.2.0)(typescript@5.9.3))(rolldown@1.2.16)(supports-color@7.2.0)(typescript@5.9.3)(vite@8.4.0(@types/node@26.6.11))(vue@3.5.46(typescript@5.9.3)))':
+  '@vuepress/plugin-llms@2.0.0-rc.142(@vuepress/bundler-vite@2.0.0-rc.33(@types/node@26.6.11)(@vue/compiler-sfc@3.5.46)(supports-color@7.2.0)(typescript@5.9.3))(supports-color@7.2.0)(typescript@5.9.3)(vuepress@2.0.0-rc.33(@vue/compiler-sfc@3.5.46)(@vuepress/bundler-vite@2.0.0-rc.33(@types/node@26.6.11)(@vue/compiler-sfc@3.5.46)(supports-color@7.2.0)(typescript@5.9.3))(rolldown@1.2.16)(supports-color@7.2.0)(typescript@5.9.3)(vite@8.4.0(@types/node@26.6.11))(vue@3.5.46(typescript@5.9.3)))':
     dependencies:
       '@types/mdast': 4.0.4
-      '@vuepress/helper': 2.0.0-rc.138(@vuepress/bundler-vite@2.0.0-rc.33(@types/node@26.6.11)(@vue/compiler-sfc@3.5.46)(supports-color@7.2.0)(typescript@5.9.3))(typescript@5.9.3)(vuepress@2.0.0-rc.33(@vue/compiler-sfc@3.5.46)(@vuepress/bundler-vite@2.0.0-rc.33(@types/node@26.6.11)(@vue/compiler-sfc@3.5.46)(supports-color@7.2.0)(typescript@5.9.3))(rolldown@1.2.16)(supports-color@7.2.0)(typescript@5.9.3)(vite@8.4.0(@types/node@26.6.11))(vue@3.5.46(typescript@5.9.3)))
+      '@vuepress/helper': 2.0.0-rc.142(@vuepress/bundler-vite@2.0.0-rc.33(@types/node@26.6.11)(@vue/compiler-sfc@3.5.46)(supports-color@7.2.0)(typescript@5.9.3))(typescript@5.9.3)(vuepress@2.0.0-rc.33(@vue/compiler-sfc@3.5.46)(@vuepress/bundler-vite@2.0.0-rc.33(@types/node@26.6.11)(@vue/compiler-sfc@3.5.46)(supports-color@7.2.0)(typescript@5.9.3))(rolldown@1.2.16)(supports-color@7.2.0)(typescript@5.9.3)(vite@8.4.0(@types/node@26.6.11))(vue@3.5.46(typescript@5.9.3)))
       byte-size: 9.0.2
       gray-matter: 4.0.3
       mdast-util-from-markdown: 2.1.0(supports-color@7.2.0)
@@ -5391,12 +5372,12 @@ snapshots:
       - supports-color
       - typescript
 
-  '@vuepress/plugin-markdown-chart@2.0.0-rc.138(@vuepress/bundler-vite@2.0.0-rc.33(@types/node@26.6.11)(@vue/compiler-sfc@3.5.46)(supports-color@7.2.0)(typescript@5.9.3))(chart.js@4.6.2)(echarts@6.1.0)(flowchart.ts@3.0.1)(markdown-it@14.3.3)(mermaid@12.4.0)(typescript@5.9.3)(vuepress@2.0.0-rc.33(@vue/compiler-sfc@3.5.46)(@vuepress/bundler-vite@2.0.0-rc.33(@types/node@26.6.11)(@vue/compiler-sfc@3.5.46)(supports-color@7.2.0)(typescript@5.9.3))(rolldown@1.2.16)(supports-color@7.2.0)(typescript@5.9.3)(vite@8.4.0(@types/node@26.6.11))(vue@3.5.46(typescript@5.9.3)))':
+  '@vuepress/plugin-markdown-chart@2.0.0-rc.142(@vuepress/bundler-vite@2.0.0-rc.33(@types/node@26.6.11)(@vue/compiler-sfc@3.5.46)(supports-color@7.2.0)(typescript@5.9.3))(chart.js@4.6.2)(echarts@6.1.0)(flowchart.ts@3.0.1)(markdown-it@14.3.3)(mermaid@12.4.0)(typescript@5.9.3)(vuepress@2.0.0-rc.33(@vue/compiler-sfc@3.5.46)(@vuepress/bundler-vite@2.0.0-rc.33(@types/node@26.6.11)(@vue/compiler-sfc@3.5.46)(supports-color@7.2.0)(typescript@5.9.3))(rolldown@1.2.16)(supports-color@7.2.0)(typescript@5.9.3)(vite@8.4.0(@types/node@26.6.11))(vue@3.5.46(typescript@5.9.3)))':
     dependencies:
       '@mdit/helper': 1.2.1(markdown-it@14.3.3)
       '@mdit/plugin-container': 2.2.0(markdown-it@14.3.3)
       '@mdit/plugin-plantuml': 2.1.0(markdown-it@14.3.3)
-      '@vuepress/helper': 2.0.0-rc.138(@vuepress/bundler-vite@2.0.0-rc.33(@types/node@26.6.11)(@vue/compiler-sfc@3.5.46)(supports-color@7.2.0)(typescript@5.9.3))(typescript@5.9.3)(vuepress@2.0.0-rc.33(@vue/compiler-sfc@3.5.46)(@vuepress/bundler-vite@2.0.0-rc.33(@types/node@26.6.11)(@vue/compiler-sfc@3.5.46)(supports-color@7.2.0)(typescript@5.9.3))(rolldown@1.2.16)(supports-color@7.2.0)(typescript@5.9.3)(vite@8.4.0(@types/node@26.6.11))(vue@3.5.46(typescript@5.9.3)))
+      '@vuepress/helper': 2.0.0-rc.142(@vuepress/bundler-vite@2.0.0-rc.33(@types/node@26.6.11)(@vue/compiler-sfc@3.5.46)(supports-color@7.2.0)(typescript@5.9.3))(typescript@5.9.3)(vuepress@2.0.0-rc.33(@vue/compiler-sfc@3.5.46)(@vuepress/bundler-vite@2.0.0-rc.33(@types/node@26.6.11)(@vue/compiler-sfc@3.5.46)(supports-color@7.2.0)(typescript@5.9.3))(rolldown@1.2.16)(supports-color@7.2.0)(typescript@5.9.3)(vite@8.4.0(@types/node@26.6.11))(vue@3.5.46(typescript@5.9.3)))
       '@vueuse/core': 15.1.0(vue@3.5.46(typescript@5.9.3))
       vue: 3.5.46(typescript@5.9.3)
       vuepress: 2.0.0-rc.33(@vue/compiler-sfc@3.5.46)(@vuepress/bundler-vite@2.0.0-rc.33(@types/node@26.6.11)(@vue/compiler-sfc@3.5.46)(supports-color@7.2.0)(typescript@5.9.3))(rolldown@1.2.16)(supports-color@7.2.0)(typescript@5.9.3)(vite@8.4.0(@types/node@26.6.11))(vue@3.5.46(typescript@5.9.3))
@@ -5412,12 +5393,12 @@ snapshots:
       - markdown-it
       - typescript
 
-  '@vuepress/plugin-markdown-hint@2.0.0-rc.138(@vuepress/bundler-vite@2.0.0-rc.33(@types/node@26.6.11)(@vue/compiler-sfc@3.5.46)(supports-color@7.2.0)(typescript@5.9.3))(markdown-it@14.3.3)(typescript@5.9.3)(vue@3.5.46(typescript@5.9.3))(vuepress@2.0.0-rc.33(@vue/compiler-sfc@3.5.46)(@vuepress/bundler-vite@2.0.0-rc.33(@types/node@26.6.11)(@vue/compiler-sfc@3.5.46)(supports-color@7.2.0)(typescript@5.9.3))(rolldown@1.2.16)(supports-color@7.2.0)(typescript@5.9.3)(vite@8.4.0(@types/node@26.6.11))(vue@3.5.46(typescript@5.9.3)))':
+  '@vuepress/plugin-markdown-hint@2.0.0-rc.142(@vuepress/bundler-vite@2.0.0-rc.33(@types/node@26.6.11)(@vue/compiler-sfc@3.5.46)(supports-color@7.2.0)(typescript@5.9.3))(markdown-it@14.3.3)(typescript@5.9.3)(vue@3.5.46(typescript@5.9.3))(vuepress@2.0.0-rc.33(@vue/compiler-sfc@3.5.46)(@vuepress/bundler-vite@2.0.0-rc.33(@types/node@26.6.11)(@vue/compiler-sfc@3.5.46)(supports-color@7.2.0)(typescript@5.9.3))(rolldown@1.2.16)(supports-color@7.2.0)(typescript@5.9.3)(vite@8.4.0(@types/node@26.6.11))(vue@3.5.46(typescript@5.9.3)))':
     dependencies:
       '@mdit/helper': 1.2.1(markdown-it@14.3.3)
       '@mdit/plugin-alert': 2.2.0(markdown-it@14.3.3)
       '@mdit/plugin-container': 2.2.0(markdown-it@14.3.3)
-      '@vuepress/helper': 2.0.0-rc.138(@vuepress/bundler-vite@2.0.0-rc.33(@types/node@26.6.11)(@vue/compiler-sfc@3.5.46)(supports-color@7.2.0)(typescript@5.9.3))(typescript@5.9.3)(vuepress@2.0.0-rc.33(@vue/compiler-sfc@3.5.46)(@vuepress/bundler-vite@2.0.0-rc.33(@types/node@26.6.11)(@vue/compiler-sfc@3.5.46)(supports-color@7.2.0)(typescript@5.9.3))(rolldown@1.2.16)(supports-color@7.2.0)(typescript@5.9.3)(vite@8.4.0(@types/node@26.6.11))(vue@3.5.46(typescript@5.9.3)))
+      '@vuepress/helper': 2.0.0-rc.142(@vuepress/bundler-vite@2.0.0-rc.33(@types/node@26.6.11)(@vue/compiler-sfc@3.5.46)(supports-color@7.2.0)(typescript@5.9.3))(typescript@5.9.3)(vuepress@2.0.0-rc.33(@vue/compiler-sfc@3.5.46)(@vuepress/bundler-vite@2.0.0-rc.33(@types/node@26.6.11)(@vue/compiler-sfc@3.5.46)(supports-color@7.2.0)(typescript@5.9.3))(rolldown@1.2.16)(supports-color@7.2.0)(typescript@5.9.3)(vite@8.4.0(@types/node@26.6.11))(vue@3.5.46(typescript@5.9.3)))
       '@vueuse/core': 15.1.0(vue@3.5.46(typescript@5.9.3))
       vuepress: 2.0.0-rc.33(@vue/compiler-sfc@3.5.46)(@vuepress/bundler-vite@2.0.0-rc.33(@types/node@26.6.11)(@vue/compiler-sfc@3.5.46)(supports-color@7.2.0)(typescript@5.9.3))(rolldown@1.2.16)(supports-color@7.2.0)(typescript@5.9.3)(vite@8.4.0(@types/node@26.6.11))(vue@3.5.46(typescript@5.9.3))
     transitivePeerDependencies:
@@ -5428,13 +5409,13 @@ snapshots:
       - typescript
       - vue
 
-  '@vuepress/plugin-markdown-image@2.0.0-rc.138(@vuepress/bundler-vite@2.0.0-rc.33(@types/node@26.6.11)(@vue/compiler-sfc@3.5.46)(supports-color@7.2.0)(typescript@5.9.3))(markdown-it@14.3.3)(typescript@5.9.3)(vuepress@2.0.0-rc.33(@vue/compiler-sfc@3.5.46)(@vuepress/bundler-vite@2.0.0-rc.33(@types/node@26.6.11)(@vue/compiler-sfc@3.5.46)(supports-color@7.2.0)(typescript@5.9.3))(rolldown@1.2.16)(supports-color@7.2.0)(typescript@5.9.3)(vite@8.4.0(@types/node@26.6.11))(vue@3.5.46(typescript@5.9.3)))':
+  '@vuepress/plugin-markdown-image@2.0.0-rc.142(@vuepress/bundler-vite@2.0.0-rc.33(@types/node@26.6.11)(@vue/compiler-sfc@3.5.46)(supports-color@7.2.0)(typescript@5.9.3))(markdown-it@14.3.3)(typescript@5.9.3)(vuepress@2.0.0-rc.33(@vue/compiler-sfc@3.5.46)(@vuepress/bundler-vite@2.0.0-rc.33(@types/node@26.6.11)(@vue/compiler-sfc@3.5.46)(supports-color@7.2.0)(typescript@5.9.3))(rolldown@1.2.16)(supports-color@7.2.0)(typescript@5.9.3)(vite@8.4.0(@types/node@26.6.11))(vue@3.5.46(typescript@5.9.3)))':
     dependencies:
       '@mdit/plugin-figure': 1.3.0(markdown-it@14.3.3)
       '@mdit/plugin-img-lazyload': 1.1.5(markdown-it@14.3.3)
       '@mdit/plugin-img-mark': 1.1.5(markdown-it@14.3.3)
       '@mdit/plugin-img-size': 1.3.0(markdown-it@14.3.3)
-      '@vuepress/helper': 2.0.0-rc.138(@vuepress/bundler-vite@2.0.0-rc.33(@types/node@26.6.11)(@vue/compiler-sfc@3.5.46)(supports-color@7.2.0)(typescript@5.9.3))(typescript@5.9.3)(vuepress@2.0.0-rc.33(@vue/compiler-sfc@3.5.46)(@vuepress/bundler-vite@2.0.0-rc.33(@types/node@26.6.11)(@vue/compiler-sfc@3.5.46)(supports-color@7.2.0)(typescript@5.9.3))(rolldown@1.2.16)(supports-color@7.2.0)(typescript@5.9.3)(vite@8.4.0(@types/node@26.6.11))(vue@3.5.46(typescript@5.9.3)))
+      '@vuepress/helper': 2.0.0-rc.142(@vuepress/bundler-vite@2.0.0-rc.33(@types/node@26.6.11)(@vue/compiler-sfc@3.5.46)(supports-color@7.2.0)(typescript@5.9.3))(typescript@5.9.3)(vuepress@2.0.0-rc.33(@vue/compiler-sfc@3.5.46)(@vuepress/bundler-vite@2.0.0-rc.33(@types/node@26.6.11)(@vue/compiler-sfc@3.5.46)(supports-color@7.2.0)(typescript@5.9.3))(rolldown@1.2.16)(supports-color@7.2.0)(typescript@5.9.3)(vite@8.4.0(@types/node@26.6.11))(vue@3.5.46(typescript@5.9.3)))
       vuepress: 2.0.0-rc.33(@vue/compiler-sfc@3.5.46)(@vuepress/bundler-vite@2.0.0-rc.33(@types/node@26.6.11)(@vue/compiler-sfc@3.5.46)(supports-color@7.2.0)(typescript@5.9.3))(rolldown@1.2.16)(supports-color@7.2.0)(typescript@5.9.3)(vite@8.4.0(@types/node@26.6.11))(vue@3.5.46(typescript@5.9.3))
     transitivePeerDependencies:
       - '@vuepress/bundler-rspack'
@@ -5443,10 +5424,10 @@ snapshots:
       - markdown-it
       - typescript
 
-  '@vuepress/plugin-markdown-include@2.0.0-rc.138(@vuepress/bundler-vite@2.0.0-rc.33(@types/node@26.6.11)(@vue/compiler-sfc@3.5.46)(supports-color@7.2.0)(typescript@5.9.3))(markdown-it@14.3.3)(typescript@5.9.3)(vuepress@2.0.0-rc.33(@vue/compiler-sfc@3.5.46)(@vuepress/bundler-vite@2.0.0-rc.33(@types/node@26.6.11)(@vue/compiler-sfc@3.5.46)(supports-color@7.2.0)(typescript@5.9.3))(rolldown@1.2.16)(supports-color@7.2.0)(typescript@5.9.3)(vite@8.4.0(@types/node@26.6.11))(vue@3.5.46(typescript@5.9.3)))':
+  '@vuepress/plugin-markdown-include@2.0.0-rc.142(@vuepress/bundler-vite@2.0.0-rc.33(@types/node@26.6.11)(@vue/compiler-sfc@3.5.46)(supports-color@7.2.0)(typescript@5.9.3))(markdown-it@14.3.3)(typescript@5.9.3)(vuepress@2.0.0-rc.33(@vue/compiler-sfc@3.5.46)(@vuepress/bundler-vite@2.0.0-rc.33(@types/node@26.6.11)(@vue/compiler-sfc@3.5.46)(supports-color@7.2.0)(typescript@5.9.3))(rolldown@1.2.16)(supports-color@7.2.0)(typescript@5.9.3)(vite@8.4.0(@types/node@26.6.11))(vue@3.5.46(typescript@5.9.3)))':
     dependencies:
       '@mdit/plugin-include': 2.0.1(markdown-it@14.3.3)
-      '@vuepress/helper': 2.0.0-rc.138(@vuepress/bundler-vite@2.0.0-rc.33(@types/node@26.6.11)(@vue/compiler-sfc@3.5.46)(supports-color@7.2.0)(typescript@5.9.3))(typescript@5.9.3)(vuepress@2.0.0-rc.33(@vue/compiler-sfc@3.5.46)(@vuepress/bundler-vite@2.0.0-rc.33(@types/node@26.6.11)(@vue/compiler-sfc@3.5.46)(supports-color@7.2.0)(typescript@5.9.3))(rolldown@1.2.16)(supports-color@7.2.0)(typescript@5.9.3)(vite@8.4.0(@types/node@26.6.11))(vue@3.5.46(typescript@5.9.3)))
+      '@vuepress/helper': 2.0.0-rc.142(@vuepress/bundler-vite@2.0.0-rc.33(@types/node@26.6.11)(@vue/compiler-sfc@3.5.46)(supports-color@7.2.0)(typescript@5.9.3))(typescript@5.9.3)(vuepress@2.0.0-rc.33(@vue/compiler-sfc@3.5.46)(@vuepress/bundler-vite@2.0.0-rc.33(@types/node@26.6.11)(@vue/compiler-sfc@3.5.46)(supports-color@7.2.0)(typescript@5.9.3))(rolldown@1.2.16)(supports-color@7.2.0)(typescript@5.9.3)(vite@8.4.0(@types/node@26.6.11))(vue@3.5.46(typescript@5.9.3)))
       vuepress: 2.0.0-rc.33(@vue/compiler-sfc@3.5.46)(@vuepress/bundler-vite@2.0.0-rc.33(@types/node@26.6.11)(@vue/compiler-sfc@3.5.46)(supports-color@7.2.0)(typescript@5.9.3))(rolldown@1.2.16)(supports-color@7.2.0)(typescript@5.9.3)(vite@8.4.0(@types/node@26.6.11))(vue@3.5.46(typescript@5.9.3))
     transitivePeerDependencies:
       - '@vuepress/bundler-rspack'
@@ -5455,11 +5436,11 @@ snapshots:
       - markdown-it
       - typescript
 
-  '@vuepress/plugin-markdown-math@2.0.0-rc.138(@mathjax/mathjax-newcm-font@4.1.3)(@mathjax/src@4.1.3)(@vuepress/bundler-vite@2.0.0-rc.33(@types/node@26.6.11)(@vue/compiler-sfc@3.5.46)(supports-color@7.2.0)(typescript@5.9.3))(katex@0.19.1)(markdown-it@14.3.3)(typescript@5.9.3)(vuepress@2.0.0-rc.33(@vue/compiler-sfc@3.5.46)(@vuepress/bundler-vite@2.0.0-rc.33(@types/node@26.6.11)(@vue/compiler-sfc@3.5.46)(supports-color@7.2.0)(typescript@5.9.3))(rolldown@1.2.16)(supports-color@7.2.0)(typescript@5.9.3)(vite@8.4.0(@types/node@26.6.11))(vue@3.5.46(typescript@5.9.3)))':
+  '@vuepress/plugin-markdown-math@2.0.0-rc.142(@mathjax/mathjax-newcm-font@4.1.3)(@mathjax/src@4.1.3)(@vuepress/bundler-vite@2.0.0-rc.33(@types/node@26.6.11)(@vue/compiler-sfc@3.5.46)(supports-color@7.2.0)(typescript@5.9.3))(katex@0.19.1)(markdown-it@14.3.3)(typescript@5.9.3)(vuepress@2.0.0-rc.33(@vue/compiler-sfc@3.5.46)(@vuepress/bundler-vite@2.0.0-rc.33(@types/node@26.6.11)(@vue/compiler-sfc@3.5.46)(supports-color@7.2.0)(typescript@5.9.3))(rolldown@1.2.16)(supports-color@7.2.0)(typescript@5.9.3)(vite@8.4.0(@types/node@26.6.11))(vue@3.5.46(typescript@5.9.3)))':
     dependencies:
       '@mdit/plugin-katex-slim': 1.2.1(katex@0.19.1)(markdown-it@14.3.3)
       '@mdit/plugin-mathjax-slim': 2.1.1(@mathjax/mathjax-newcm-font@4.1.3)(@mathjax/src@4.1.3)(markdown-it@14.3.3)
-      '@vuepress/helper': 2.0.0-rc.138(@vuepress/bundler-vite@2.0.0-rc.33(@types/node@26.6.11)(@vue/compiler-sfc@3.5.46)(supports-color@7.2.0)(typescript@5.9.3))(typescript@5.9.3)(vuepress@2.0.0-rc.33(@vue/compiler-sfc@3.5.46)(@vuepress/bundler-vite@2.0.0-rc.33(@types/node@26.6.11)(@vue/compiler-sfc@3.5.46)(supports-color@7.2.0)(typescript@5.9.3))(rolldown@1.2.16)(supports-color@7.2.0)(typescript@5.9.3)(vite@8.4.0(@types/node@26.6.11))(vue@3.5.46(typescript@5.9.3)))
+      '@vuepress/helper': 2.0.0-rc.142(@vuepress/bundler-vite@2.0.0-rc.33(@types/node@26.6.11)(@vue/compiler-sfc@3.5.46)(supports-color@7.2.0)(typescript@5.9.3))(typescript@5.9.3)(vuepress@2.0.0-rc.33(@vue/compiler-sfc@3.5.46)(@vuepress/bundler-vite@2.0.0-rc.33(@types/node@26.6.11)(@vue/compiler-sfc@3.5.46)(supports-color@7.2.0)(typescript@5.9.3))(rolldown@1.2.16)(supports-color@7.2.0)(typescript@5.9.3)(vite@8.4.0(@types/node@26.6.11))(vue@3.5.46(typescript@5.9.3)))
       vue: 3.5.46(typescript@5.9.3)
       vuepress: 2.0.0-rc.33(@vue/compiler-sfc@3.5.46)(@vuepress/bundler-vite@2.0.0-rc.33(@types/node@26.6.11)(@vue/compiler-sfc@3.5.46)(supports-color@7.2.0)(typescript@5.9.3))(rolldown@1.2.16)(supports-color@7.2.0)(typescript@5.9.3)(vite@8.4.0(@types/node@26.6.11))(vue@3.5.46(typescript@5.9.3))
     optionalDependencies:
@@ -5473,9 +5454,9 @@ snapshots:
       - markdown-it
       - typescript
 
-  '@vuepress/plugin-nprogress@2.0.0-rc.138(@vuepress/bundler-vite@2.0.0-rc.33(@types/node@26.6.11)(@vue/compiler-sfc@3.5.46)(supports-color@7.2.0)(typescript@5.9.3))(typescript@5.9.3)(vuepress@2.0.0-rc.33(@vue/compiler-sfc@3.5.46)(@vuepress/bundler-vite@2.0.0-rc.33(@types/node@26.6.11)(@vue/compiler-sfc@3.5.46)(supports-color@7.2.0)(typescript@5.9.3))(rolldown@1.2.16)(supports-color@7.2.0)(typescript@5.9.3)(vite@8.4.0(@types/node@26.6.11))(vue@3.5.46(typescript@5.9.3)))':
+  '@vuepress/plugin-nprogress@2.0.0-rc.142(@vuepress/bundler-vite@2.0.0-rc.33(@types/node@26.6.11)(@vue/compiler-sfc@3.5.46)(supports-color@7.2.0)(typescript@5.9.3))(typescript@5.9.3)(vuepress@2.0.0-rc.33(@vue/compiler-sfc@3.5.46)(@vuepress/bundler-vite@2.0.0-rc.33(@types/node@26.6.11)(@vue/compiler-sfc@3.5.46)(supports-color@7.2.0)(typescript@5.9.3))(rolldown@1.2.16)(supports-color@7.2.0)(typescript@5.9.3)(vite@8.4.0(@types/node@26.6.11))(vue@3.5.46(typescript@5.9.3)))':
     dependencies:
-      '@vuepress/helper': 2.0.0-rc.138(@vuepress/bundler-vite@2.0.0-rc.33(@types/node@26.6.11)(@vue/compiler-sfc@3.5.46)(supports-color@7.2.0)(typescript@5.9.3))(typescript@5.9.3)(vuepress@2.0.0-rc.33(@vue/compiler-sfc@3.5.46)(@vuepress/bundler-vite@2.0.0-rc.33(@types/node@26.6.11)(@vue/compiler-sfc@3.5.46)(supports-color@7.2.0)(typescript@5.9.3))(rolldown@1.2.16)(supports-color@7.2.0)(typescript@5.9.3)(vite@8.4.0(@types/node@26.6.11))(vue@3.5.46(typescript@5.9.3)))
+      '@vuepress/helper': 2.0.0-rc.142(@vuepress/bundler-vite@2.0.0-rc.33(@types/node@26.6.11)(@vue/compiler-sfc@3.5.46)(supports-color@7.2.0)(typescript@5.9.3))(typescript@5.9.3)(vuepress@2.0.0-rc.33(@vue/compiler-sfc@3.5.46)(@vuepress/bundler-vite@2.0.0-rc.33(@types/node@26.6.11)(@vue/compiler-sfc@3.5.46)(supports-color@7.2.0)(typescript@5.9.3))(rolldown@1.2.16)(supports-color@7.2.0)(typescript@5.9.3)(vite@8.4.0(@types/node@26.6.11))(vue@3.5.46(typescript@5.9.3)))
       vue: 3.5.46(typescript@5.9.3)
       vuepress: 2.0.0-rc.33(@vue/compiler-sfc@3.5.46)(@vuepress/bundler-vite@2.0.0-rc.33(@types/node@26.6.11)(@vue/compiler-sfc@3.5.46)(supports-color@7.2.0)(typescript@5.9.3))(rolldown@1.2.16)(supports-color@7.2.0)(typescript@5.9.3)(vite@8.4.0(@types/node@26.6.11))(vue@3.5.46(typescript@5.9.3))
     transitivePeerDependencies:
@@ -5484,9 +5465,9 @@ snapshots:
       - '@vuepress/bundler-webpack'
       - typescript
 
-  '@vuepress/plugin-photo-swipe@2.0.0-rc.138(@vuepress/bundler-vite@2.0.0-rc.33(@types/node@26.6.11)(@vue/compiler-sfc@3.5.46)(supports-color@7.2.0)(typescript@5.9.3))(typescript@5.9.3)(vuepress@2.0.0-rc.33(@vue/compiler-sfc@3.5.46)(@vuepress/bundler-vite@2.0.0-rc.33(@types/node@26.6.11)(@vue/compiler-sfc@3.5.46)(supports-color@7.2.0)(typescript@5.9.3))(rolldown@1.2.16)(supports-color@7.2.0)(typescript@5.9.3)(vite@8.4.0(@types/node@26.6.11))(vue@3.5.46(typescript@5.9.3)))':
+  '@vuepress/plugin-photo-swipe@2.0.0-rc.142(@vuepress/bundler-vite@2.0.0-rc.33(@types/node@26.6.11)(@vue/compiler-sfc@3.5.46)(supports-color@7.2.0)(typescript@5.9.3))(typescript@5.9.3)(vuepress@2.0.0-rc.33(@vue/compiler-sfc@3.5.46)(@vuepress/bundler-vite@2.0.0-rc.33(@types/node@26.6.11)(@vue/compiler-sfc@3.5.46)(supports-color@7.2.0)(typescript@5.9.3))(rolldown@1.2.16)(supports-color@7.2.0)(typescript@5.9.3)(vite@8.4.0(@types/node@26.6.11))(vue@3.5.46(typescript@5.9.3)))':
     dependencies:
-      '@vuepress/helper': 2.0.0-rc.138(@vuepress/bundler-vite@2.0.0-rc.33(@types/node@26.6.11)(@vue/compiler-sfc@3.5.46)(supports-color@7.2.0)(typescript@5.9.3))(typescript@5.9.3)(vuepress@2.0.0-rc.33(@vue/compiler-sfc@3.5.46)(@vuepress/bundler-vite@2.0.0-rc.33(@types/node@26.6.11)(@vue/compiler-sfc@3.5.46)(supports-color@7.2.0)(typescript@5.9.3))(rolldown@1.2.16)(supports-color@7.2.0)(typescript@5.9.3)(vite@8.4.0(@types/node@26.6.11))(vue@3.5.46(typescript@5.9.3)))
+      '@vuepress/helper': 2.0.0-rc.142(@vuepress/bundler-vite@2.0.0-rc.33(@types/node@26.6.11)(@vue/compiler-sfc@3.5.46)(supports-color@7.2.0)(typescript@5.9.3))(typescript@5.9.3)(vuepress@2.0.0-rc.33(@vue/compiler-sfc@3.5.46)(@vuepress/bundler-vite@2.0.0-rc.33(@types/node@26.6.11)(@vue/compiler-sfc@3.5.46)(supports-color@7.2.0)(typescript@5.9.3))(rolldown@1.2.16)(supports-color@7.2.0)(typescript@5.9.3)(vite@8.4.0(@types/node@26.6.11))(vue@3.5.46(typescript@5.9.3)))
       '@vueuse/core': 15.1.0(vue@3.5.46(typescript@5.9.3))
       photoswipe: 5.4.4
       vue: 3.5.46(typescript@5.9.3)
@@ -5497,9 +5478,9 @@ snapshots:
       - '@vuepress/bundler-webpack'
       - typescript
 
-  '@vuepress/plugin-reading-time@2.0.0-rc.138(@vuepress/bundler-vite@2.0.0-rc.33(@types/node@26.6.11)(@vue/compiler-sfc@3.5.46)(supports-color@7.2.0)(typescript@5.9.3))(typescript@5.9.3)(vuepress@2.0.0-rc.33(@vue/compiler-sfc@3.5.46)(@vuepress/bundler-vite@2.0.0-rc.33(@types/node@26.6.11)(@vue/compiler-sfc@3.5.46)(supports-color@7.2.0)(typescript@5.9.3))(rolldown@1.2.16)(supports-color@7.2.0)(typescript@5.9.3)(vite@8.4.0(@types/node@26.6.11))(vue@3.5.46(typescript@5.9.3)))':
+  '@vuepress/plugin-reading-time@2.0.0-rc.142(@vuepress/bundler-vite@2.0.0-rc.33(@types/node@26.6.11)(@vue/compiler-sfc@3.5.46)(supports-color@7.2.0)(typescript@5.9.3))(typescript@5.9.3)(vuepress@2.0.0-rc.33(@vue/compiler-sfc@3.5.46)(@vuepress/bundler-vite@2.0.0-rc.33(@types/node@26.6.11)(@vue/compiler-sfc@3.5.46)(supports-color@7.2.0)(typescript@5.9.3))(rolldown@1.2.16)(supports-color@7.2.0)(typescript@5.9.3)(vite@8.4.0(@types/node@26.6.11))(vue@3.5.46(typescript@5.9.3)))':
     dependencies:
-      '@vuepress/helper': 2.0.0-rc.138(@vuepress/bundler-vite@2.0.0-rc.33(@types/node@26.6.11)(@vue/compiler-sfc@3.5.46)(supports-color@7.2.0)(typescript@5.9.3))(typescript@5.9.3)(vuepress@2.0.0-rc.33(@vue/compiler-sfc@3.5.46)(@vuepress/bundler-vite@2.0.0-rc.33(@types/node@26.6.11)(@vue/compiler-sfc@3.5.46)(supports-color@7.2.0)(typescript@5.9.3))(rolldown@1.2.16)(supports-color@7.2.0)(typescript@5.9.3)(vite@8.4.0(@types/node@26.6.11))(vue@3.5.46(typescript@5.9.3)))
+      '@vuepress/helper': 2.0.0-rc.142(@vuepress/bundler-vite@2.0.0-rc.33(@types/node@26.6.11)(@vue/compiler-sfc@3.5.46)(supports-color@7.2.0)(typescript@5.9.3))(typescript@5.9.3)(vuepress@2.0.0-rc.33(@vue/compiler-sfc@3.5.46)(@vuepress/bundler-vite@2.0.0-rc.33(@types/node@26.6.11)(@vue/compiler-sfc@3.5.46)(supports-color@7.2.0)(typescript@5.9.3))(rolldown@1.2.16)(supports-color@7.2.0)(typescript@5.9.3)(vite@8.4.0(@types/node@26.6.11))(vue@3.5.46(typescript@5.9.3)))
       vue: 3.5.46(typescript@5.9.3)
       vuepress: 2.0.0-rc.33(@vue/compiler-sfc@3.5.46)(@vuepress/bundler-vite@2.0.0-rc.33(@types/node@26.6.11)(@vue/compiler-sfc@3.5.46)(supports-color@7.2.0)(typescript@5.9.3))(rolldown@1.2.16)(supports-color@7.2.0)(typescript@5.9.3)(vite@8.4.0(@types/node@26.6.11))(vue@3.5.46(typescript@5.9.3))
     transitivePeerDependencies:
@@ -5508,9 +5489,9 @@ snapshots:
       - '@vuepress/bundler-webpack'
       - typescript
 
-  '@vuepress/plugin-replace-assets@2.0.0-rc.138(@vuepress/bundler-vite@2.0.0-rc.33(@types/node@26.6.11)(@vue/compiler-sfc@3.5.46)(supports-color@7.2.0)(typescript@5.9.3))(rolldown@1.2.16)(typescript@5.9.3)(vite@8.4.0(@types/node@26.6.11))(vuepress@2.0.0-rc.33(@vue/compiler-sfc@3.5.46)(@vuepress/bundler-vite@2.0.0-rc.33(@types/node@26.6.11)(@vue/compiler-sfc@3.5.46)(supports-color@7.2.0)(typescript@5.9.3))(rolldown@1.2.16)(supports-color@7.2.0)(typescript@5.9.3)(vite@8.4.0(@types/node@26.6.11))(vue@3.5.46(typescript@5.9.3)))':
+  '@vuepress/plugin-replace-assets@2.0.0-rc.142(@vuepress/bundler-vite@2.0.0-rc.33(@types/node@26.6.11)(@vue/compiler-sfc@3.5.46)(supports-color@7.2.0)(typescript@5.9.3))(rolldown@1.2.16)(typescript@5.9.3)(vite@8.4.0(@types/node@26.6.11))(vuepress@2.0.0-rc.33(@vue/compiler-sfc@3.5.46)(@vuepress/bundler-vite@2.0.0-rc.33(@types/node@26.6.11)(@vue/compiler-sfc@3.5.46)(supports-color@7.2.0)(typescript@5.9.3))(rolldown@1.2.16)(supports-color@7.2.0)(typescript@5.9.3)(vite@8.4.0(@types/node@26.6.11))(vue@3.5.46(typescript@5.9.3)))':
     dependencies:
-      '@vuepress/helper': 2.0.0-rc.138(@vuepress/bundler-vite@2.0.0-rc.33(@types/node@26.6.11)(@vue/compiler-sfc@3.5.46)(supports-color@7.2.0)(typescript@5.9.3))(typescript@5.9.3)(vuepress@2.0.0-rc.33(@vue/compiler-sfc@3.5.46)(@vuepress/bundler-vite@2.0.0-rc.33(@types/node@26.6.11)(@vue/compiler-sfc@3.5.46)(supports-color@7.2.0)(typescript@5.9.3))(rolldown@1.2.16)(supports-color@7.2.0)(typescript@5.9.3)(vite@8.4.0(@types/node@26.6.11))(vue@3.5.46(typescript@5.9.3)))
+      '@vuepress/helper': 2.0.0-rc.142(@vuepress/bundler-vite@2.0.0-rc.33(@types/node@26.6.11)(@vue/compiler-sfc@3.5.46)(supports-color@7.2.0)(typescript@5.9.3))(typescript@5.9.3)(vuepress@2.0.0-rc.33(@vue/compiler-sfc@3.5.46)(@vuepress/bundler-vite@2.0.0-rc.33(@types/node@26.6.11)(@vue/compiler-sfc@3.5.46)(supports-color@7.2.0)(typescript@5.9.3))(rolldown@1.2.16)(supports-color@7.2.0)(typescript@5.9.3)(vite@8.4.0(@types/node@26.6.11))(vue@3.5.46(typescript@5.9.3)))
       magic-string: 1.4.5
       unplugin: 3.7.0(rolldown@1.2.16)(vite@8.4.0(@types/node@26.6.11))
       vuepress: 2.0.0-rc.33(@vue/compiler-sfc@3.5.46)(@vuepress/bundler-vite@2.0.0-rc.33(@types/node@26.6.11)(@vue/compiler-sfc@3.5.46)(supports-color@7.2.0)(typescript@5.9.3))(rolldown@1.2.16)(supports-color@7.2.0)(typescript@5.9.3)(vite@8.4.0(@types/node@26.6.11))(vue@3.5.46(typescript@5.9.3))
@@ -5530,9 +5511,9 @@ snapshots:
       - vite
       - webpack
 
-  '@vuepress/plugin-seo@2.0.0-rc.138(@vuepress/bundler-vite@2.0.0-rc.33(@types/node@26.6.11)(@vue/compiler-sfc@3.5.46)(supports-color@7.2.0)(typescript@5.9.3))(typescript@5.9.3)(vuepress@2.0.0-rc.33(@vue/compiler-sfc@3.5.46)(@vuepress/bundler-vite@2.0.0-rc.33(@types/node@26.6.11)(@vue/compiler-sfc@3.5.46)(supports-color@7.2.0)(typescript@5.9.3))(rolldown@1.2.16)(supports-color@7.2.0)(typescript@5.9.3)(vite@8.4.0(@types/node@26.6.11))(vue@3.5.46(typescript@5.9.3)))':
+  '@vuepress/plugin-seo@2.0.0-rc.142(@vuepress/bundler-vite@2.0.0-rc.33(@types/node@26.6.11)(@vue/compiler-sfc@3.5.46)(supports-color@7.2.0)(typescript@5.9.3))(typescript@5.9.3)(vuepress@2.0.0-rc.33(@vue/compiler-sfc@3.5.46)(@vuepress/bundler-vite@2.0.0-rc.33(@types/node@26.6.11)(@vue/compiler-sfc@3.5.46)(supports-color@7.2.0)(typescript@5.9.3))(rolldown@1.2.16)(supports-color@7.2.0)(typescript@5.9.3)(vite@8.4.0(@types/node@26.6.11))(vue@3.5.46(typescript@5.9.3)))':
     dependencies:
-      '@vuepress/helper': 2.0.0-rc.138(@vuepress/bundler-vite@2.0.0-rc.33(@types/node@26.6.11)(@vue/compiler-sfc@3.5.46)(supports-color@7.2.0)(typescript@5.9.3))(typescript@5.9.3)(vuepress@2.0.0-rc.33(@vue/compiler-sfc@3.5.46)(@vuepress/bundler-vite@2.0.0-rc.33(@types/node@26.6.11)(@vue/compiler-sfc@3.5.46)(supports-color@7.2.0)(typescript@5.9.3))(rolldown@1.2.16)(supports-color@7.2.0)(typescript@5.9.3)(vite@8.4.0(@types/node@26.6.11))(vue@3.5.46(typescript@5.9.3)))
+      '@vuepress/helper': 2.0.0-rc.142(@vuepress/bundler-vite@2.0.0-rc.33(@types/node@26.6.11)(@vue/compiler-sfc@3.5.46)(supports-color@7.2.0)(typescript@5.9.3))(typescript@5.9.3)(vuepress@2.0.0-rc.33(@vue/compiler-sfc@3.5.46)(@vuepress/bundler-vite@2.0.0-rc.33(@types/node@26.6.11)(@vue/compiler-sfc@3.5.46)(supports-color@7.2.0)(typescript@5.9.3))(rolldown@1.2.16)(supports-color@7.2.0)(typescript@5.9.3)(vite@8.4.0(@types/node@26.6.11))(vue@3.5.46(typescript@5.9.3)))
       vuepress: 2.0.0-rc.33(@vue/compiler-sfc@3.5.46)(@vuepress/bundler-vite@2.0.0-rc.33(@types/node@26.6.11)(@vue/compiler-sfc@3.5.46)(supports-color@7.2.0)(typescript@5.9.3))(rolldown@1.2.16)(supports-color@7.2.0)(typescript@5.9.3)(vite@8.4.0(@types/node@26.6.11))(vue@3.5.46(typescript@5.9.3))
     transitivePeerDependencies:
       - '@vuepress/bundler-rspack'
@@ -5540,11 +5521,11 @@ snapshots:
       - '@vuepress/bundler-webpack'
       - typescript
 
-  '@vuepress/plugin-shiki@2.0.0-rc.138(@vuepress/bundler-vite@2.0.0-rc.33(@types/node@26.6.11)(@vue/compiler-sfc@3.5.46)(supports-color@7.2.0)(typescript@5.9.3))(@vuepress/shiki-twoslash@2.0.0-rc.135(@vuepress/bundler-vite@2.0.0-rc.33(@types/node@26.6.11)(@vue/compiler-sfc@3.5.46)(supports-color@7.2.0)(typescript@5.9.3))(supports-color@7.2.0)(typescript@5.9.3)(vuepress@2.0.0-rc.33(@vue/compiler-sfc@3.5.46)(@vuepress/bundler-vite@2.0.0-rc.33(@types/node@26.6.11)(@vue/compiler-sfc@3.5.46)(supports-color@7.2.0)(typescript@5.9.3))(rolldown@1.2.16)(supports-color@7.2.0)(typescript@5.9.3)(vite@8.4.0(@types/node@26.6.11))(vue@3.5.46(typescript@5.9.3))))(@vueuse/core@15.1.0(vue@3.5.46(typescript@5.9.3)))(typescript@5.9.3)(vuepress@2.0.0-rc.33(@vue/compiler-sfc@3.5.46)(@vuepress/bundler-vite@2.0.0-rc.33(@types/node@26.6.11)(@vue/compiler-sfc@3.5.46)(supports-color@7.2.0)(typescript@5.9.3))(rolldown@1.2.16)(supports-color@7.2.0)(typescript@5.9.3)(vite@8.4.0(@types/node@26.6.11))(vue@3.5.46(typescript@5.9.3)))':
+  '@vuepress/plugin-shiki@2.0.0-rc.142(@vuepress/bundler-vite@2.0.0-rc.33(@types/node@26.6.11)(@vue/compiler-sfc@3.5.46)(supports-color@7.2.0)(typescript@5.9.3))(@vuepress/shiki-twoslash@2.0.0-rc.135(@vuepress/bundler-vite@2.0.0-rc.33(@types/node@26.6.11)(@vue/compiler-sfc@3.5.46)(supports-color@7.2.0)(typescript@5.9.3))(supports-color@7.2.0)(typescript@5.9.3)(vuepress@2.0.0-rc.33(@vue/compiler-sfc@3.5.46)(@vuepress/bundler-vite@2.0.0-rc.33(@types/node@26.6.11)(@vue/compiler-sfc@3.5.46)(supports-color@7.2.0)(typescript@5.9.3))(rolldown@1.2.16)(supports-color@7.2.0)(typescript@5.9.3)(vite@8.4.0(@types/node@26.6.11))(vue@3.5.46(typescript@5.9.3))))(@vueuse/core@15.1.0(vue@3.5.46(typescript@5.9.3)))(typescript@5.9.3)(vuepress@2.0.0-rc.33(@vue/compiler-sfc@3.5.46)(@vuepress/bundler-vite@2.0.0-rc.33(@types/node@26.6.11)(@vue/compiler-sfc@3.5.46)(supports-color@7.2.0)(typescript@5.9.3))(rolldown@1.2.16)(supports-color@7.2.0)(typescript@5.9.3)(vite@8.4.0(@types/node@26.6.11))(vue@3.5.46(typescript@5.9.3)))':
     dependencies:
       '@shikijs/transformers': 4.6.0
-      '@vuepress/helper': 2.0.0-rc.138(@vuepress/bundler-vite@2.0.0-rc.33(@types/node@26.6.11)(@vue/compiler-sfc@3.5.46)(supports-color@7.2.0)(typescript@5.9.3))(typescript@5.9.3)(vuepress@2.0.0-rc.33(@vue/compiler-sfc@3.5.46)(@vuepress/bundler-vite@2.0.0-rc.33(@types/node@26.6.11)(@vue/compiler-sfc@3.5.46)(supports-color@7.2.0)(typescript@5.9.3))(rolldown@1.2.16)(supports-color@7.2.0)(typescript@5.9.3)(vite@8.4.0(@types/node@26.6.11))(vue@3.5.46(typescript@5.9.3)))
-      '@vuepress/highlighter-helper': 2.0.0-rc.138(@vuepress/helper@2.0.0-rc.138(@vuepress/bundler-vite@2.0.0-rc.33(@types/node@26.6.11)(@vue/compiler-sfc@3.5.46)(supports-color@7.2.0)(typescript@5.9.3))(typescript@5.9.3)(vuepress@2.0.0-rc.33(@vue/compiler-sfc@3.5.46)(@vuepress/bundler-vite@2.0.0-rc.33(@types/node@26.6.11)(@vue/compiler-sfc@3.5.46)(supports-color@7.2.0)(typescript@5.9.3))(rolldown@1.2.16)(supports-color@7.2.0)(typescript@5.9.3)(vite@8.4.0(@types/node@26.6.11))(vue@3.5.46(typescript@5.9.3))))(@vueuse/core@15.1.0(vue@3.5.46(typescript@5.9.3)))(vuepress@2.0.0-rc.33(@vue/compiler-sfc@3.5.46)(@vuepress/bundler-vite@2.0.0-rc.33(@types/node@26.6.11)(@vue/compiler-sfc@3.5.46)(supports-color@7.2.0)(typescript@5.9.3))(rolldown@1.2.16)(supports-color@7.2.0)(typescript@5.9.3)(vite@8.4.0(@types/node@26.6.11))(vue@3.5.46(typescript@5.9.3)))
+      '@vuepress/helper': 2.0.0-rc.142(@vuepress/bundler-vite@2.0.0-rc.33(@types/node@26.6.11)(@vue/compiler-sfc@3.5.46)(supports-color@7.2.0)(typescript@5.9.3))(typescript@5.9.3)(vuepress@2.0.0-rc.33(@vue/compiler-sfc@3.5.46)(@vuepress/bundler-vite@2.0.0-rc.33(@types/node@26.6.11)(@vue/compiler-sfc@3.5.46)(supports-color@7.2.0)(typescript@5.9.3))(rolldown@1.2.16)(supports-color@7.2.0)(typescript@5.9.3)(vite@8.4.0(@types/node@26.6.11))(vue@3.5.46(typescript@5.9.3)))
+      '@vuepress/highlighter-helper': 2.0.0-rc.142(@vuepress/helper@2.0.0-rc.142(@vuepress/bundler-vite@2.0.0-rc.33(@types/node@26.6.11)(@vue/compiler-sfc@3.5.46)(supports-color@7.2.0)(typescript@5.9.3))(typescript@5.9.3)(vuepress@2.0.0-rc.33(@vue/compiler-sfc@3.5.46)(@vuepress/bundler-vite@2.0.0-rc.33(@types/node@26.6.11)(@vue/compiler-sfc@3.5.46)(supports-color@7.2.0)(typescript@5.9.3))(rolldown@1.2.16)(supports-color@7.2.0)(typescript@5.9.3)(vite@8.4.0(@types/node@26.6.11))(vue@3.5.46(typescript@5.9.3))))(@vueuse/core@15.1.0(vue@3.5.46(typescript@5.9.3)))(vuepress@2.0.0-rc.33(@vue/compiler-sfc@3.5.46)(@vuepress/bundler-vite@2.0.0-rc.33(@types/node@26.6.11)(@vue/compiler-sfc@3.5.46)(supports-color@7.2.0)(typescript@5.9.3))(rolldown@1.2.16)(supports-color@7.2.0)(typescript@5.9.3)(vite@8.4.0(@types/node@26.6.11))(vue@3.5.46(typescript@5.9.3)))
       nanoid: 6.0.2
       shiki: 4.6.0
       synckit: 0.12.3
@@ -5558,9 +5539,9 @@ snapshots:
       - '@vueuse/core'
       - typescript
 
-  '@vuepress/plugin-sitemap@2.0.0-rc.138(@vuepress/bundler-vite@2.0.0-rc.33(@types/node@26.6.11)(@vue/compiler-sfc@3.5.46)(supports-color@7.2.0)(typescript@5.9.3))(typescript@5.9.3)(vuepress@2.0.0-rc.33(@vue/compiler-sfc@3.5.46)(@vuepress/bundler-vite@2.0.0-rc.33(@types/node@26.6.11)(@vue/compiler-sfc@3.5.46)(supports-color@7.2.0)(typescript@5.9.3))(rolldown@1.2.16)(supports-color@7.2.0)(typescript@5.9.3)(vite@8.4.0(@types/node@26.6.11))(vue@3.5.46(typescript@5.9.3)))':
+  '@vuepress/plugin-sitemap@2.0.0-rc.142(@vuepress/bundler-vite@2.0.0-rc.33(@types/node@26.6.11)(@vue/compiler-sfc@3.5.46)(supports-color@7.2.0)(typescript@5.9.3))(typescript@5.9.3)(vuepress@2.0.0-rc.33(@vue/compiler-sfc@3.5.46)(@vuepress/bundler-vite@2.0.0-rc.33(@types/node@26.6.11)(@vue/compiler-sfc@3.5.46)(supports-color@7.2.0)(typescript@5.9.3))(rolldown@1.2.16)(supports-color@7.2.0)(typescript@5.9.3)(vite@8.4.0(@types/node@26.6.11))(vue@3.5.46(typescript@5.9.3)))':
     dependencies:
-      '@vuepress/helper': 2.0.0-rc.138(@vuepress/bundler-vite@2.0.0-rc.33(@types/node@26.6.11)(@vue/compiler-sfc@3.5.46)(supports-color@7.2.0)(typescript@5.9.3))(typescript@5.9.3)(vuepress@2.0.0-rc.33(@vue/compiler-sfc@3.5.46)(@vuepress/bundler-vite@2.0.0-rc.33(@types/node@26.6.11)(@vue/compiler-sfc@3.5.46)(supports-color@7.2.0)(typescript@5.9.3))(rolldown@1.2.16)(supports-color@7.2.0)(typescript@5.9.3)(vite@8.4.0(@types/node@26.6.11))(vue@3.5.46(typescript@5.9.3)))
+      '@vuepress/helper': 2.0.0-rc.142(@vuepress/bundler-vite@2.0.0-rc.33(@types/node@26.6.11)(@vue/compiler-sfc@3.5.46)(supports-color@7.2.0)(typescript@5.9.3))(typescript@5.9.3)(vuepress@2.0.0-rc.33(@vue/compiler-sfc@3.5.46)(@vuepress/bundler-vite@2.0.0-rc.33(@types/node@26.6.11)(@vue/compiler-sfc@3.5.46)(supports-color@7.2.0)(typescript@5.9.3))(rolldown@1.2.16)(supports-color@7.2.0)(typescript@5.9.3)(vite@8.4.0(@types/node@26.6.11))(vue@3.5.46(typescript@5.9.3)))
       sitemap: 10.0.0
       vuepress: 2.0.0-rc.33(@vue/compiler-sfc@3.5.46)(@vuepress/bundler-vite@2.0.0-rc.33(@types/node@26.6.11)(@vue/compiler-sfc@3.5.46)(supports-color@7.2.0)(typescript@5.9.3))(rolldown@1.2.16)(supports-color@7.2.0)(typescript@5.9.3)(vite@8.4.0(@types/node@26.6.11))(vue@3.5.46(typescript@5.9.3))
     transitivePeerDependencies:
@@ -5569,13 +5550,13 @@ snapshots:
       - '@vuepress/bundler-webpack'
       - typescript
 
-  '@vuepress/plugin-watermark@2.0.0-rc.138(@vuepress/bundler-vite@2.0.0-rc.33(@types/node@26.6.11)(@vue/compiler-sfc@3.5.46)(supports-color@7.2.0)(typescript@5.9.3))(typescript@5.9.3)(vuepress@2.0.0-rc.33(@vue/compiler-sfc@3.5.46)(@vuepress/bundler-vite@2.0.0-rc.33(@types/node@26.6.11)(@vue/compiler-sfc@3.5.46)(supports-color@7.2.0)(typescript@5.9.3))(rolldown@1.2.16)(supports-color@7.2.0)(typescript@5.9.3)(vite@8.4.0(@types/node@26.6.11))(vue@3.5.46(typescript@5.9.3)))':
+  '@vuepress/plugin-watermark@2.0.0-rc.142(@vuepress/bundler-vite@2.0.0-rc.33(@types/node@26.6.11)(@vue/compiler-sfc@3.5.46)(supports-color@7.2.0)(typescript@5.9.3))(typescript@5.9.3)(vuepress@2.0.0-rc.33(@vue/compiler-sfc@3.5.46)(@vuepress/bundler-vite@2.0.0-rc.33(@types/node@26.6.11)(@vue/compiler-sfc@3.5.46)(supports-color@7.2.0)(typescript@5.9.3))(rolldown@1.2.16)(supports-color@7.2.0)(typescript@5.9.3)(vite@8.4.0(@types/node@26.6.11))(vue@3.5.46(typescript@5.9.3)))':
     dependencies:
-      '@vuepress/helper': 2.0.0-rc.138(@vuepress/bundler-vite@2.0.0-rc.33(@types/node@26.6.11)(@vue/compiler-sfc@3.5.46)(supports-color@7.2.0)(typescript@5.9.3))(typescript@5.9.3)(vuepress@2.0.0-rc.33(@vue/compiler-sfc@3.5.46)(@vuepress/bundler-vite@2.0.0-rc.33(@types/node@26.6.11)(@vue/compiler-sfc@3.5.46)(supports-color@7.2.0)(typescript@5.9.3))(rolldown@1.2.16)(supports-color@7.2.0)(typescript@5.9.3)(vite@8.4.0(@types/node@26.6.11))(vue@3.5.46(typescript@5.9.3)))
+      '@vuepress/helper': 2.0.0-rc.142(@vuepress/bundler-vite@2.0.0-rc.33(@types/node@26.6.11)(@vue/compiler-sfc@3.5.46)(supports-color@7.2.0)(typescript@5.9.3))(typescript@5.9.3)(vuepress@2.0.0-rc.33(@vue/compiler-sfc@3.5.46)(@vuepress/bundler-vite@2.0.0-rc.33(@types/node@26.6.11)(@vue/compiler-sfc@3.5.46)(supports-color@7.2.0)(typescript@5.9.3))(rolldown@1.2.16)(supports-color@7.2.0)(typescript@5.9.3)(vite@8.4.0(@types/node@26.6.11))(vue@3.5.46(typescript@5.9.3)))
       '@vueuse/core': 15.1.0(vue@3.5.46(typescript@5.9.3))
       vue: 3.5.46(typescript@5.9.3)
       vuepress: 2.0.0-rc.33(@vue/compiler-sfc@3.5.46)(@vuepress/bundler-vite@2.0.0-rc.33(@types/node@26.6.11)(@vue/compiler-sfc@3.5.46)(supports-color@7.2.0)(typescript@5.9.3))(rolldown@1.2.16)(supports-color@7.2.0)(typescript@5.9.3)(vite@8.4.0(@types/node@26.6.11))(vue@3.5.46(typescript@5.9.3))
-      watermark-js-plus: 1.6.7
+      watermark-js-plus: 1.6.8
     transitivePeerDependencies:
       - '@vuepress/bundler-rspack'
       - '@vuepress/bundler-vite'
@@ -5692,10 +5673,10 @@ snapshots:
 
   async@3.2.6: {}
 
-  autoprefixer@10.7.0(postcss@8.5.34):
+  autoprefixer@10.7.1(postcss@8.5.34):
     dependencies:
       browserslist: 4.29.6
-      caniuse-lite: 1.0.30001828
+      caniuse-lite: 1.0.30001829
       fraction.js: 5.3.4
       picocolors: 1.1.1
       postcss: 8.5.34
@@ -5724,7 +5705,7 @@ snapshots:
   browserslist@4.29.6:
     dependencies:
       baseline-browser-mapping: 2.11.40
-      caniuse-lite: 1.0.30001828
+      caniuse-lite: 1.0.30001829
       electron-to-chromium: 1.5.495
       node-releases: 2.0.66
       update-browserslist-db: 1.4.0(browserslist@4.29.6)
@@ -5745,7 +5726,7 @@ snapshots:
 
   camelcase@5.3.1: {}
 
-  caniuse-lite@1.0.30001828: {}
+  caniuse-lite@1.0.30001829: {}
 
   ccount@2.0.1: {}
 
@@ -6305,7 +6286,7 @@ snapshots:
     dependencies:
       minimatch: 11.0.9
       minipass: 7.1.3
-      path-scurry: 3.0.0
+      path-scurry: 3.0.3
 
   gopd@1.2.0: {}
 
@@ -6622,7 +6603,7 @@ snapshots:
 
   longest-streak@3.1.0: {}
 
-  lru-cache@11.5.3: {}
+  lru-cache@11.5.4: {}
 
   lz-string@1.5.0: {}
 
@@ -6646,8 +6627,6 @@ snapshots:
       markdown-it: 14.3.3
     optionalDependencies:
       '@types/markdown-it': 14.2.0
-
-  markdown-it-container@4.0.0: {}
 
   markdown-it@14.3.3:
     dependencies:
@@ -6998,7 +6977,7 @@ snapshots:
 
   muggle-string@0.4.1: {}
 
-  muggle-string@1.0.5: {}
+  muggle-string@1.0.6: {}
 
   nanoid@3.3.20: {}
 
@@ -7089,9 +7068,9 @@ snapshots:
 
   path-exists@4.0.0: {}
 
-  path-scurry@3.0.0:
+  path-scurry@3.0.3:
     dependencies:
-      lru-cache: 11.5.3
+      lru-cache: 11.5.4
       minipass: 7.1.3
 
   pathe@2.0.3: {}
@@ -7661,7 +7640,7 @@ snapshots:
       local-pkg: 2.0.0
       magic-string: 1.4.5
       mlly: 1.8.2
-      muggle-string: 1.0.5
+      muggle-string: 1.0.6
       nostics: 1.4.0
       pathe: 2.0.3
       picomatch: 4.0.7
@@ -7694,26 +7673,25 @@ snapshots:
     optionalDependencies:
       typescript: 5.9.3
 
-  vuepress-plugin-md-power@1.0.0-rc.219(@types/markdown-it@14.2.0)(@vuepress/bundler-vite@2.0.0-rc.33(@types/node@26.6.11)(@vue/compiler-sfc@3.5.46)(supports-color@7.2.0)(typescript@5.9.3))(artplayer@5.4.0)(dashjs@5.3.0(@svta/cml-cta@1.0.9(@svta/cml-structured-field-values@1.1.6(@svta/cml-utils@1.6.1))(@svta/cml-utils@1.6.1))(@svta/cml-structured-field-values@1.1.6(@svta/cml-utils@1.6.1))(@svta/cml-utils@1.6.1))(hls.js@1.7.4)(markdown-it@14.3.3)(mpegts.js@1.8.2)(pyodide@314.0.8)(typescript@5.9.3)(vite@8.4.0(@types/node@26.6.11))(vuepress@2.0.0-rc.33(@vue/compiler-sfc@3.5.46)(@vuepress/bundler-vite@2.0.0-rc.33(@types/node@26.6.11)(@vue/compiler-sfc@3.5.46)(supports-color@7.2.0)(typescript@5.9.3))(rolldown@1.2.16)(supports-color@7.2.0)(typescript@5.9.3)(vite@8.4.0(@types/node@26.6.11))(vue@3.5.46(typescript@5.9.3))):
+  vuepress-plugin-md-power@1.0.0-rc.220(@types/markdown-it@14.2.0)(@vuepress/bundler-vite@2.0.0-rc.33(@types/node@26.6.11)(@vue/compiler-sfc@3.5.46)(supports-color@7.2.0)(typescript@5.9.3))(artplayer@5.4.0)(dashjs@5.3.0(@svta/cml-cta@1.0.9(@svta/cml-structured-field-values@1.1.6(@svta/cml-utils@1.6.1))(@svta/cml-utils@1.6.1))(@svta/cml-structured-field-values@1.1.6(@svta/cml-utils@1.6.1))(@svta/cml-utils@1.6.1))(hls.js@1.7.4)(markdown-it@14.3.3)(mpegts.js@1.8.2)(pyodide@314.0.8)(typescript@5.9.3)(vite@8.4.0(@types/node@26.6.11))(vuepress@2.0.0-rc.33(@vue/compiler-sfc@3.5.46)(@vuepress/bundler-vite@2.0.0-rc.33(@types/node@26.6.11)(@vue/compiler-sfc@3.5.46)(supports-color@7.2.0)(typescript@5.9.3))(rolldown@1.2.16)(supports-color@7.2.0)(typescript@5.9.3)(vite@8.4.0(@types/node@26.6.11))(vue@3.5.46(typescript@5.9.3))):
     dependencies:
       '@floating-ui/vue': 2.0.1(vue@3.5.46(typescript@5.9.3))
       '@mdit/plugin-attrs': 1.5.1(markdown-it@14.3.3)
+      '@mdit/plugin-container': 2.2.0(markdown-it@14.3.3)
       '@mdit/plugin-footnote': 1.3.0(markdown-it@14.3.3)
-      '@mdit/plugin-mark': 2.2.0(markdown-it@14.3.3)
+      '@mdit/plugin-inline-rule': 2.2.5(markdown-it@14.3.3)
       '@mdit/plugin-sub': 1.2.1(markdown-it@14.3.3)
       '@mdit/plugin-sup': 1.2.1(markdown-it@14.3.3)
       '@mdit/plugin-tab': 2.1.1(markdown-it@14.3.3)
       '@mdit/plugin-tasklist': 1.3.1(markdown-it@14.3.3)
       '@pengzhanbo/utils': 3.12.0
-      '@vuepress/helper': 2.0.0-rc.138(@vuepress/bundler-vite@2.0.0-rc.33(@types/node@26.6.11)(@vue/compiler-sfc@3.5.46)(supports-color@7.2.0)(typescript@5.9.3))(typescript@5.9.3)(vuepress@2.0.0-rc.33(@vue/compiler-sfc@3.5.46)(@vuepress/bundler-vite@2.0.0-rc.33(@types/node@26.6.11)(@vue/compiler-sfc@3.5.46)(supports-color@7.2.0)(typescript@5.9.3))(rolldown@1.2.16)(supports-color@7.2.0)(typescript@5.9.3)(vite@8.4.0(@types/node@26.6.11))(vue@3.5.46(typescript@5.9.3)))
+      '@vuepress/helper': 2.0.0-rc.142(@vuepress/bundler-vite@2.0.0-rc.33(@types/node@26.6.11)(@vue/compiler-sfc@3.5.46)(supports-color@7.2.0)(typescript@5.9.3))(typescript@5.9.3)(vuepress@2.0.0-rc.33(@vue/compiler-sfc@3.5.46)(@vuepress/bundler-vite@2.0.0-rc.33(@types/node@26.6.11)(@vue/compiler-sfc@3.5.46)(supports-color@7.2.0)(typescript@5.9.3))(rolldown@1.2.16)(supports-color@7.2.0)(typescript@5.9.3)(vite@8.4.0(@types/node@26.6.11))(vue@3.5.46(typescript@5.9.3)))
       '@vueuse/core': 15.1.0(vue@3.5.46(typescript@5.9.3))
       chokidar: 6.0.0
       find-file-icon: 1.1.0
       gray-matter: 4.0.3
       local-pkg: 2.0.0
-      lru-cache: 11.5.3
       markdown-it-cjk-friendly: 3.0.0(@types/markdown-it@14.2.0)(markdown-it@14.3.3)
-      markdown-it-container: 4.0.0
       nanoid: 6.0.2
       p-map: 7.1.1
       picomatch: 4.0.7
@@ -7751,35 +7729,35 @@ snapshots:
       - vite
       - webpack
 
-  vuepress-theme-plume@1.0.0-rc.219(a38f42c7caddbc673a133648ff92ff0e):
+  vuepress-theme-plume@1.0.0-rc.220(a38f42c7caddbc673a133648ff92ff0e):
     dependencies:
       '@iconify/utils': 3.1.7
       '@iconify/vue': 5.0.5(vue@3.5.46(typescript@5.9.3))
       '@pengzhanbo/utils': 3.12.0
       '@shikijs/colorized-brackets': 4.6.0
       '@shikijs/transformers': 4.6.0
-      '@vuepress-plume/plugin-fonts': 1.0.0-rc.219(vuepress@2.0.0-rc.33(@vue/compiler-sfc@3.5.46)(@vuepress/bundler-vite@2.0.0-rc.33(@types/node@26.6.11)(@vue/compiler-sfc@3.5.46)(supports-color@7.2.0)(typescript@5.9.3))(rolldown@1.2.16)(supports-color@7.2.0)(typescript@5.9.3)(vite@8.4.0(@types/node@26.6.11))(vue@3.5.46(typescript@5.9.3)))
-      '@vuepress-plume/plugin-search': 1.0.0-rc.219(@vue/compiler-sfc@3.5.46)(@vuepress/bundler-vite@2.0.0-rc.33(@types/node@26.6.11)(@vue/compiler-sfc@3.5.46)(supports-color@7.2.0)(typescript@5.9.3))(qrcode@1.5.4)(rolldown@1.2.16)(typescript@5.9.3)(vite@8.4.0(@types/node@26.6.11))(vuepress@2.0.0-rc.33(@vue/compiler-sfc@3.5.46)(@vuepress/bundler-vite@2.0.0-rc.33(@types/node@26.6.11)(@vue/compiler-sfc@3.5.46)(supports-color@7.2.0)(typescript@5.9.3))(rolldown@1.2.16)(supports-color@7.2.0)(typescript@5.9.3)(vite@8.4.0(@types/node@26.6.11))(vue@3.5.46(typescript@5.9.3)))
-      '@vuepress/helper': 2.0.0-rc.138(@vuepress/bundler-vite@2.0.0-rc.33(@types/node@26.6.11)(@vue/compiler-sfc@3.5.46)(supports-color@7.2.0)(typescript@5.9.3))(typescript@5.9.3)(vuepress@2.0.0-rc.33(@vue/compiler-sfc@3.5.46)(@vuepress/bundler-vite@2.0.0-rc.33(@types/node@26.6.11)(@vue/compiler-sfc@3.5.46)(supports-color@7.2.0)(typescript@5.9.3))(rolldown@1.2.16)(supports-color@7.2.0)(typescript@5.9.3)(vite@8.4.0(@types/node@26.6.11))(vue@3.5.46(typescript@5.9.3)))
-      '@vuepress/plugin-cache': 2.0.0-rc.138(vuepress@2.0.0-rc.33(@vue/compiler-sfc@3.5.46)(@vuepress/bundler-vite@2.0.0-rc.33(@types/node@26.6.11)(@vue/compiler-sfc@3.5.46)(supports-color@7.2.0)(typescript@5.9.3))(rolldown@1.2.16)(supports-color@7.2.0)(typescript@5.9.3)(vite@8.4.0(@types/node@26.6.11))(vue@3.5.46(typescript@5.9.3)))
-      '@vuepress/plugin-comment': 2.0.0-rc.138(@vuepress/bundler-vite@2.0.0-rc.33(@types/node@26.6.11)(@vue/compiler-sfc@3.5.46)(supports-color@7.2.0)(typescript@5.9.3))(typescript@5.9.3)(vuepress@2.0.0-rc.33(@vue/compiler-sfc@3.5.46)(@vuepress/bundler-vite@2.0.0-rc.33(@types/node@26.6.11)(@vue/compiler-sfc@3.5.46)(supports-color@7.2.0)(typescript@5.9.3))(rolldown@1.2.16)(supports-color@7.2.0)(typescript@5.9.3)(vite@8.4.0(@types/node@26.6.11))(vue@3.5.46(typescript@5.9.3)))
-      '@vuepress/plugin-copy-code': 2.0.0-rc.138(@vuepress/bundler-vite@2.0.0-rc.33(@types/node@26.6.11)(@vue/compiler-sfc@3.5.46)(supports-color@7.2.0)(typescript@5.9.3))(typescript@5.9.3)(vuepress@2.0.0-rc.33(@vue/compiler-sfc@3.5.46)(@vuepress/bundler-vite@2.0.0-rc.33(@types/node@26.6.11)(@vue/compiler-sfc@3.5.46)(supports-color@7.2.0)(typescript@5.9.3))(rolldown@1.2.16)(supports-color@7.2.0)(typescript@5.9.3)(vite@8.4.0(@types/node@26.6.11))(vue@3.5.46(typescript@5.9.3)))
-      '@vuepress/plugin-docsearch': 2.0.0-rc.138(@vuepress/bundler-vite@2.0.0-rc.33(@types/node@26.6.11)(@vue/compiler-sfc@3.5.46)(supports-color@7.2.0)(typescript@5.9.3))(typescript@5.9.3)(vuepress@2.0.0-rc.33(@vue/compiler-sfc@3.5.46)(@vuepress/bundler-vite@2.0.0-rc.33(@types/node@26.6.11)(@vue/compiler-sfc@3.5.46)(supports-color@7.2.0)(typescript@5.9.3))(rolldown@1.2.16)(supports-color@7.2.0)(typescript@5.9.3)(vite@8.4.0(@types/node@26.6.11))(vue@3.5.46(typescript@5.9.3)))
-      '@vuepress/plugin-git': 2.0.0-rc.138(@vuepress/bundler-vite@2.0.0-rc.33(@types/node@26.6.11)(@vue/compiler-sfc@3.5.46)(supports-color@7.2.0)(typescript@5.9.3))(typescript@5.9.3)(vuepress@2.0.0-rc.33(@vue/compiler-sfc@3.5.46)(@vuepress/bundler-vite@2.0.0-rc.33(@types/node@26.6.11)(@vue/compiler-sfc@3.5.46)(supports-color@7.2.0)(typescript@5.9.3))(rolldown@1.2.16)(supports-color@7.2.0)(typescript@5.9.3)(vite@8.4.0(@types/node@26.6.11))(vue@3.5.46(typescript@5.9.3)))
-      '@vuepress/plugin-llms': 2.0.0-rc.138(@vuepress/bundler-vite@2.0.0-rc.33(@types/node@26.6.11)(@vue/compiler-sfc@3.5.46)(supports-color@7.2.0)(typescript@5.9.3))(supports-color@7.2.0)(typescript@5.9.3)(vuepress@2.0.0-rc.33(@vue/compiler-sfc@3.5.46)(@vuepress/bundler-vite@2.0.0-rc.33(@types/node@26.6.11)(@vue/compiler-sfc@3.5.46)(supports-color@7.2.0)(typescript@5.9.3))(rolldown@1.2.16)(supports-color@7.2.0)(typescript@5.9.3)(vite@8.4.0(@types/node@26.6.11))(vue@3.5.46(typescript@5.9.3)))
-      '@vuepress/plugin-markdown-chart': 2.0.0-rc.138(@vuepress/bundler-vite@2.0.0-rc.33(@types/node@26.6.11)(@vue/compiler-sfc@3.5.46)(supports-color@7.2.0)(typescript@5.9.3))(chart.js@4.6.2)(echarts@6.1.0)(flowchart.ts@3.0.1)(markdown-it@14.3.3)(mermaid@12.4.0)(typescript@5.9.3)(vuepress@2.0.0-rc.33(@vue/compiler-sfc@3.5.46)(@vuepress/bundler-vite@2.0.0-rc.33(@types/node@26.6.11)(@vue/compiler-sfc@3.5.46)(supports-color@7.2.0)(typescript@5.9.3))(rolldown@1.2.16)(supports-color@7.2.0)(typescript@5.9.3)(vite@8.4.0(@types/node@26.6.11))(vue@3.5.46(typescript@5.9.3)))
-      '@vuepress/plugin-markdown-hint': 2.0.0-rc.138(@vuepress/bundler-vite@2.0.0-rc.33(@types/node@26.6.11)(@vue/compiler-sfc@3.5.46)(supports-color@7.2.0)(typescript@5.9.3))(markdown-it@14.3.3)(typescript@5.9.3)(vue@3.5.46(typescript@5.9.3))(vuepress@2.0.0-rc.33(@vue/compiler-sfc@3.5.46)(@vuepress/bundler-vite@2.0.0-rc.33(@types/node@26.6.11)(@vue/compiler-sfc@3.5.46)(supports-color@7.2.0)(typescript@5.9.3))(rolldown@1.2.16)(supports-color@7.2.0)(typescript@5.9.3)(vite@8.4.0(@types/node@26.6.11))(vue@3.5.46(typescript@5.9.3)))
-      '@vuepress/plugin-markdown-image': 2.0.0-rc.138(@vuepress/bundler-vite@2.0.0-rc.33(@types/node@26.6.11)(@vue/compiler-sfc@3.5.46)(supports-color@7.2.0)(typescript@5.9.3))(markdown-it@14.3.3)(typescript@5.9.3)(vuepress@2.0.0-rc.33(@vue/compiler-sfc@3.5.46)(@vuepress/bundler-vite@2.0.0-rc.33(@types/node@26.6.11)(@vue/compiler-sfc@3.5.46)(supports-color@7.2.0)(typescript@5.9.3))(rolldown@1.2.16)(supports-color@7.2.0)(typescript@5.9.3)(vite@8.4.0(@types/node@26.6.11))(vue@3.5.46(typescript@5.9.3)))
-      '@vuepress/plugin-markdown-include': 2.0.0-rc.138(@vuepress/bundler-vite@2.0.0-rc.33(@types/node@26.6.11)(@vue/compiler-sfc@3.5.46)(supports-color@7.2.0)(typescript@5.9.3))(markdown-it@14.3.3)(typescript@5.9.3)(vuepress@2.0.0-rc.33(@vue/compiler-sfc@3.5.46)(@vuepress/bundler-vite@2.0.0-rc.33(@types/node@26.6.11)(@vue/compiler-sfc@3.5.46)(supports-color@7.2.0)(typescript@5.9.3))(rolldown@1.2.16)(supports-color@7.2.0)(typescript@5.9.3)(vite@8.4.0(@types/node@26.6.11))(vue@3.5.46(typescript@5.9.3)))
-      '@vuepress/plugin-markdown-math': 2.0.0-rc.138(@mathjax/mathjax-newcm-font@4.1.3)(@mathjax/src@4.1.3)(@vuepress/bundler-vite@2.0.0-rc.33(@types/node@26.6.11)(@vue/compiler-sfc@3.5.46)(supports-color@7.2.0)(typescript@5.9.3))(katex@0.19.1)(markdown-it@14.3.3)(typescript@5.9.3)(vuepress@2.0.0-rc.33(@vue/compiler-sfc@3.5.46)(@vuepress/bundler-vite@2.0.0-rc.33(@types/node@26.6.11)(@vue/compiler-sfc@3.5.46)(supports-color@7.2.0)(typescript@5.9.3))(rolldown@1.2.16)(supports-color@7.2.0)(typescript@5.9.3)(vite@8.4.0(@types/node@26.6.11))(vue@3.5.46(typescript@5.9.3)))
-      '@vuepress/plugin-nprogress': 2.0.0-rc.138(@vuepress/bundler-vite@2.0.0-rc.33(@types/node@26.6.11)(@vue/compiler-sfc@3.5.46)(supports-color@7.2.0)(typescript@5.9.3))(typescript@5.9.3)(vuepress@2.0.0-rc.33(@vue/compiler-sfc@3.5.46)(@vuepress/bundler-vite@2.0.0-rc.33(@types/node@26.6.11)(@vue/compiler-sfc@3.5.46)(supports-color@7.2.0)(typescript@5.9.3))(rolldown@1.2.16)(supports-color@7.2.0)(typescript@5.9.3)(vite@8.4.0(@types/node@26.6.11))(vue@3.5.46(typescript@5.9.3)))
-      '@vuepress/plugin-photo-swipe': 2.0.0-rc.138(@vuepress/bundler-vite@2.0.0-rc.33(@types/node@26.6.11)(@vue/compiler-sfc@3.5.46)(supports-color@7.2.0)(typescript@5.9.3))(typescript@5.9.3)(vuepress@2.0.0-rc.33(@vue/compiler-sfc@3.5.46)(@vuepress/bundler-vite@2.0.0-rc.33(@types/node@26.6.11)(@vue/compiler-sfc@3.5.46)(supports-color@7.2.0)(typescript@5.9.3))(rolldown@1.2.16)(supports-color@7.2.0)(typescript@5.9.3)(vite@8.4.0(@types/node@26.6.11))(vue@3.5.46(typescript@5.9.3)))
-      '@vuepress/plugin-reading-time': 2.0.0-rc.138(@vuepress/bundler-vite@2.0.0-rc.33(@types/node@26.6.11)(@vue/compiler-sfc@3.5.46)(supports-color@7.2.0)(typescript@5.9.3))(typescript@5.9.3)(vuepress@2.0.0-rc.33(@vue/compiler-sfc@3.5.46)(@vuepress/bundler-vite@2.0.0-rc.33(@types/node@26.6.11)(@vue/compiler-sfc@3.5.46)(supports-color@7.2.0)(typescript@5.9.3))(rolldown@1.2.16)(supports-color@7.2.0)(typescript@5.9.3)(vite@8.4.0(@types/node@26.6.11))(vue@3.5.46(typescript@5.9.3)))
-      '@vuepress/plugin-replace-assets': 2.0.0-rc.138(@vuepress/bundler-vite@2.0.0-rc.33(@types/node@26.6.11)(@vue/compiler-sfc@3.5.46)(supports-color@7.2.0)(typescript@5.9.3))(rolldown@1.2.16)(typescript@5.9.3)(vite@8.4.0(@types/node@26.6.11))(vuepress@2.0.0-rc.33(@vue/compiler-sfc@3.5.46)(@vuepress/bundler-vite@2.0.0-rc.33(@types/node@26.6.11)(@vue/compiler-sfc@3.5.46)(supports-color@7.2.0)(typescript@5.9.3))(rolldown@1.2.16)(supports-color@7.2.0)(typescript@5.9.3)(vite@8.4.0(@types/node@26.6.11))(vue@3.5.46(typescript@5.9.3)))
-      '@vuepress/plugin-seo': 2.0.0-rc.138(@vuepress/bundler-vite@2.0.0-rc.33(@types/node@26.6.11)(@vue/compiler-sfc@3.5.46)(supports-color@7.2.0)(typescript@5.9.3))(typescript@5.9.3)(vuepress@2.0.0-rc.33(@vue/compiler-sfc@3.5.46)(@vuepress/bundler-vite@2.0.0-rc.33(@types/node@26.6.11)(@vue/compiler-sfc@3.5.46)(supports-color@7.2.0)(typescript@5.9.3))(rolldown@1.2.16)(supports-color@7.2.0)(typescript@5.9.3)(vite@8.4.0(@types/node@26.6.11))(vue@3.5.46(typescript@5.9.3)))
-      '@vuepress/plugin-shiki': 2.0.0-rc.138(@vuepress/bundler-vite@2.0.0-rc.33(@types/node@26.6.11)(@vue/compiler-sfc@3.5.46)(supports-color@7.2.0)(typescript@5.9.3))(@vuepress/shiki-twoslash@2.0.0-rc.135(@vuepress/bundler-vite@2.0.0-rc.33(@types/node@26.6.11)(@vue/compiler-sfc@3.5.46)(supports-color@7.2.0)(typescript@5.9.3))(supports-color@7.2.0)(typescript@5.9.3)(vuepress@2.0.0-rc.33(@vue/compiler-sfc@3.5.46)(@vuepress/bundler-vite@2.0.0-rc.33(@types/node@26.6.11)(@vue/compiler-sfc@3.5.46)(supports-color@7.2.0)(typescript@5.9.3))(rolldown@1.2.16)(supports-color@7.2.0)(typescript@5.9.3)(vite@8.4.0(@types/node@26.6.11))(vue@3.5.46(typescript@5.9.3))))(@vueuse/core@15.1.0(vue@3.5.46(typescript@5.9.3)))(typescript@5.9.3)(vuepress@2.0.0-rc.33(@vue/compiler-sfc@3.5.46)(@vuepress/bundler-vite@2.0.0-rc.33(@types/node@26.6.11)(@vue/compiler-sfc@3.5.46)(supports-color@7.2.0)(typescript@5.9.3))(rolldown@1.2.16)(supports-color@7.2.0)(typescript@5.9.3)(vite@8.4.0(@types/node@26.6.11))(vue@3.5.46(typescript@5.9.3)))
-      '@vuepress/plugin-sitemap': 2.0.0-rc.138(@vuepress/bundler-vite@2.0.0-rc.33(@types/node@26.6.11)(@vue/compiler-sfc@3.5.46)(supports-color@7.2.0)(typescript@5.9.3))(typescript@5.9.3)(vuepress@2.0.0-rc.33(@vue/compiler-sfc@3.5.46)(@vuepress/bundler-vite@2.0.0-rc.33(@types/node@26.6.11)(@vue/compiler-sfc@3.5.46)(supports-color@7.2.0)(typescript@5.9.3))(rolldown@1.2.16)(supports-color@7.2.0)(typescript@5.9.3)(vite@8.4.0(@types/node@26.6.11))(vue@3.5.46(typescript@5.9.3)))
-      '@vuepress/plugin-watermark': 2.0.0-rc.138(@vuepress/bundler-vite@2.0.0-rc.33(@types/node@26.6.11)(@vue/compiler-sfc@3.5.46)(supports-color@7.2.0)(typescript@5.9.3))(typescript@5.9.3)(vuepress@2.0.0-rc.33(@vue/compiler-sfc@3.5.46)(@vuepress/bundler-vite@2.0.0-rc.33(@types/node@26.6.11)(@vue/compiler-sfc@3.5.46)(supports-color@7.2.0)(typescript@5.9.3))(rolldown@1.2.16)(supports-color@7.2.0)(typescript@5.9.3)(vite@8.4.0(@types/node@26.6.11))(vue@3.5.46(typescript@5.9.3)))
+      '@vuepress-plume/plugin-fonts': 1.0.0-rc.220(vuepress@2.0.0-rc.33(@vue/compiler-sfc@3.5.46)(@vuepress/bundler-vite@2.0.0-rc.33(@types/node@26.6.11)(@vue/compiler-sfc@3.5.46)(supports-color@7.2.0)(typescript@5.9.3))(rolldown@1.2.16)(supports-color@7.2.0)(typescript@5.9.3)(vite@8.4.0(@types/node@26.6.11))(vue@3.5.46(typescript@5.9.3)))
+      '@vuepress-plume/plugin-search': 1.0.0-rc.220(@vue/compiler-sfc@3.5.46)(@vuepress/bundler-vite@2.0.0-rc.33(@types/node@26.6.11)(@vue/compiler-sfc@3.5.46)(supports-color@7.2.0)(typescript@5.9.3))(qrcode@1.5.4)(rolldown@1.2.16)(typescript@5.9.3)(vite@8.4.0(@types/node@26.6.11))(vuepress@2.0.0-rc.33(@vue/compiler-sfc@3.5.46)(@vuepress/bundler-vite@2.0.0-rc.33(@types/node@26.6.11)(@vue/compiler-sfc@3.5.46)(supports-color@7.2.0)(typescript@5.9.3))(rolldown@1.2.16)(supports-color@7.2.0)(typescript@5.9.3)(vite@8.4.0(@types/node@26.6.11))(vue@3.5.46(typescript@5.9.3)))
+      '@vuepress/helper': 2.0.0-rc.142(@vuepress/bundler-vite@2.0.0-rc.33(@types/node@26.6.11)(@vue/compiler-sfc@3.5.46)(supports-color@7.2.0)(typescript@5.9.3))(typescript@5.9.3)(vuepress@2.0.0-rc.33(@vue/compiler-sfc@3.5.46)(@vuepress/bundler-vite@2.0.0-rc.33(@types/node@26.6.11)(@vue/compiler-sfc@3.5.46)(supports-color@7.2.0)(typescript@5.9.3))(rolldown@1.2.16)(supports-color@7.2.0)(typescript@5.9.3)(vite@8.4.0(@types/node@26.6.11))(vue@3.5.46(typescript@5.9.3)))
+      '@vuepress/plugin-cache': 2.0.0-rc.142(vuepress@2.0.0-rc.33(@vue/compiler-sfc@3.5.46)(@vuepress/bundler-vite@2.0.0-rc.33(@types/node@26.6.11)(@vue/compiler-sfc@3.5.46)(supports-color@7.2.0)(typescript@5.9.3))(rolldown@1.2.16)(supports-color@7.2.0)(typescript@5.9.3)(vite@8.4.0(@types/node@26.6.11))(vue@3.5.46(typescript@5.9.3)))
+      '@vuepress/plugin-comment': 2.0.0-rc.142(@vuepress/bundler-vite@2.0.0-rc.33(@types/node@26.6.11)(@vue/compiler-sfc@3.5.46)(supports-color@7.2.0)(typescript@5.9.3))(typescript@5.9.3)(vuepress@2.0.0-rc.33(@vue/compiler-sfc@3.5.46)(@vuepress/bundler-vite@2.0.0-rc.33(@types/node@26.6.11)(@vue/compiler-sfc@3.5.46)(supports-color@7.2.0)(typescript@5.9.3))(rolldown@1.2.16)(supports-color@7.2.0)(typescript@5.9.3)(vite@8.4.0(@types/node@26.6.11))(vue@3.5.46(typescript@5.9.3)))
+      '@vuepress/plugin-copy-code': 2.0.0-rc.142(@vuepress/bundler-vite@2.0.0-rc.33(@types/node@26.6.11)(@vue/compiler-sfc@3.5.46)(supports-color@7.2.0)(typescript@5.9.3))(typescript@5.9.3)(vuepress@2.0.0-rc.33(@vue/compiler-sfc@3.5.46)(@vuepress/bundler-vite@2.0.0-rc.33(@types/node@26.6.11)(@vue/compiler-sfc@3.5.46)(supports-color@7.2.0)(typescript@5.9.3))(rolldown@1.2.16)(supports-color@7.2.0)(typescript@5.9.3)(vite@8.4.0(@types/node@26.6.11))(vue@3.5.46(typescript@5.9.3)))
+      '@vuepress/plugin-docsearch': 2.0.0-rc.142(@vuepress/bundler-vite@2.0.0-rc.33(@types/node@26.6.11)(@vue/compiler-sfc@3.5.46)(supports-color@7.2.0)(typescript@5.9.3))(typescript@5.9.3)(vuepress@2.0.0-rc.33(@vue/compiler-sfc@3.5.46)(@vuepress/bundler-vite@2.0.0-rc.33(@types/node@26.6.11)(@vue/compiler-sfc@3.5.46)(supports-color@7.2.0)(typescript@5.9.3))(rolldown@1.2.16)(supports-color@7.2.0)(typescript@5.9.3)(vite@8.4.0(@types/node@26.6.11))(vue@3.5.46(typescript@5.9.3)))
+      '@vuepress/plugin-git': 2.0.0-rc.142(@vuepress/bundler-vite@2.0.0-rc.33(@types/node@26.6.11)(@vue/compiler-sfc@3.5.46)(supports-color@7.2.0)(typescript@5.9.3))(typescript@5.9.3)(vuepress@2.0.0-rc.33(@vue/compiler-sfc@3.5.46)(@vuepress/bundler-vite@2.0.0-rc.33(@types/node@26.6.11)(@vue/compiler-sfc@3.5.46)(supports-color@7.2.0)(typescript@5.9.3))(rolldown@1.2.16)(supports-color@7.2.0)(typescript@5.9.3)(vite@8.4.0(@types/node@26.6.11))(vue@3.5.46(typescript@5.9.3)))
+      '@vuepress/plugin-llms': 2.0.0-rc.142(@vuepress/bundler-vite@2.0.0-rc.33(@types/node@26.6.11)(@vue/compiler-sfc@3.5.46)(supports-color@7.2.0)(typescript@5.9.3))(supports-color@7.2.0)(typescript@5.9.3)(vuepress@2.0.0-rc.33(@vue/compiler-sfc@3.5.46)(@vuepress/bundler-vite@2.0.0-rc.33(@types/node@26.6.11)(@vue/compiler-sfc@3.5.46)(supports-color@7.2.0)(typescript@5.9.3))(rolldown@1.2.16)(supports-color@7.2.0)(typescript@5.9.3)(vite@8.4.0(@types/node@26.6.11))(vue@3.5.46(typescript@5.9.3)))
+      '@vuepress/plugin-markdown-chart': 2.0.0-rc.142(@vuepress/bundler-vite@2.0.0-rc.33(@types/node@26.6.11)(@vue/compiler-sfc@3.5.46)(supports-color@7.2.0)(typescript@5.9.3))(chart.js@4.6.2)(echarts@6.1.0)(flowchart.ts@3.0.1)(markdown-it@14.3.3)(mermaid@12.4.0)(typescript@5.9.3)(vuepress@2.0.0-rc.33(@vue/compiler-sfc@3.5.46)(@vuepress/bundler-vite@2.0.0-rc.33(@types/node@26.6.11)(@vue/compiler-sfc@3.5.46)(supports-color@7.2.0)(typescript@5.9.3))(rolldown@1.2.16)(supports-color@7.2.0)(typescript@5.9.3)(vite@8.4.0(@types/node@26.6.11))(vue@3.5.46(typescript@5.9.3)))
+      '@vuepress/plugin-markdown-hint': 2.0.0-rc.142(@vuepress/bundler-vite@2.0.0-rc.33(@types/node@26.6.11)(@vue/compiler-sfc@3.5.46)(supports-color@7.2.0)(typescript@5.9.3))(markdown-it@14.3.3)(typescript@5.9.3)(vue@3.5.46(typescript@5.9.3))(vuepress@2.0.0-rc.33(@vue/compiler-sfc@3.5.46)(@vuepress/bundler-vite@2.0.0-rc.33(@types/node@26.6.11)(@vue/compiler-sfc@3.5.46)(supports-color@7.2.0)(typescript@5.9.3))(rolldown@1.2.16)(supports-color@7.2.0)(typescript@5.9.3)(vite@8.4.0(@types/node@26.6.11))(vue@3.5.46(typescript@5.9.3)))
+      '@vuepress/plugin-markdown-image': 2.0.0-rc.142(@vuepress/bundler-vite@2.0.0-rc.33(@types/node@26.6.11)(@vue/compiler-sfc@3.5.46)(supports-color@7.2.0)(typescript@5.9.3))(markdown-it@14.3.3)(typescript@5.9.3)(vuepress@2.0.0-rc.33(@vue/compiler-sfc@3.5.46)(@vuepress/bundler-vite@2.0.0-rc.33(@types/node@26.6.11)(@vue/compiler-sfc@3.5.46)(supports-color@7.2.0)(typescript@5.9.3))(rolldown@1.2.16)(supports-color@7.2.0)(typescript@5.9.3)(vite@8.4.0(@types/node@26.6.11))(vue@3.5.46(typescript@5.9.3)))
+      '@vuepress/plugin-markdown-include': 2.0.0-rc.142(@vuepress/bundler-vite@2.0.0-rc.33(@types/node@26.6.11)(@vue/compiler-sfc@3.5.46)(supports-color@7.2.0)(typescript@5.9.3))(markdown-it@14.3.3)(typescript@5.9.3)(vuepress@2.0.0-rc.33(@vue/compiler-sfc@3.5.46)(@vuepress/bundler-vite@2.0.0-rc.33(@types/node@26.6.11)(@vue/compiler-sfc@3.5.46)(supports-color@7.2.0)(typescript@5.9.3))(rolldown@1.2.16)(supports-color@7.2.0)(typescript@5.9.3)(vite@8.4.0(@types/node@26.6.11))(vue@3.5.46(typescript@5.9.3)))
+      '@vuepress/plugin-markdown-math': 2.0.0-rc.142(@mathjax/mathjax-newcm-font@4.1.3)(@mathjax/src@4.1.3)(@vuepress/bundler-vite@2.0.0-rc.33(@types/node@26.6.11)(@vue/compiler-sfc@3.5.46)(supports-color@7.2.0)(typescript@5.9.3))(katex@0.19.1)(markdown-it@14.3.3)(typescript@5.9.3)(vuepress@2.0.0-rc.33(@vue/compiler-sfc@3.5.46)(@vuepress/bundler-vite@2.0.0-rc.33(@types/node@26.6.11)(@vue/compiler-sfc@3.5.46)(supports-color@7.2.0)(typescript@5.9.3))(rolldown@1.2.16)(supports-color@7.2.0)(typescript@5.9.3)(vite@8.4.0(@types/node@26.6.11))(vue@3.5.46(typescript@5.9.3)))
+      '@vuepress/plugin-nprogress': 2.0.0-rc.142(@vuepress/bundler-vite@2.0.0-rc.33(@types/node@26.6.11)(@vue/compiler-sfc@3.5.46)(supports-color@7.2.0)(typescript@5.9.3))(typescript@5.9.3)(vuepress@2.0.0-rc.33(@vue/compiler-sfc@3.5.46)(@vuepress/bundler-vite@2.0.0-rc.33(@types/node@26.6.11)(@vue/compiler-sfc@3.5.46)(supports-color@7.2.0)(typescript@5.9.3))(rolldown@1.2.16)(supports-color@7.2.0)(typescript@5.9.3)(vite@8.4.0(@types/node@26.6.11))(vue@3.5.46(typescript@5.9.3)))
+      '@vuepress/plugin-photo-swipe': 2.0.0-rc.142(@vuepress/bundler-vite@2.0.0-rc.33(@types/node@26.6.11)(@vue/compiler-sfc@3.5.46)(supports-color@7.2.0)(typescript@5.9.3))(typescript@5.9.3)(vuepress@2.0.0-rc.33(@vue/compiler-sfc@3.5.46)(@vuepress/bundler-vite@2.0.0-rc.33(@types/node@26.6.11)(@vue/compiler-sfc@3.5.46)(supports-color@7.2.0)(typescript@5.9.3))(rolldown@1.2.16)(supports-color@7.2.0)(typescript@5.9.3)(vite@8.4.0(@types/node@26.6.11))(vue@3.5.46(typescript@5.9.3)))
+      '@vuepress/plugin-reading-time': 2.0.0-rc.142(@vuepress/bundler-vite@2.0.0-rc.33(@types/node@26.6.11)(@vue/compiler-sfc@3.5.46)(supports-color@7.2.0)(typescript@5.9.3))(typescript@5.9.3)(vuepress@2.0.0-rc.33(@vue/compiler-sfc@3.5.46)(@vuepress/bundler-vite@2.0.0-rc.33(@types/node@26.6.11)(@vue/compiler-sfc@3.5.46)(supports-color@7.2.0)(typescript@5.9.3))(rolldown@1.2.16)(supports-color@7.2.0)(typescript@5.9.3)(vite@8.4.0(@types/node@26.6.11))(vue@3.5.46(typescript@5.9.3)))
+      '@vuepress/plugin-replace-assets': 2.0.0-rc.142(@vuepress/bundler-vite@2.0.0-rc.33(@types/node@26.6.11)(@vue/compiler-sfc@3.5.46)(supports-color@7.2.0)(typescript@5.9.3))(rolldown@1.2.16)(typescript@5.9.3)(vite@8.4.0(@types/node@26.6.11))(vuepress@2.0.0-rc.33(@vue/compiler-sfc@3.5.46)(@vuepress/bundler-vite@2.0.0-rc.33(@types/node@26.6.11)(@vue/compiler-sfc@3.5.46)(supports-color@7.2.0)(typescript@5.9.3))(rolldown@1.2.16)(supports-color@7.2.0)(typescript@5.9.3)(vite@8.4.0(@types/node@26.6.11))(vue@3.5.46(typescript@5.9.3)))
+      '@vuepress/plugin-seo': 2.0.0-rc.142(@vuepress/bundler-vite@2.0.0-rc.33(@types/node@26.6.11)(@vue/compiler-sfc@3.5.46)(supports-color@7.2.0)(typescript@5.9.3))(typescript@5.9.3)(vuepress@2.0.0-rc.33(@vue/compiler-sfc@3.5.46)(@vuepress/bundler-vite@2.0.0-rc.33(@types/node@26.6.11)(@vue/compiler-sfc@3.5.46)(supports-color@7.2.0)(typescript@5.9.3))(rolldown@1.2.16)(supports-color@7.2.0)(typescript@5.9.3)(vite@8.4.0(@types/node@26.6.11))(vue@3.5.46(typescript@5.9.3)))
+      '@vuepress/plugin-shiki': 2.0.0-rc.142(@vuepress/bundler-vite@2.0.0-rc.33(@types/node@26.6.11)(@vue/compiler-sfc@3.5.46)(supports-color@7.2.0)(typescript@5.9.3))(@vuepress/shiki-twoslash@2.0.0-rc.135(@vuepress/bundler-vite@2.0.0-rc.33(@types/node@26.6.11)(@vue/compiler-sfc@3.5.46)(supports-color@7.2.0)(typescript@5.9.3))(supports-color@7.2.0)(typescript@5.9.3)(vuepress@2.0.0-rc.33(@vue/compiler-sfc@3.5.46)(@vuepress/bundler-vite@2.0.0-rc.33(@types/node@26.6.11)(@vue/compiler-sfc@3.5.46)(supports-color@7.2.0)(typescript@5.9.3))(rolldown@1.2.16)(supports-color@7.2.0)(typescript@5.9.3)(vite@8.4.0(@types/node@26.6.11))(vue@3.5.46(typescript@5.9.3))))(@vueuse/core@15.1.0(vue@3.5.46(typescript@5.9.3)))(typescript@5.9.3)(vuepress@2.0.0-rc.33(@vue/compiler-sfc@3.5.46)(@vuepress/bundler-vite@2.0.0-rc.33(@types/node@26.6.11)(@vue/compiler-sfc@3.5.46)(supports-color@7.2.0)(typescript@5.9.3))(rolldown@1.2.16)(supports-color@7.2.0)(typescript@5.9.3)(vite@8.4.0(@types/node@26.6.11))(vue@3.5.46(typescript@5.9.3)))
+      '@vuepress/plugin-sitemap': 2.0.0-rc.142(@vuepress/bundler-vite@2.0.0-rc.33(@types/node@26.6.11)(@vue/compiler-sfc@3.5.46)(supports-color@7.2.0)(typescript@5.9.3))(typescript@5.9.3)(vuepress@2.0.0-rc.33(@vue/compiler-sfc@3.5.46)(@vuepress/bundler-vite@2.0.0-rc.33(@types/node@26.6.11)(@vue/compiler-sfc@3.5.46)(supports-color@7.2.0)(typescript@5.9.3))(rolldown@1.2.16)(supports-color@7.2.0)(typescript@5.9.3)(vite@8.4.0(@types/node@26.6.11))(vue@3.5.46(typescript@5.9.3)))
+      '@vuepress/plugin-watermark': 2.0.0-rc.142(@vuepress/bundler-vite@2.0.0-rc.33(@types/node@26.6.11)(@vue/compiler-sfc@3.5.46)(supports-color@7.2.0)(typescript@5.9.3))(typescript@5.9.3)(vuepress@2.0.0-rc.33(@vue/compiler-sfc@3.5.46)(@vuepress/bundler-vite@2.0.0-rc.33(@types/node@26.6.11)(@vue/compiler-sfc@3.5.46)(supports-color@7.2.0)(typescript@5.9.3))(rolldown@1.2.16)(supports-color@7.2.0)(typescript@5.9.3)(vite@8.4.0(@types/node@26.6.11))(vue@3.5.46(typescript@5.9.3)))
       '@vueuse/core': 15.1.0(vue@3.5.46(typescript@5.9.3))
       '@vueuse/integrations': 15.1.0(focus-trap@8.2.6)(qrcode@1.5.4)(vue@3.5.46(typescript@5.9.3))
       chokidar: 6.0.0
@@ -7798,7 +7776,7 @@ snapshots:
       vue: 3.5.46(typescript@5.9.3)
       vue-router: 5.5.3(@vue/compiler-sfc@3.5.46)(rolldown@1.2.16)(vite@8.4.0(@types/node@26.6.11))(vue@3.5.46(typescript@5.9.3))
       vuepress: 2.0.0-rc.33(@vue/compiler-sfc@3.5.46)(@vuepress/bundler-vite@2.0.0-rc.33(@types/node@26.6.11)(@vue/compiler-sfc@3.5.46)(supports-color@7.2.0)(typescript@5.9.3))(rolldown@1.2.16)(supports-color@7.2.0)(typescript@5.9.3)(vite@8.4.0(@types/node@26.6.11))(vue@3.5.46(typescript@5.9.3))
-      vuepress-plugin-md-power: 1.0.0-rc.219(@types/markdown-it@14.2.0)(@vuepress/bundler-vite@2.0.0-rc.33(@types/node@26.6.11)(@vue/compiler-sfc@3.5.46)(supports-color@7.2.0)(typescript@5.9.3))(artplayer@5.4.0)(dashjs@5.3.0(@svta/cml-cta@1.0.9(@svta/cml-structured-field-values@1.1.6(@svta/cml-utils@1.6.1))(@svta/cml-utils@1.6.1))(@svta/cml-structured-field-values@1.1.6(@svta/cml-utils@1.6.1))(@svta/cml-utils@1.6.1))(hls.js@1.7.4)(markdown-it@14.3.3)(mpegts.js@1.8.2)(pyodide@314.0.8)(typescript@5.9.3)(vite@8.4.0(@types/node@26.6.11))(vuepress@2.0.0-rc.33(@vue/compiler-sfc@3.5.46)(@vuepress/bundler-vite@2.0.0-rc.33(@types/node@26.6.11)(@vue/compiler-sfc@3.5.46)(supports-color@7.2.0)(typescript@5.9.3))(rolldown@1.2.16)(supports-color@7.2.0)(typescript@5.9.3)(vite@8.4.0(@types/node@26.6.11))(vue@3.5.46(typescript@5.9.3)))
+      vuepress-plugin-md-power: 1.0.0-rc.220(@types/markdown-it@14.2.0)(@vuepress/bundler-vite@2.0.0-rc.33(@types/node@26.6.11)(@vue/compiler-sfc@3.5.46)(supports-color@7.2.0)(typescript@5.9.3))(artplayer@5.4.0)(dashjs@5.3.0(@svta/cml-cta@1.0.9(@svta/cml-structured-field-values@1.1.6(@svta/cml-utils@1.6.1))(@svta/cml-utils@1.6.1))(@svta/cml-structured-field-values@1.1.6(@svta/cml-utils@1.6.1))(@svta/cml-utils@1.6.1))(hls.js@1.7.4)(markdown-it@14.3.3)(mpegts.js@1.8.2)(pyodide@314.0.8)(typescript@5.9.3)(vite@8.4.0(@types/node@26.6.11))(vuepress@2.0.0-rc.33(@vue/compiler-sfc@3.5.46)(@vuepress/bundler-vite@2.0.0-rc.33(@types/node@26.6.11)(@vue/compiler-sfc@3.5.46)(supports-color@7.2.0)(typescript@5.9.3))(rolldown@1.2.16)(supports-color@7.2.0)(typescript@5.9.3)(vite@8.4.0(@types/node@26.6.11))(vue@3.5.46(typescript@5.9.3)))
     optionalDependencies:
       '@mathjax/src': 4.1.3
       '@vuepress/shiki-twoslash': 2.0.0-rc.135(@vuepress/bundler-vite@2.0.0-rc.33(@types/node@26.6.11)(@vue/compiler-sfc@3.5.46)(supports-color@7.2.0)(typescript@5.9.3))(supports-color@7.2.0)(typescript@5.9.3)(vuepress@2.0.0-rc.33(@vue/compiler-sfc@3.5.46)(@vuepress/bundler-vite@2.0.0-rc.33(@types/node@26.6.11)(@vue/compiler-sfc@3.5.46)(supports-color@7.2.0)(typescript@5.9.3))(rolldown@1.2.16)(supports-color@7.2.0)(typescript@5.9.3)(vite@8.4.0(@types/node@26.6.11))(vue@3.5.46(typescript@5.9.3)))
@@ -7888,7 +7866,7 @@ snapshots:
       - vite
       - webpack
 
-  watermark-js-plus@1.6.7: {}
+  watermark-js-plus@1.6.8: {}
 
   web-namespaces@2.0.1: {}
 

@@ -1,12 +1,13 @@
 // ==UserScript==
 // @name         Helios Assistant Helper
-// @namespace    https://blog.lucas04.top/tool/helios-assistant/
-// @version      1.4.2
+// @namespace    https://blog.lucas04.top/tools/helios-assistant/
+// @version      1.4.3
 // @updateURL    https://blog.lucas04.top/script/gacha-manager-helper.user.js
 // @downloadURL  https://blog.lucas04.top/script/gacha-manager-helper.user.js
 // @description  Fetch official gacha history locally for Helios Assistant, without a relay server.
 // @author       Lucas
 // @license      AGPL-3.0-only
+// @icon         https://static.lucas04.top/favicon/favicon-128.png
 // @match        https://blog.lucas04.top/*
 // @match        http://localhost:*/*
 // @match        http://127.0.0.1:*/*
@@ -103,7 +104,7 @@
     );
   };
   const handle = (message, respond) => {
-    if (!/^\/tool\/(?:helios-assistant|gacha-manager)\/?$/.test(window.location.pathname)) return;
+    if (!/^\/tools?\/(?:helios-assistant|gacha-manager)\/?$/.test(window.location.pathname)) return;
     if (
       !message ||
       message.type !== REQUEST ||
@@ -113,7 +114,7 @@
     )
       return;
     if (message.action === "probe") {
-      respond(message.id, { version: "1.4.2" });
+      respond(message.id, { version: "1.4.3" });
       return;
     }
     if (message.action === "cancel") {

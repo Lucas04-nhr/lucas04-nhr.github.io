@@ -50,14 +50,14 @@ The following tools are not only hosted on this site. Some external tools behind
 <LinkCard
   title="Helios Assistant"
   icon="mdi:cards-outline"
-  href="/tool/helios-assistant/">
+  href="/tools/helios-assistant/">
 Import and export UIGF JSON, merge archives, and view account and pool statistics.
 </LinkCard>
 
 <LinkCard
   title="AltStore Source"
   icon="mdi:apple-ios"
-  href="/tool/altstore/">
+  href="/tools/altstore/">
 Sideload apps from AltGallery and my own picks with AltStore, SideStore and similar apps.
 </LinkCard>
 

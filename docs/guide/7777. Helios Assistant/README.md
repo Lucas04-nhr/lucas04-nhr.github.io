@@ -9,7 +9,7 @@ comments: false
 <LinkCard
   title="Helios Assistant"
   icon="mdi:cards-outline"
-  href="/tool/helios-assistant/">
+  href="/tools/helios-assistant/">
 Import and export UIGF JSON, merge archives, and view account and pool statistics.
 </LinkCard>
 

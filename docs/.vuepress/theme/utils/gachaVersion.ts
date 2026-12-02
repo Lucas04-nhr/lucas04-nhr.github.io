@@ -1,4 +1,4 @@
-export const fallbackGachaVersion = "1.4.2";
+export const fallbackGachaVersion = "1.4.3";
 
 let cachedVersion: { value: string; expires: number } | undefined;
 

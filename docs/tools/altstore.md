@@ -1,7 +1,7 @@
 ---
 title: AltStore Source
 createTime: 2026/11/09 19:30:05
-permalink: /tool/altstore/
+permalink: /tools/altstore/
 pageLayout: doc
 aside: false
 readingTime: false

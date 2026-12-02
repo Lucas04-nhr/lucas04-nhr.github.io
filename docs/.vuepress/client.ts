@@ -124,6 +124,18 @@ export default defineClientConfig({
       };
     });
 
+    // Tool pages moved from `/tool/` to `/tools/`; keep the old links working.
+    router.beforeEach((to) => {
+      if (!to.path.startsWith("/tool/")) return;
+
+      return {
+        path: to.path.replace(/^\/tool\//, "/tools/"),
+        query: to.query,
+        hash: to.hash,
+        replace: true,
+      };
+    });
+
     // Keep external links to old underscore-based permalinks working.
     router.beforeEach((to) => {
       if (!to.path.includes("_")) return;

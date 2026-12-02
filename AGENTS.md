@@ -27,7 +27,7 @@ This is Lucas's personal blog, covering bioinformatics course notes, paper discu
 
 ## Common Commands
 
-Run commands from the repository root. Node.js requirements are defined by `engines` in `package.json`; CI uses Node.js 22. Use the pnpm version specified by `packageManager`.
+Run commands from the repository root. Node.js requirements are defined by `engines` in `package.json` and follow the theme's minimum, currently Node.js 22. CI builds the site and runs the template version check and dependency updates on Node.js 26; the AltStore source update uses Node.js 22. Use the pnpm version specified by `packageManager`.
 
 ```sh
 pnpm install --frozen-lockfile

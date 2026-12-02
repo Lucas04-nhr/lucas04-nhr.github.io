@@ -25,7 +25,7 @@
     "vuepress-theme-plume": "1.0.0-rc.220"
   },
   "engines": {
-    "node": "^20.6.0 || >=22.0.0"
+    "node": "^22.12.0 || >=24.0.0"
   },
   "dependencies": {
     "@embedpdf/vue-pdf-viewer": "^2.15.1",

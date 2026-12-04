@@ -1,12 +1,14 @@
 ---
 title: Markdown Example
+createTime: 2025/12/03 15:02:27
+permalink: /docs/markdown-example/
+excerpt: This page is for reference only.
 tags:
   - markdown
-createTime: 2025/12/03 15:02:27
+copyright: false
 comment: false
-permalink: /docs/markdown-example/
+comments: false
 ---
-
 ## Heading 2
 
 ### Heading 3
@@ -19,20 +21,20 @@ permalink: /docs/markdown-example/
 
 Bold: **Bold text**
 
-Italic: _Italic text_
+Italic: *Italic text*
 
 ~~Deleted text~~
 
 Content ==Highlight==
 
-Mathematical expression: $-(2^{n-1})$ ~ $2^{n-1} -1$
+Mathematical expression: $-(2^{n-1})$ \~ $2^{n-1} -1$
 
-$\frac {\partial^r} {\partial \omega^r} \left(\frac {y^{\omega}} {\omega}\right)
-= \left(\frac {y^{\omega}} {\omega}\right) \left\{(\log y)^r + \sum_{i=1}^r \frac {(-1)^ Ir \cdots (r-i+1) (\log y)^{ri}} {\omega^i} \right\}$
+$\\frac {\\partial^r} {\\partial \\omega^r} \\left(\\frac {y^{\\omega}} {\\omega}\\right)
+= \\left(\\frac {y^{\\omega}} {\\omega}\\right) \\left{(\\log y)^r + \\sum\_{i=1}^r \\frac {(-1)^ Ir \\cdots (r-i+1) (\\log y)^{ri}} {\\omega^i} \\right}$
 
 19^th^
 
-H~2~O
+H~~2~~O
 
 ::: center
 content center
@@ -50,16 +52,16 @@ content right
 2. Ordered List 2
 3. Ordered List 3
 
-- [ ] Task List 1
-- [ ] Task List 2
-- [x] Task List 3
-- [x] Task List 4
+- Task List 1
+- Task List 2
+- Task List 3
+- Task List 4
 
-| Tables        |      Are      |  Cool |
-| ------------- | :-----------: | ----: |
-| col 3 is      | right-aligned | $1600 |
-| col 2 is      |   centered    |   $12 |
-| zebra stripes |   are neat    |    $1 |
+| Tables | Are | Cool |
+| ------------- | :-------------: | -----: |
+| col 3 is | right-aligned | $1600 |
+| col 2 is | centered | $12 |
+| zebra stripes | are neat | $1 |
 
 > quote content
 >
@@ -71,10 +73,21 @@ content right
 
 **Badge：**
 
-- <Badge type="info" text="info badge" />
-- <Badge type="tip" text="tip badge" />
-- <Badge type="warning" text="warning badge" />
-- <Badge type="danger" text="danger badge" />
+- 
+
+<Badge type="info" text="info badge" />
+
+- 
+
+<Badge type="tip" text="tip badge" />
+
+- 
+
+<Badge type="warning" text="warning badge" />
+
+- 
+
+<Badge type="danger" text="danger badge" />
 
 **icons：**
 
@@ -86,21 +99,9 @@ content right
 
 ::: window title="Demo" no-padding height="200px"
 
-<style scoped>
-.open-door {
-  display: flex;
-  gap: 20px;
-  padding: 20px;
-}
-.open-door .main {
-  background: #ccc;
-}
-</style>
+main
 
-<div class="open-door">
-  <div class="main">main</div>
-  <div class="aside">aside</div>
-</div>
+aside
 
 :::
 
@@ -128,7 +129,7 @@ const obj = {
 
 **code groups：**
 
-::: code-tabs
+::: code-tabs  
 @tab tab1
 
 ```js
@@ -171,7 +172,7 @@ function foo() {
 }
 ```
 
-::: note
+::: note  
 note content [link](https://github.com/pengzhanbo) `inline code`
 
 ```js
@@ -182,7 +183,7 @@ const c = a + b;
 
 :::
 
-::: info
+::: info  
 content [link](https://github.com/pengzhanbo) `inline code`
 
 ```js
@@ -193,7 +194,7 @@ const c = a + b;
 
 :::
 
-::: tip
+::: tip  
 content [link](https://github.com/pengzhanbo) `inline code`
 
 ```js
@@ -204,7 +205,7 @@ const c = a + b;
 
 :::
 
-::: warning
+::: warning  
 content [link](https://github.com/pengzhanbo) `inline code`
 
 ```js
@@ -215,7 +216,7 @@ const c = a + b;
 
 :::
 
-::: caution
+::: caution  
 content [link](https://github.com/pengzhanbo) `inline code`
 
 ```js
@@ -226,7 +227,7 @@ const c = a + b;
 
 :::
 
-::: important
+::: important  
 content [link](https://github.com/pengzhanbo) `inline code`
 
 ```js
@@ -239,22 +240,22 @@ const c = a + b;
 
 **GFM alert：**
 
-> [!note]
+> \[!note\]
 > note
 
-> [!info]
+> \[!info\]
 > info
 
-> [!tip]
+> \[!tip\]
 > tip
 
-> [!warning]
+> \[!warning\]
 > warning
 
-> [!caution]
+> \[!caution\]
 > caution
 
-> [!important]
+> \[!important\]
 > important
 
 **code demo:**
@@ -312,16 +313,18 @@ content block
 
 **footnote：**
 
-footnote 1 link[^first]。
+footnote 1 link\[^first\]。
 
-footnote 2 link[^second]。
+footnote 2 link\[^second\]。
 
-inline footnote ^[^first] definition。
+inline footnote ^\[^first\] definition。
 
-Repeated footnote definition[^second]。
+Repeated footnote definition\[^second\]。
 
-[^first]: footnote **you can contain special mark**
+\[^first\]: footnote **you can contain special mark**
 
-    also can contain paragraph
+```
+also can contain paragraph
+```
 
-[^second]: footnote content.
+\[^second\]: footnote content.

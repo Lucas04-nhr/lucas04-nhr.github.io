@@ -1,0 +1,76 @@
+content:
+  - name: blog
+    label: Blog
+    type: collection
+    path: docs/blog
+    filename: "{primary}.md"
+    fields:
+      - name: title
+        type: string
+      - name: createTime
+        type: string
+      - name: permalink
+        type: string
+      - name: excerpt
+        type: text
+      - name: tags
+        type: string
+        list: true
+      - name: series
+        type: string
+      - name: copyright
+        type: boolean
+      - name: comment
+        type: boolean
+      - name: comments
+        type: boolean
+      - name: contributors
+        type: string
+        list: true
+      - name: body
+        type: rich-text
+  - name: guide
+    label: Guides
+    type: collection
+    path: docs/guide
+    filename: "{primary}.md"
+    fields:
+      - name: title
+        type: string
+      - name: createTime
+        type: string
+      - name: permalink
+        type: string
+      - name: excerpt
+        type: text
+      - name: tags
+        type: string
+        list: true
+      - name: series
+        type: string
+      - name: copyright
+        type: boolean
+      - name: comment
+        type: boolean
+      - name: comments
+        type: boolean
+      - name: contributors
+        type: string
+        list: true
+      - name: body
+        type: rich-text
+  - name: about
+    label: About
+    type: file
+    path: docs/about.md
+    fields:
+      - name: title
+        type: string
+      - name: permalink
+        type: string
+      - name: comment
+        type: boolean
+      - name: copyright
+        type: boolean
+      - name: body
+        type: rich-text

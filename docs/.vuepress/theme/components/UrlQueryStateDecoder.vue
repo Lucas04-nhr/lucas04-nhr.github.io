@@ -6,11 +6,15 @@ import { runUrlQueryHandlers } from "../utils/urlQueryHandlers";
 const router = useRouter();
 
 const decodeUrlQueryState = () => {
-  if (typeof window === "undefined") return;
+  if (typeof window === "undefined") {
+    return;
+  }
 
   const url = new URL(window.location.href);
   const urlChanged = runUrlQueryHandlers(url);
-  if (!urlChanged) return;
+  if (!urlChanged) {
+    return;
+  }
 
   const cleaned = `${url.pathname}${url.search}${url.hash}`;
   window.history.replaceState(window.history.state, "", cleaned);

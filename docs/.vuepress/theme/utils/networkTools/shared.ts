@@ -30,40 +30,53 @@ export const fetchMe = async (
       signal: signal ?? AbortSignal.timeout(8000),
     });
     return response.ok ? await response.json() : null;
-  } catch {
+  }
+  catch {
     return null;
   }
 };
 
 export const countryName = (code?: string | null) => {
-  if (!code) return "N/A";
+  if (!code) {
+    return "N/A";
+  }
 
   try {
     const name = new Intl.DisplayNames(["en"], { type: "region" }).of(code);
     return name && name !== code ? `${name} (${code})` : code;
-  } catch {
+  }
+  catch {
     return code;
   }
 };
 
 export const browserTimeZoneCountry = (): string => {
   try {
-    const timeZone = Intl.DateTimeFormat().resolvedOptions().timeZone;
+    const timeZone = new Intl.DateTimeFormat().resolvedOptions().timeZone;
     return (TZ_CC as Record<string, string>)[timeZone] ?? "";
-  } catch {
+  }
+  catch {
     return "";
   }
 };
 
 export const formatMs = (ms?: number | null) => {
-  if (ms === null || ms === undefined) return "N/A";
+  if (ms === null || ms === undefined) {
+    return "N/A";
+  }
   return `${ms < 10 ? ms.toFixed(1) : Math.round(ms)} ms`;
 };
 
 export const msTone = (ms?: number | null): Tone => {
-  if (ms === null || ms === undefined) return "muted";
-  if (ms <= 50) return "ok";
-  if (ms <= 200) return "warn";
+  if (ms === null || ms === undefined) {
+    return "muted";
+  }
+  if (ms <= 50) {
+    return "ok";
+  }
+  if (ms <= 200) {
+    return "warn";
+  }
   return "bad";
 };
 
@@ -74,8 +87,7 @@ export const fillTemplate = (
   template.replace(/\{(\w+)\}/g, (match, key: string) =>
     values[key] === null || values[key] === undefined
       ? match
-      : String(values[key]),
-  );
+      : String(values[key]));
 
 export const errorMessage = (err: unknown) =>
   err instanceof Error ? err.message : "Unknown error";

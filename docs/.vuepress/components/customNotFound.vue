@@ -1,35 +1,8 @@
-<template>
-  <section class="not-found">
-    <div class="not-found__art">
-      <img
-        src="https://static.lucas04.top/NotFound.png"
-        alt="404 Not Found"
-        class="not-found__image"
-      />
-    </div>
-
-    <div class="not-found__body">
-      <h1 class="not-found__code">404</h1>
-      <p class="not-found__title">Page not found</p>
-      <p class="not-found__desc" ref="descEl" v-html="descHtml"></p>
-
-      <div class="not-found__actions">
-        <a class="vp-button medium alt" href="/">
-          <span class="button-content"><strong>Take me home</strong></span>
-        </a>
-        <button type="button" class="vp-button medium brand" @click="goBack">
-          <span class="button-content"><strong>Go back</strong></span>
-        </button>
-      </div>
-    </div>
-  </section>
-</template>
-
 <script setup>
-import { onMounted, onUnmounted, nextTick, ref } from "vue";
+import { nextTick, onMounted, onUnmounted, ref } from "vue";
 
-const baseDesc =
-  "But if you do not change your direction, and if you keep looking, you may end up where you are heading.";
+const baseDesc
+  = "But if you do not change your direction, and if you keep looking, you may end up where you are heading.";
 const descHtml = ref(baseDesc);
 const descEl = ref(null);
 
@@ -37,7 +10,9 @@ const applyDescBreak = () => {
   descHtml.value = baseDesc;
   void nextTick(() => {
     const el = descEl.value;
-    if (!el) return;
+    if (!el) {
+      return;
+    }
     const overflow = el.scrollWidth - el.clientWidth > 2;
     descHtml.value = overflow ? baseDesc.replace(",", ",<br>") : baseDesc;
   });
@@ -59,11 +34,43 @@ const goHome = () => {
 const goBack = () => {
   if (window.history.length > 1) {
     window.history.back();
-  } else {
+  }
+  else {
     goHome();
   }
 };
 </script>
+
+<template>
+  <section class="not-found">
+    <div class="not-found__art">
+      <img
+        src="https://static.lucas04.top/NotFound.png"
+        alt="404 Not Found"
+        class="not-found__image"
+      >
+    </div>
+
+    <div class="not-found__body">
+      <h1 class="not-found__code">
+        404
+      </h1>
+      <p class="not-found__title">
+        Page not found
+      </p>
+      <p ref="descEl" class="not-found__desc" v-html="descHtml" />
+
+      <div class="not-found__actions">
+        <a class="vp-button medium alt" href="/">
+          <span class="button-content"><strong>Take me home</strong></span>
+        </a>
+        <button type="button" class="vp-button medium brand" @click="goBack">
+          <span class="button-content"><strong>Go back</strong></span>
+        </button>
+      </div>
+    </div>
+  </section>
+</template>
 
 <style>
 .not-found {

@@ -48,27 +48,28 @@ If you find my work helpful and would like to support me, consider buying me a c
 :::
 
 ::: note
+
 - If you are using desktop devices, you can click the following cards to open Patreon, Afdian or Ko-Fi page directly.
 
-  <LinkCard 
+  <LinkCard
     icon="ph:patreon-logo-fill"
     title="Patreon"
     href="https://patreon.com/lucas04" >
   </LinkCard>
 
-  <LinkCard 
+  <LinkCard
     icon="simple-icons:afdian"
     title="Afdian"
     href="https://afdian.com/a/lucas04" >
   </LinkCard>
 
-  <LinkCard 
+  <LinkCard
     icon="cib:ko-fi"
     title="Ko-Fi"
     href="https://ko-fi.com/lucas04" >
   </LinkCard>
 
-  <LinkCard 
+  <LinkCard
     icon="simple-icons:buymeacoffee"
     title="Buy me a Coffee"
     href="https://buymeacoffee.com/lucas04" >

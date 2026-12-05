@@ -1,0 +1,57 @@
+// markdownlint for articles. Rules follow AGENTS.md "Writing Style" and
+// "Markdown and Assets"; rules that conflict with Plume syntax are off.
+// Frontmatter fields are checked by scripts/lint-frontmatter.mjs.
+{
+  "config": {
+    "default": true,
+
+    // The page title comes from frontmatter, so the body has no H1.
+    // MD025 treats frontmatter `title` as the H1 and reports any `#` heading.
+    "MD041": false,
+    "MD025": true,
+    "MD001": true,
+    "MD003": { "style": "atx" },
+    "MD024": { "siblings_only": true },
+
+    // Code blocks: fenced, with a language label.
+    "MD040": true,
+    "MD046": { "style": "fenced" },
+    "MD048": { "style": "backtick" },
+
+    // Lists and emphasis: match existing articles.
+    "MD004": { "style": "dash" },
+    // `_` emphasis next to CJK text does not render, so use `*` everywhere.
+    "MD049": { "style": "asterisk" },
+    "MD050": { "style": "asterisk" },
+    // Lists split by `$$` blocks continue at 2, 3, ...; that is intended.
+    "MD029": false,
+    // `**OUTPUT**` labels before output blocks are a convention, not headings.
+    "MD036": false,
+    // Link wording ("link", "here") is a prose choice, not a format problem.
+    "MD059": false,
+
+    // Images need alt text; in-page anchors must exist (supports `{#id}`).
+    "MD045": true,
+    "MD051": true,
+
+    // Vue components (<LinkCard>, <Badge>, ...) and HTML are allowed.
+    "MD033": false,
+    // Prose is not hard-wrapped; long lines are expected.
+    "MD013": false,
+    // Tabs are allowed inside code blocks (Makefile, Go, TSV output).
+    "MD010": { "code_blocks": false },
+    // Table pipe alignment is cosmetic and noisy to maintain.
+    "MD060": false
+  },
+  // No default "globs": they would be added to the files given on the command
+  // line. `pnpm lint` passes "docs/**/*.md".
+  "ignores": [
+    "docs/.vuepress/**",
+    // Historical posts: not reformatted, see AGENTS.md.
+    "docs/blog/Archived/**",
+    // Syntax demo page: shows Markdown on purpose.
+    "docs/guide/9999. Markdown/**",
+    // Verbatim third-party system prompt: keep its original formatting.
+    "docs/blog/grok-prompt-web.md"
+  ]
+}

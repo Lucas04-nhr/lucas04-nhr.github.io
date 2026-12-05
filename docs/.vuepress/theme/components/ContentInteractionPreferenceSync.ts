@@ -2,9 +2,9 @@ import { defineComponent, onBeforeUnmount, watch } from "vue";
 import { usePageFrontmatter } from "vuepress/client";
 import { applyPageCopyAllowedPreference } from "../utils/contentInteractionPreference";
 
-type ContentInteractionFrontmatter = {
+interface ContentInteractionFrontmatter {
   copyAllowed?: unknown;
-};
+}
 
 export default defineComponent({
   name: "ContentInteractionPreferenceSync",

@@ -1,19 +1,37 @@
+import type { IpSignal } from "./theme/utils/chinaMainlandUserDetection";
 import { defineAsyncComponent, h, onMounted } from "vue";
-import CustomNotFound from "./components/customNotFound.vue";
-import CustomAside from "./components/customAside.vue";
-import ResponsiveImage from "./components/customResponseImage.vue";
-import GachaManager from "./components/gachaManager.vue";
-import GachaItemQueryDemo from "./components/gachaItemQueryDemo.vue";
-import ChinaMainlandUserCheck from "./components/chinaMainlandUserCheck.vue";
-import { applyPanguSpacingToDOM } from "./components/customPango.vue";
-import { Layout } from "vuepress-theme-plume/client";
-import { NotFound } from "vuepress-theme-plume/client";
-import { defineClientConfig, resolveRoute } from "vuepress/client";
-import PageContextMenu from "vuepress-theme-plume/features/PageContextMenu.vue";
-import RepoCard from "vuepress-theme-plume/features/RepoCard.vue";
+import { Layout, NotFound } from "vuepress-theme-plume/client";
 import NpmBadge from "vuepress-theme-plume/features/NpmBadge.vue";
 import NpmBadgeGroup from "vuepress-theme-plume/features/NpmBadgeGroup.vue";
+import PageContextMenu from "vuepress-theme-plume/features/PageContextMenu.vue";
+import RepoCard from "vuepress-theme-plume/features/RepoCard.vue";
 import Swiper from "vuepress-theme-plume/features/Swiper.vue";
+import { defineClientConfig, resolveRoute } from "vuepress/client";
+import ChinaMainlandUserCheck from "./components/chinaMainlandUserCheck.vue";
+import CustomAside from "./components/customAside.vue";
+import CustomNotFound from "./components/customNotFound.vue";
+import { applyPanguSpacingToDOM } from "./components/customPango.vue";
+import ResponsiveImage from "./components/customResponseImage.vue";
+import GachaItemQueryDemo from "./components/gachaItemQueryDemo.vue";
+import GachaManager from "./components/gachaManager.vue";
+import AlgoliaAiAssistant from "./theme/components/AlgoliaAiAssistant.vue";
+import ContentInteractionPreferenceSync from "./theme/components/ContentInteractionPreferenceSync";
+import NavBarLocaleToggle from "./theme/components/NavBarLocaleToggle.vue";
+import UrlQueryStateDecoder from "./theme/components/UrlQueryStateDecoder.vue";
+import { initializeAiAssistantPreference } from "./theme/utils/aiAssistantPreference";
+import {
+  detectBrowserSignals,
+  detectInternalMainlandRule,
+  fetchIpSignal,
+  initializeInternalRuleBypassPreference,
+
+  shouldTreatAsMainlandUser,
+} from "./theme/utils/chinaMainlandUserDetection";
+import { installContentInteractionGuards } from "./theme/utils/contentInteractionPreference";
+import { initializeDebugPreference } from "./theme/utils/debugPreference";
+import { initializeScriptPreference } from "./theme/utils/localeScriptPreference";
+import { initializeMathFontPreference } from "./theme/utils/mathFontPreference";
+import { initializeThemeAppearancePreference } from "./theme/utils/themeAppearancePreference";
 // import CustomComponent from './theme/components/Custom.vue'
 import "./theme/styles/fonts_body.css";
 import "./theme/styles/fonts_math.css";
@@ -22,24 +40,6 @@ import "./theme/styles/content_interaction.css";
 import "./theme/styles/anti_debug.css";
 import "./theme/styles/docsearch.css";
 import "./theme/styles/print.css";
-import NavBarLocaleToggle from "./theme/components/NavBarLocaleToggle.vue";
-import UrlQueryStateDecoder from "./theme/components/UrlQueryStateDecoder.vue";
-import ContentInteractionPreferenceSync from "./theme/components/ContentInteractionPreferenceSync";
-import AlgoliaAiAssistant from "./theme/components/AlgoliaAiAssistant.vue";
-import {
-  type IpSignal,
-  detectBrowserSignals,
-  detectInternalMainlandRule,
-  fetchIpSignal,
-  initializeInternalRuleBypassPreference,
-  shouldTreatAsMainlandUser,
-} from "./theme/utils/chinaMainlandUserDetection";
-import { installContentInteractionGuards } from "./theme/utils/contentInteractionPreference";
-import { initializeScriptPreference } from "./theme/utils/localeScriptPreference";
-import { initializeDebugPreference } from "./theme/utils/debugPreference";
-import { initializeAiAssistantPreference } from "./theme/utils/aiAssistantPreference";
-import { initializeThemeAppearancePreference } from "./theme/utils/themeAppearancePreference";
-import { initializeMathFontPreference } from "./theme/utils/mathFontPreference";
 
 // The network tools carry large probe lists, so only their own pages load them.
 // A blocked script would otherwise leave the page empty, so say why it didn't load.
@@ -67,18 +67,18 @@ export default defineClientConfig({
   setup() {
     onMounted(() => {
       setTimeout(() => {
-        type WatermarkInstance = {
+        interface WatermarkInstance {
           changeOptions: (
             options: Record<string, never>,
             mode: "append",
           ) => Promise<void>;
-        };
+        }
         type WatermarkRoot = HTMLElement & {
           __WATERMARK__INSTANCE__?: WatermarkInstance;
         };
 
         const watermarkRoot = Array.from(document.body.children).find(
-          (element) => "__WATERMARK__INSTANCE__" in element,
+          element => "__WATERMARK__INSTANCE__" in element,
         ) as WatermarkRoot | undefined;
 
         // Plume updates the parent while watermark-js-plus is still creating
@@ -114,7 +114,9 @@ export default defineClientConfig({
   enhance({ app, router }) {
     // Connection Info was replaced by Who Are You; keep its old links working.
     router.beforeEach((to) => {
-      if (to.path.replace(/\/?$/, "/") !== "/tools/connection-info/") return;
+      if (to.path.replace(/\/?$/, "/") !== "/tools/connection-info/") {
+        return;
+      }
 
       return {
         path: "/tools/who-are-you/",
@@ -126,7 +128,9 @@ export default defineClientConfig({
 
     // Tool pages moved from `/tool/` to `/tools/`; keep the old links working.
     router.beforeEach((to) => {
-      if (!to.path.startsWith("/tool/")) return;
+      if (!to.path.startsWith("/tool/")) {
+        return;
+      }
 
       return {
         path: to.path.replace(/^\/tool\//, "/tools/"),
@@ -138,7 +142,9 @@ export default defineClientConfig({
 
     // Keep external links to old underscore-based permalinks working.
     router.beforeEach((to) => {
-      if (!to.path.includes("_")) return;
+      if (!to.path.includes("_")) {
+        return;
+      }
 
       const resolvePage = (path: string) => {
         const route = resolveRoute(path);
@@ -146,10 +152,14 @@ export default defineClientConfig({
           ? resolveRoute(`${path}/`)
           : route;
       };
-      if (!resolvePage(to.path).notFound) return;
+      if (!resolvePage(to.path).notFound) {
+        return;
+      }
 
       const target = resolvePage(to.path.replace(/_/g, "-"));
-      if (target.notFound) return;
+      if (target.notFound) {
+        return;
+      }
 
       return { path: target.path, query: to.query, hash: to.hash, replace: true };
     });
@@ -210,7 +220,8 @@ export default defineClientConfig({
       // Replace on initial load
       if (document.readyState === "loading") {
         document.addEventListener("DOMContentLoaded", replaceLockIcon);
-      } else {
+      }
+      else {
         replaceLockIcon();
       }
     }
@@ -232,7 +243,8 @@ export default defineClientConfig({
             applyPanguSpacingToDOM(".vp-doc");
           }, 100);
         });
-      } else {
+      }
+      else {
         setTimeout(() => {
           applyPanguSpacingToDOM(".vp-doc");
         }, 100);
@@ -245,7 +257,9 @@ export default defineClientConfig({
       let beianDisplayLogged = false;
 
       const detectMainlandUserForBeian = () => {
-        if (mainlandUserDetectionPromise) return mainlandUserDetectionPromise;
+        if (mainlandUserDetectionPromise) {
+          return mainlandUserDetectionPromise;
+        }
 
         console.log("Attempting to detect visitor region for beian display...");
         mainlandUserDetectionPromise = (async () => {
@@ -255,7 +269,8 @@ export default defineClientConfig({
 
           try {
             ipSignal = await fetchIpSignal();
-          } catch (e) {
+          }
+          catch (e) {
             console.log("Failed to detect visitor IP region:", e);
             // silently ignore errors (network, rate limit, CORS, ...)
           }
@@ -295,7 +310,8 @@ export default defineClientConfig({
 
       if (document.readyState === "loading") {
         document.addEventListener("DOMContentLoaded", applyBeianVisibility);
-      } else {
+      }
+      else {
         applyBeianVisibility();
       }
 
@@ -331,7 +347,9 @@ export default defineClientConfig({
         const isDark = document.documentElement.classList.contains("dark");
         document.querySelectorAll("picture[data-theme]").forEach((picture) => {
           const img = picture.querySelector("img");
-          if (!img) return;
+          if (!img) {
+            return;
+          }
 
           const sources = picture.querySelectorAll("source");
           sources.forEach((source) => {
@@ -341,13 +359,14 @@ export default defineClientConfig({
             if (srcsetKey && dataSrcset) {
               // Set srcset for the current theme
               if (
-                (isDark && srcsetKey === "dark") ||
-                (!isDark && srcsetKey === "light")
+                (isDark && srcsetKey === "dark")
+                || (!isDark && srcsetKey === "light")
               ) {
                 source.setAttribute("srcset", dataSrcset);
                 // Also update the img src as fallback
                 img.setAttribute("src", dataSrcset);
-              } else {
+              }
+              else {
                 source.removeAttribute("srcset");
               }
             }
@@ -383,7 +402,9 @@ export default defineClientConfig({
         const backToTopBtn = document.querySelector(
           ".vp-back-to-top",
         ) as HTMLElement | null;
-        if (!backToTopBtn) return;
+        if (!backToTopBtn) {
+          return;
+        }
 
         const rect = backToTopBtn.getBoundingClientRect();
         const padding = 16; // padding from edge

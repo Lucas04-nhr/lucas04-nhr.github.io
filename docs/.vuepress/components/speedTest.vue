@@ -1,72 +1,14 @@
-<template>
-  <NetworkToolShell
-    eyebrow="Speed Test"
-    :title="title"
-    :summary="summary"
-    :kind="kind"
-    :progress-range="[20000, 28000]"
-    :error="error"
-    :button-text="finished ? 'Test again' : 'Start'"
-    stoppable
-    @run="toggle"
-  >
-    <div class="network-tool-stats" aria-label="Speed test results">
-      <div v-for="stat in stats" :key="stat.label" class="network-tool-stat">
-        <span>{{ stat.label }}</span>
-        <strong :class="stat.tone && `tool-tone-${stat.tone}`">{{ stat.value }}</strong>
-      </div>
-    </div>
-
-    <article v-if="exitInfo" class="network-tool-card">
-      <header class="network-tool-card-header">
-        <VPIcon name="mdi:lan-connect" size="22" aria-hidden="true" />
-        <h3>Measured Route</h3>
-      </header>
-      <p class="network-tool-value">{{ exitLine }}</p>
-      <p class="network-tool-detail">{{ exitDetail }}</p>
-      <ul v-if="routeWarnings.length" class="network-tool-notes">
-        <li v-for="warning in routeWarnings" :key="warning" class="tool-tone-warn">
-          {{ warning }}
-        </li>
-      </ul>
-    </article>
-
-    <div v-if="finished" class="network-tool-table-wrap">
-      <table class="network-tool-table">
-        <thead>
-          <tr>
-            <th>Use</th>
-            <th>Result</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr v-for="row in useRows" :key="row.id">
-            <td>{{ row.label }}</td>
-            <td :class="`tool-tone-${row.tone}`">{{ row.value }}</td>
-          </tr>
-        </tbody>
-      </table>
-    </div>
-
-    <ul class="network-tool-notes">
-      <li>The test connects directly to Cloudflare's speed test servers, so proxy rules may route it differently from other sites.</li>
-      <li>The test starts when this page opens. A run usually takes 10 to 25 seconds. On a fast line it can transfer several hundred megabytes, which counts toward metered data plans.</li>
-      <li>Download and upload speeds exclude the ramp-up period. Latency under load measures bufferbloat.</li>
-    </ul>
-  </NetworkToolShell>
-</template>
-
 <script setup lang="ts">
+import type { Tone } from "../theme/utils/networkTools/shared";
 import { computed, onBeforeUnmount, onMounted, ref } from "vue";
 import { VPIcon } from "vuepress-theme-plume/client";
-import NetworkToolShell from "./networkToolShell.vue";
 import {
-  type Tone,
   browserTimeZoneCountry,
   countryName,
   errorMessage,
   fetchMe,
   fillTemplate,
+
 } from "../theme/utils/networkTools/shared";
 import {
   download,
@@ -81,7 +23,6 @@ import {
   fromMe,
 } from "../theme/utils/networkTools/vendor/speed-test/net.mjs";
 import {
-  USES,
   bloat,
   fmtMbps,
   fmtMs,
@@ -89,8 +30,10 @@ import {
   gradeTier,
   msTier,
   speedTier,
+  USES,
   uses,
 } from "../theme/utils/networkTools/vendor/speed-test/verdict.mjs";
+import NetworkToolShell from "./networkToolShell.vue";
 
 interface SpeedResult {
   idle: number | null;
@@ -122,11 +65,11 @@ const emptyResult = (): SpeedResult => ({
 
 const GRADE_TEXT: Record<string, string> = {
   "A+": "The ping rises by only {ms} ms under load. Calls and games won't notice someone downloading.",
-  A: "The ping rises by {ms} ms under load. Calls and most games are fine while the line is busy.",
-  B: "The ping rises by {ms} ms under load. Fast games may feel it when someone downloads.",
-  C: "The ping rises by {ms} ms under load. Calls and games lag while the line is busy; SQM in the router (fq_codel or CAKE) helps.",
-  D: "The ping rises by {ms} ms under load. Calls stutter whenever someone downloads or uploads; turn on SQM (fq_codel or CAKE) in your router.",
-  F: "The ping rises by {ms} ms under load. Anything live breaks while the line is busy; SQM (fq_codel or CAKE) in the router usually fixes it.",
+  "A": "The ping rises by {ms} ms under load. Calls and most games are fine while the line is busy.",
+  "B": "The ping rises by {ms} ms under load. Fast games may feel it when someone downloads.",
+  "C": "The ping rises by {ms} ms under load. Calls and games lag while the line is busy; SQM in the router (fq_codel or CAKE) helps.",
+  "D": "The ping rises by {ms} ms under load. Calls stutter whenever someone downloads or uploads; turn on SQM (fq_codel or CAKE) in your router.",
+  "F": "The ping rises by {ms} ms under load. Anything live breaks while the line is busy; SQM (fq_codel or CAKE) in the router usually fixes it.",
 };
 
 const USE_LABELS: Record<string, string> = {
@@ -155,9 +98,15 @@ const coloCode = ref("");
 let controller: AbortController | null = null;
 
 const tierTone = (tier: string): Tone => {
-  if (tier === "t1" || tier === "t2") return "ok";
-  if (tier === "t3") return "warn";
-  if (tier === "t4" || tier === "t5") return "bad";
+  if (tier === "t1" || tier === "t2") {
+    return "ok";
+  }
+  if (tier === "t3") {
+    return "warn";
+  }
+  if (tier === "t4" || tier === "t5") {
+    return "bad";
+  }
   return "muted";
 };
 
@@ -202,17 +151,27 @@ const useRows = computed(() => {
 });
 
 const kind = computed(() => {
-  if (running.value) return "running" as const;
-  if (error.value) return "bad" as const;
-  if (!finished.value) return "idle" as const;
+  if (running.value) {
+    return "running" as const;
+  }
+  if (error.value) {
+    return "bad" as const;
+  }
+  if (!finished.value) {
+    return "idle" as const;
+  }
 
   const tier = gradeTier(bufferbloatGrade.value);
-  if (tier === "t4" || tier === "t5") return "warn" as const;
+  if (tier === "t4" || tier === "t5") {
+    return "warn" as const;
+  }
   return "ok" as const;
 });
 
 const title = computed(() => {
-  if (running.value) return phase.value;
+  if (running.value) {
+    return phase.value;
+  }
   if (finished.value) {
     return `Down ${speedValue(result.value.down)}, up ${speedValue(result.value.up)}`;
   }
@@ -220,7 +179,9 @@ const title = computed(() => {
 });
 
 const summary = computed(() => {
-  if (running.value) return "Keep this page open while the test runs.";
+  if (running.value) {
+    return "Keep this page open while the test runs.";
+  }
   if (finished.value) {
     const template = GRADE_TEXT[bufferbloatGrade.value];
     const added = bloat(result.value);
@@ -228,19 +189,25 @@ const summary = computed(() => {
       ? `Bufferbloat ${bufferbloatGrade.value}. ${fillTemplate(template, { ms: Math.round(added ?? 0) })}`
       : "Latency under load could not be measured.";
   }
-  if (stopped.value) return "Partial results stay on the page. Start again for a full run.";
+  if (stopped.value) {
+    return "Partial results stay on the page. Start again for a full run.";
+  }
   return "Measures latency, download, upload, and bufferbloat.";
 });
 
 const exitLine = computed(() => {
   const info = exitInfo.value;
-  if (!info) return "N/A";
+  if (!info) {
+    return "N/A";
+  }
   return [info.city, countryName(info.cc)].filter(Boolean).join(", ");
 });
 
 const exitDetail = computed(() => {
   const info = exitInfo.value;
-  if (!info) return "";
+  if (!info) {
+    return "";
+  }
   const network = info.asn ? `AS${info.asn} ${info.org}`.trim() : info.org;
   const colo = coloCode.value || info.colo;
   return [network, colo && `Served by ${colo}`, info.http].filter(Boolean).join(" · ");
@@ -248,12 +215,14 @@ const exitDetail = computed(() => {
 
 const routeWarnings = computed(() => {
   const info = exitInfo.value;
-  if (!info) return [];
+  if (!info) {
+    return [];
+  }
 
   const warnings: string[] = [];
   const deviceCountry = browserTimeZoneCountry();
-  const sameRegion =
-    deviceCountry === "CN" && ["HK", "MO"].includes(info.cc);
+  const sameRegion
+    = deviceCountry === "CN" && ["HK", "MO"].includes(info.cc);
 
   if (deviceCountry && info.cc && deviceCountry !== info.cc && !sameRegion) {
     warnings.push(
@@ -293,7 +262,9 @@ const start = async () => {
 
   try {
     const idle = await ping({ signal });
-    if (signal.aborted) return;
+    if (signal.aborted) {
+      return;
+    }
 
     coloCode.value = idle.meta.colo;
     result.value.idle = median(idle.samples);
@@ -306,7 +277,9 @@ const start = async () => {
         result.value.down = tick.mbps;
       },
     });
-    if (signal.aborted) return;
+    if (signal.aborted) {
+      return;
+    }
 
     usedBytes.value += down.bytes;
     result.value.down = down.mbps;
@@ -319,17 +292,21 @@ const start = async () => {
         result.value.up = tick.mbps;
       },
     });
-    if (signal.aborted) return;
+    if (signal.aborted) {
+      return;
+    }
 
     usedBytes.value += up.bytes;
     result.value.up = up.mbps;
     result.value.lup = median(up.loaded);
     finished.value = true;
-  } catch (err) {
+  }
+  catch (err) {
     if (!signal.aborted) {
       error.value = `Cloudflare's speed test servers could not be reached: ${errorMessage(err)}`;
     }
-  } finally {
+  }
+  finally {
     if (controller === active) {
       controller = null;
       stopped.value = signal.aborted;
@@ -354,3 +331,67 @@ onBeforeUnmount(() => {
   controller?.abort();
 });
 </script>
+
+<template>
+  <NetworkToolShell
+    eyebrow="Speed Test"
+    :title="title"
+    :summary="summary"
+    :kind="kind"
+    :progress-range="[20000, 28000]"
+    :error="error"
+    :button-text="finished ? 'Test again' : 'Start'"
+    stoppable
+    @run="toggle"
+  >
+    <div class="network-tool-stats" aria-label="Speed test results">
+      <div v-for="stat in stats" :key="stat.label" class="network-tool-stat">
+        <span>{{ stat.label }}</span>
+        <strong :class="stat.tone && `tool-tone-${stat.tone}`">{{ stat.value }}</strong>
+      </div>
+    </div>
+
+    <article v-if="exitInfo" class="network-tool-card">
+      <header class="network-tool-card-header">
+        <VPIcon name="mdi:lan-connect" size="22" aria-hidden="true" />
+        <h3>Measured Route</h3>
+      </header>
+      <p class="network-tool-value">
+        {{ exitLine }}
+      </p>
+      <p class="network-tool-detail">
+        {{ exitDetail }}
+      </p>
+      <ul v-if="routeWarnings.length" class="network-tool-notes">
+        <li v-for="warning in routeWarnings" :key="warning" class="tool-tone-warn">
+          {{ warning }}
+        </li>
+      </ul>
+    </article>
+
+    <div v-if="finished" class="network-tool-table-wrap">
+      <table class="network-tool-table">
+        <thead>
+          <tr>
+            <th>Use</th>
+            <th>Result</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr v-for="row in useRows" :key="row.id">
+            <td>{{ row.label }}</td>
+            <td :class="`tool-tone-${row.tone}`">
+              {{ row.value }}
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <ul class="network-tool-notes">
+      <li>The test connects directly to Cloudflare's speed test servers, so proxy rules may route it differently from other sites.</li>
+      <li>The test starts when this page opens. A run usually takes 10 to 25 seconds. On a fast line it can transfer several hundred megabytes, which counts toward metered data plans.</li>
+      <li>Download and upload speeds exclude the ramp-up period. Latency under load measures bufferbloat.</li>
+    </ul>
+  </NetworkToolShell>
+</template>

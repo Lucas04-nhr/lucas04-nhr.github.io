@@ -6,7 +6,7 @@ const lang = ref("en-us");
 const ids = ref("10000003,11401");
 const result = computed(() => {
   const raw = ids.value.split(",");
-  if (raw.length > 90 || raw.some((id) => !/^\d{1,20}$/.test(id))) {
+  if (raw.length > 90 || raw.some(id => !/^\d{1,20}$/.test(id))) {
     return {
       error:
         "Enter 1–90 IDs of 1–20 digits each, separated by commas without spaces.",
@@ -27,8 +27,7 @@ const result = computed(() => {
 
 <template>
   <div class="gacha-query-demo">
-    <label
-      >Game
+    <label>Game
       <select v-model="game">
         <option value="hk4e">Genshin Impact</option>
         <option value="hk4e_ugc">Genshin Impact - Miliastra Wonderland</option>
@@ -36,8 +35,7 @@ const result = computed(() => {
         <option value="nap">Zenless Zone Zero</option>
       </select>
     </label>
-    <label
-      >Language
+    <label>Language
       <select v-model="lang">
         <option value="en-us">English</option>
         <option value="zh-cn">Simplified Chinese</option>
@@ -45,10 +43,10 @@ const result = computed(() => {
         <option value="ja-jp">Japanese</option>
       </select>
     </label>
-    <label
-      >Item IDs <input v-model="ids" type="text" spellcheck="false"
-    /></label>
-    <p v-if="result.error" role="alert">{{ result.error }}</p>
+    <label>Item IDs <input v-model="ids" type="text" spellcheck="false"></label>
+    <p v-if="result.error" role="alert">
+      {{ result.error }}
+    </p>
     <template v-else>
       <p>
         Unique IDs: <code>{{ result.count }}</code>

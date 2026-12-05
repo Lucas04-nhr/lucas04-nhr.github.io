@@ -21,7 +21,9 @@ const parseScriptPreference = (
 export const applyScriptPreferenceToDocument = (
   preference: LocaleScriptPreference,
 ) => {
-  if (!isBrowser()) return;
+  if (!isBrowser()) {
+    return;
+  }
 
   if (preference === "traditional") {
     document.documentElement.classList.add("zh-traditional");
@@ -34,68 +36,85 @@ export const applyScriptPreferenceToDocument = (
 const readScriptPreferenceCookieByKey = (
   key: string,
 ): LocaleScriptPreference | null => {
-  if (!isBrowser()) return null;
+  if (!isBrowser()) {
+    return null;
+  }
 
   const escapedKey = key.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
   const pattern = new RegExp(`(?:^|; )${escapedKey}=([^;]*)`);
   const matched = document.cookie.match(pattern);
-  if (!matched) return null;
+  if (!matched) {
+    return null;
+  }
 
   return parseScriptPreference(decodeURIComponent(matched[1]));
 };
 
-export const readScriptPreferenceFromCookie =
-  (): LocaleScriptPreference | null =>
-    readScriptPreferenceCookieByKey(COOKIE_KEY) ??
-    readScriptPreferenceCookieByKey(LEGACY_COOKIE_KEY);
+export const readScriptPreferenceFromCookie
+  = (): LocaleScriptPreference | null =>
+    readScriptPreferenceCookieByKey(COOKIE_KEY)
+    ?? readScriptPreferenceCookieByKey(LEGACY_COOKIE_KEY);
 
 export const writeScriptPreferenceCookie = (
   preference: LocaleScriptPreference,
 ) => {
-  if (!isBrowser()) return;
+  if (!isBrowser()) {
+    return;
+  }
 
   const secure = window.location.protocol === "https:" ? "; Secure" : "";
   document.cookie = `${COOKIE_KEY}=${encodeURIComponent(preference)}; path=/; max-age=${COOKIE_MAX_AGE_SECONDS}; SameSite=Lax${secure}`;
 };
 
 const clearLegacyScriptPreferenceCookie = () => {
-  if (!isBrowser()) return;
+  if (!isBrowser()) {
+    return;
+  }
 
   const secure = window.location.protocol === "https:" ? "; Secure" : "";
   document.cookie = `${LEGACY_COOKIE_KEY}=; path=/; max-age=0; SameSite=Lax${secure}`;
 };
 
 export const readStoredScriptPreference = (): LocaleScriptPreference | null => {
-  if (!isBrowser()) return null;
+  if (!isBrowser()) {
+    return null;
+  }
 
   let localPreference: LocaleScriptPreference | null = null;
   try {
-    localPreference =
-      parseScriptPreference(localStorage.getItem(STORAGE_KEY)) ??
-      parseScriptPreference(localStorage.getItem(LEGACY_STORAGE_KEY));
-  } catch {
+    localPreference
+      = parseScriptPreference(localStorage.getItem(STORAGE_KEY))
+        ?? parseScriptPreference(localStorage.getItem(LEGACY_STORAGE_KEY));
+  }
+  catch {
     localPreference = null;
   }
 
-  if (localPreference) return localPreference;
+  if (localPreference) {
+    return localPreference;
+  }
 
   const cookiePreference = readScriptPreferenceFromCookie();
   if (cookiePreference) {
     try {
       localStorage.setItem(STORAGE_KEY, cookiePreference);
-    } catch {}
+    }
+    catch {}
   }
 
   return cookiePreference;
 };
 
 export const persistScriptPreference = (preference: LocaleScriptPreference) => {
-  if (!isBrowser()) return;
+  if (!isBrowser()) {
+    return;
+  }
 
   try {
     localStorage.setItem(STORAGE_KEY, preference);
     localStorage.removeItem(LEGACY_STORAGE_KEY);
-  } catch {}
+  }
+  catch {}
 
   writeScriptPreferenceCookie(preference);
   clearLegacyScriptPreferenceCookie();
@@ -109,21 +128,23 @@ export const applyAndPersistScriptPreference = (
 };
 
 const prefersTraditionalChinese = () => {
-  if (!isBrowser()) return false;
+  if (!isBrowser()) {
+    return false;
+  }
 
   const locales = [navigator.language, ...(navigator.languages ?? [])]
     .filter(Boolean)
-    .map((locale) => locale.toLowerCase());
+    .map(locale => locale.toLowerCase());
 
-  return locales.some((locale) =>
-    /^(zh-(hk|mo|tw)|zh-hant|zh-tw|zh-hk|zh-mo)\b/.test(locale),
+  return locales.some(locale =>
+    /^zh-(?:hk|mo|tw|hant)\b/.test(locale),
   );
 };
 
 export const initializeScriptPreference = (): LocaleScriptPreference => {
-  const preference =
-    readStoredScriptPreference() ??
-    (prefersTraditionalChinese() ? "traditional" : "simplified");
+  const preference
+    = readStoredScriptPreference()
+      ?? (prefersTraditionalChinese() ? "traditional" : "simplified");
 
   applyAndPersistScriptPreference(preference);
   return preference;
@@ -132,11 +153,17 @@ export const initializeScriptPreference = (): LocaleScriptPreference => {
 export const parseLocaleQueryAction = (
   value: string | null,
 ): LocaleScriptPreference | null => {
-  if (!value) return null;
+  if (!value) {
+    return null;
+  }
 
   const normalized = value.trim().toLowerCase();
-  if (normalized === "zh-hans") return "simplified";
-  if (normalized === "zh-hant") return "traditional";
+  if (normalized === "zh-hans") {
+    return "simplified";
+  }
+  if (normalized === "zh-hant") {
+    return "traditional";
+  }
 
   return null;
 };

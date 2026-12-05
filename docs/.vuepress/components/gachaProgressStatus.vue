@@ -27,11 +27,16 @@ const displayTitle = computed(() => props.active
     ? props.failureTitle ?? `${props.title} failed`
     : props.title);
 let timer: ReturnType<typeof setInterval> | undefined;
-function stop() { clearInterval(timer); timer = undefined; }
+function stop() {
+  clearInterval(timer);
+  timer = undefined;
+}
 watch(() => props.active, (active) => {
   stop();
   if (!active) {
-    if (props.completed && props.tone !== "caution") visualProgress.value = 1;
+    if (props.completed && props.tone !== "caution") {
+      visualProgress.value = 1;
+    }
     return;
   }
   visualProgress.value = props.progress ?? 0;
@@ -39,9 +44,10 @@ watch(() => props.active, (active) => {
   const duration = props.simulatedDurationMin + Math.random() * (props.simulatedDurationMax - props.simulatedDurationMin);
   const started = Date.now();
   timer = setInterval(() => {
-    if (props.progress !== undefined) return;
-    visualProgress.value = Math.max(visualProgress.value,
-      props.simulatedLimit * (1 - Math.exp(-3 * (Date.now() - started) / duration)));
+    if (props.progress !== undefined) {
+      return;
+    }
+    visualProgress.value = Math.max(visualProgress.value, props.simulatedLimit * (1 - Math.exp(-3 * (Date.now() - started) / duration)));
   }, 100);
 }, { immediate: true });
 watch(() => props.progress, (progress) => {
@@ -74,20 +80,30 @@ onBeforeUnmount(stop);
             <circle cx="12" cy="12" r="9" /><path d="M12 8v4l3 2" />
           </template>
         </svg>
-      <span>{{ displayTitle }}</span>
-    </h4>
-      <div class="progress-track" role="progressbar" :aria-label="displayTitle"
+        <span>{{ displayTitle }}</span>
+      </h4>
+      <div
+        class="progress-track" role="progressbar" :aria-label="displayTitle"
         :aria-valuemin="0" :aria-valuemax="100"
         :aria-valuenow="measured || (!active && completed && tone !== 'caution') ? Math.round(visualProgress * 100) : undefined"
-        :aria-valuetext="active && !measured ? 'In progress' : message">
+        :aria-valuetext="active && !measured ? 'In progress' : message"
+      >
         <span :style="{ transform: `scaleX(${visualProgress})` }" />
       </div>
-    <Transition name="status-reveal" mode="out-in">
-      <p :key="state" :role="tone === 'caution' ? 'alert' : 'status'" aria-live="polite"><template v-for="(part, index) in messageParts" :key="index"><code v-if="part.code" class="progress-data">{{ part.text }}</code><template v-else>{{ part.text }}</template></template></p>
-    </Transition>
-    <slot />
+      <Transition name="status-reveal" mode="out-in">
+        <p :key="state" :role="tone === 'caution' ? 'alert' : 'status'" aria-live="polite">
+          <template v-for="(part, index) in messageParts" :key="index">
+            <code v-if="part.code" class="progress-data">{{ part.text }}</code><template v-else>
+              {{ part.text }}
+            </template>
+          </template>
+        </p>
+      </Transition>
+      <slot />
     </div>
-    <div v-if="$slots.actions" class="progress-actions"><slot name="actions" /></div>
+    <div v-if="$slots.actions" class="progress-actions">
+      <slot name="actions" />
+    </div>
   </div>
 </template>
 

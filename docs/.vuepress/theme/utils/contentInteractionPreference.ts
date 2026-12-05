@@ -1,22 +1,23 @@
+import type { ContextMenuPreference } from "./customContextMenu";
 import {
-  type ContextMenuPreference,
+
   installCustomContextMenu,
   syncCustomContextMenuMode,
 } from "./customContextMenu";
 
-export type ContentInteractionPreferenceKey =
-  | "copyAllowed"
-  | "selectionAllowed"
-  | "menuAllowed";
+export type ContentInteractionPreferenceKey
+  = | "copyAllowed"
+    | "selectionAllowed"
+    | "menuAllowed";
 
-export type ContentInteractionPreferences = {
+export interface ContentInteractionPreferences {
   copyAllowed: boolean;
   selectionAllowed: boolean;
   menuAllowed: ContextMenuPreference;
-};
+}
 
-export const defaultContentInteractionPreferences: ContentInteractionPreferences =
-  {
+export const defaultContentInteractionPreferences: ContentInteractionPreferences
+  = {
     copyAllowed: true,
     selectionAllowed: true,
     menuAllowed: "custom",
@@ -37,11 +38,17 @@ const isBrowser = () =>
 export const parseBooleanPreference = (
   value: string | null | undefined,
 ): boolean | null => {
-  if (!value) return null;
+  if (!value) {
+    return null;
+  }
 
   const normalized = value.trim().toLowerCase();
-  if (normalized === "true") return true;
-  if (normalized === "false") return false;
+  if (normalized === "true") {
+    return true;
+  }
+  if (normalized === "false") {
+    return false;
+  }
 
   return null;
 };
@@ -49,17 +56,25 @@ export const parseBooleanPreference = (
 export const parseMenuPreference = (
   value: string | null | undefined,
 ): ContextMenuPreference | null => {
-  if (!value) return null;
+  if (!value) {
+    return null;
+  }
 
   const normalized = value.trim().toLowerCase();
-  if (normalized === "custom" || normalized === "original") return normalized;
-  if (normalized === "false") return false;
+  if (normalized === "custom" || normalized === "original") {
+    return normalized;
+  }
+  if (normalized === "false") {
+    return false;
+  }
 
   return null;
 };
 
 const readCookie = (key: ContentInteractionPreferenceKey): string | null => {
-  if (!isBrowser()) return null;
+  if (!isBrowser()) {
+    return null;
+  }
 
   const escapedKey = key.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
   const matched = document.cookie.match(
@@ -73,29 +88,33 @@ const writeCookie = <Key extends ContentInteractionPreferenceKey>(
   key: Key,
   value: ContentInteractionPreferences[Key],
 ) => {
-  if (!isBrowser()) return;
+  if (!isBrowser()) {
+    return;
+  }
 
   const secure = window.location.protocol === "https:" ? "; Secure" : "";
   document.cookie = `${key}=${String(value)}; path=/; max-age=${COOKIE_MAX_AGE_SECONDS}; SameSite=Lax${secure}`;
 };
 
-export const readContentInteractionPreferences =
-  (): ContentInteractionPreferences => ({
+export const readContentInteractionPreferences
+  = (): ContentInteractionPreferences => ({
     copyAllowed:
-      parseBooleanPreference(readCookie("copyAllowed")) ??
-      defaultContentInteractionPreferences.copyAllowed,
+      parseBooleanPreference(readCookie("copyAllowed"))
+      ?? defaultContentInteractionPreferences.copyAllowed,
     selectionAllowed:
-      parseBooleanPreference(readCookie("selectionAllowed")) ??
-      defaultContentInteractionPreferences.selectionAllowed,
+      parseBooleanPreference(readCookie("selectionAllowed"))
+      ?? defaultContentInteractionPreferences.selectionAllowed,
     menuAllowed:
-      parseMenuPreference(readCookie("menuAllowed")) ??
-      defaultContentInteractionPreferences.menuAllowed,
+      parseMenuPreference(readCookie("menuAllowed"))
+      ?? defaultContentInteractionPreferences.menuAllowed,
   });
 
 const applyPreferences = (preferences: ContentInteractionPreferences) => {
   activePreferences = preferences;
 
-  if (!isBrowser()) return;
+  if (!isBrowser()) {
+    return;
+  }
   document.documentElement.classList.toggle(
     SELECTION_PROHIBITED_CLASS,
     !preferences.selectionAllowed,
@@ -123,16 +142,16 @@ const BLOCKED_COPY_TEXT = {
 export const getBlockedCopyTextForLocale = (locale: string): string => {
   const normalizedLocale = locale.trim().toLowerCase().replaceAll("_", "-");
 
-  if (/^zh-(hant|hk|mo|tw)(-|$)/.test(normalizedLocale)) {
+  if (/^zh-(?:hant|hk|mo|tw)(?:-|$)/.test(normalizedLocale)) {
     return BLOCKED_COPY_TEXT.traditionalChinese;
   }
-  if (/^zh(-|$)/.test(normalizedLocale)) {
+  if (/^zh(?:-|$)/.test(normalizedLocale)) {
     return BLOCKED_COPY_TEXT.simplifiedChinese;
   }
-  if (/^ja(-|$)/.test(normalizedLocale)) {
+  if (/^ja(?:-|$)/.test(normalizedLocale)) {
     return BLOCKED_COPY_TEXT.japanese;
   }
-  if (/^da(-|$)/.test(normalizedLocale)) {
+  if (/^da(?:-|$)/.test(normalizedLocale)) {
     return BLOCKED_COPY_TEXT.danish;
   }
 
@@ -148,7 +167,9 @@ export const applyAndPersistContentInteractionPreference = <
   key: Key,
   value: ContentInteractionPreferences[Key],
 ) => {
-  if (!isBrowser()) return;
+  if (!isBrowser()) {
+    return;
+  }
 
   writeCookie(key, value);
   applyPreferences({
@@ -196,7 +217,9 @@ const replaceBlockedCopy = (event: ClipboardEvent) => {
 };
 
 export const installContentInteractionGuards = () => {
-  if (!isBrowser() || guardsInstalled) return;
+  if (!isBrowser() || guardsInstalled) {
+    return;
+  }
 
   guardsInstalled = true;
   const preferences = readContentInteractionPreferences();
@@ -228,7 +251,9 @@ export const installContentInteractionGuards = () => {
   document.addEventListener(
     "selectstart",
     (event) => {
-      if (!activePreferences.selectionAllowed) prohibitEvent(event);
+      if (!activePreferences.selectionAllowed) {
+        prohibitEvent(event);
+      }
     },
     true,
   );

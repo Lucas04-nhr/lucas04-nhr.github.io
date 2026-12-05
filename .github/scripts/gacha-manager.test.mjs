@@ -1,6 +1,7 @@
+import assert from "node:assert/strict";
 // Run with: node --test .github/scripts/gacha-manager.test.mjs
 // Use the installed TypeScript compiler so this also works on CI's Node 22.
-import assert from "node:assert/strict";
+import { Buffer } from "node:buffer";
 import { readFileSync } from "node:fs";
 import test from "node:test";
 import ts from "typescript";
@@ -15,7 +16,9 @@ function moduleUrl(path, replacements = []) {
       },
     },
   ).outputText;
-  for (const [from, to] of replacements) code = code.replace(from, to);
+  for (const [from, to] of replacements) {
+    code = code.replace(from, to);
+  }
   return `data:text/javascript;base64,${Buffer.from(code).toString("base64")}`;
 }
 const recordsUrl = moduleUrl(
@@ -37,8 +40,8 @@ const transportUrl = moduleUrl(
 const { detectGachaHelper, fetchWithGachaHelper } = await import(transportUrl);
 const { applyGachaFetchPreference, gachaFetchAllowed } = await import(
   moduleUrl("../../docs/.vuepress/theme/utils/gachaFetchPreference.ts", [
-    ['"vue"', JSON.stringify(import.meta.resolve("vue"))],
-  ])
+    ["\"vue\"", JSON.stringify(import.meta.resolve("vue"))],
+  ]),
 );
 const {
   fetchGameRecords,
@@ -48,9 +51,9 @@ const {
   prepareExportAccounts,
 } = await import(
   moduleUrl("../../docs/.vuepress/theme/utils/gachaFetch.ts", [
-    ['"./gachaRecords"', JSON.stringify(recordsUrl)],
-    ['"./gachaTransport"', JSON.stringify(transportUrl)],
-  ])
+    ["\"./gachaRecords\"", JSON.stringify(recordsUrl)],
+    ["\"./gachaTransport\"", JSON.stringify(transportUrl)],
+  ]),
 );
 const row = (id, rank = "3", overrides = {}) => ({
   id: String(id),
@@ -69,7 +72,7 @@ const account = (list, overrides = {}) => ({
   list,
   ...overrides,
 });
-const archive = (list) => exportUigf([account(list)]);
+const archive = list => exportUigf([account(list)]);
 
 test("round trips all four games without changing IDs or server time", () => {
   const input = [
@@ -105,9 +108,9 @@ test("round trips all four games without changing IDs or server time", () => {
   ];
   assert.deepEqual(
     parseUigf(JSON.parse(JSON.stringify(exportUigf(input)))),
-    input.map((a) => ({
+    input.map(a => ({
       ...a,
-      list: a.list.map((r) =>
+      list: a.list.map(r =>
         Object.fromEntries(
           Object.entries(r).filter(([, v]) => v !== undefined),
         ),
@@ -129,7 +132,7 @@ test("merges records by game and UID, deduplicates IDs, and sorts beyond safe in
   assert.equal(merged.added, 2);
   assert.equal(merged.duplicates, 1);
   assert.deepEqual(
-    merged.accounts[0].list.map((r) => r.id),
+    merged.accounts[0].list.map(r => r.id),
     ["9007199254740993001", "9007199254740993002"],
   );
   assert.equal(existing[0].list.length, 1);
@@ -162,6 +165,8 @@ test("rejects numeric record IDs, malformed fields and unsupported versions", ()
     /Supported formats/,
   );
   const bad = archive([row("1")]);
+  // An unsafe integer on purpose: IDs must be strings.
+  // eslint-disable-next-line no-loss-of-precision
   bad.hk4e[0].list[0].id = 9007199254740993001;
   assert.throws(() => parseUigf(bad), /must be a string/);
   const wrongType = archive([row("1")]);
@@ -279,30 +284,30 @@ test("metadata queries batch at 90 IDs, use the chosen export language, and omit
     "ja-jp",
   );
   assert.deepEqual(
-    queries.map((url) => url.searchParams.get("ids").split(",").length),
+    queries.map(url => url.searchParams.get("ids").split(",").length),
     [90, 90, 1],
   );
   assert.ok(
     queries.every(
-      (url) =>
-        url.searchParams.get("lang") === "ja-jp" &&
-        !url.searchParams.has("uid") &&
-        !url.searchParams.has("authkey"),
+      url =>
+        url.searchParams.get("lang") === "ja-jp"
+        && !url.searchParams.has("uid")
+        && !url.searchParams.has("authkey"),
     ),
   );
 });
 
 test("direct fetch paginates with string end_id and incremental fetching stops at existing history", async (t) => {
-  const queries = [],
-    pages = [];
+  const queries = [];
+  const pages = [];
   t.mock.method(globalThis, "fetch", async (url, options) => {
     assert.equal(options.headers, undefined);
     assert.equal(options.credentials, "omit");
     queries.push(new URL(url));
     const type = url.searchParams.get("gacha_type");
     const page = url.searchParams.get("page");
-    const list =
-      type === "301"
+    const list
+      = type === "301"
         ? page === "1"
           ? Array.from({ length: 20 }, (_, i) => ({
               ...row(String(9007199254740993020n - BigInt(i))),
@@ -323,10 +328,10 @@ test("direct fetch paginates with string end_id and incremental fetching stops a
     },
   };
   await fetchRecords({ ...base, existing: [], incremental: false });
-  assert.equal(pages.flatMap((a) => a.list).length, 21);
+  assert.equal(pages.flatMap(a => a.list).length, 21);
   assert.equal(
     queries
-      .find((url) => url.searchParams.get("page") === "2")
+      .find(url => url.searchParams.get("page") === "2")
       .searchParams.get("end_id"),
     "9007199254740993001",
   );
@@ -336,7 +341,7 @@ test("direct fetch paginates with string end_id and incremental fetching stops a
     existing: [account([row("9007199254740993010")])],
     incremental: true,
   });
-  assert.ok(!queries.some((url) => url.searchParams.get("page") === "2"));
+  assert.ok(!queries.some(url => url.searchParams.get("page") === "2"));
 });
 
 test("Star Rail collaboration pools use getLdGachaLog and ZZZ queries use real_gacha_type", async (t) => {
@@ -359,7 +364,7 @@ test("Star Rail collaboration pools use getLdGachaLog and ZZZ queries use real_g
     link: "https://public-operation-hkrpg.mihoyo.com/?authkey=test",
   });
   assert.equal(
-    urls.filter((url) => url.pathname.endsWith("getLdGachaLog")).length,
+    urls.filter(url => url.pathname.endsWith("getLdGachaLog")).length,
     2,
   );
   urls.length = 0;
@@ -369,10 +374,10 @@ test("Star Rail collaboration pools use getLdGachaLog and ZZZ queries use real_g
     link: "https://public-operation-nap.mihoyo.com/?authkey=test",
   });
   assert.deepEqual(
-    urls.map((url) => url.searchParams.get("real_gacha_type")),
+    urls.map(url => url.searchParams.get("real_gacha_type")),
     ["1", "2", "3", "5", "102", "103"],
   );
-  assert.ok(urls.every((url) => !url.searchParams.has("gacha_type")));
+  assert.ok(urls.every(url => !url.searchParams.has("gacha_type")));
 });
 
 test("abort stops fetching before any network request", async (t) => {
@@ -414,13 +419,13 @@ test("Genshin and Miliastra are one visible account but retain distinct UIGF fie
 });
 
 test("selecting Genshin also fetches Miliastra and server selection assigns timezone", async (t) => {
-  const urls = [],
-    incoming = [];
+  const urls = [];
+  const incoming = [];
   t.mock.method(globalThis, "fetch", async (url) => {
     urls.push(new URL(url));
     const beyond = url.pathname.endsWith("getBeyondGachaLog");
-    const list =
-      beyond && url.searchParams.get("gacha_type") === "1000"
+    const list
+      = beyond && url.searchParams.get("gacha_type") === "1000"
         ? [
             {
               uid: "123456789",
@@ -451,7 +456,7 @@ test("selecting Genshin also fetches Miliastra and server selection assigns time
   });
   assert.equal(urls.length, 7);
   assert.equal(
-    urls.filter((url) => url.pathname.endsWith("getBeyondGachaLog")).length,
+    urls.filter(url => url.pathname.endsWith("getBeyondGachaLog")).length,
     2,
   );
   assert.equal(incoming[0].game, "hk4e_ugc");
@@ -480,8 +485,8 @@ test("merging different record languages does not claim a single archive languag
 });
 
 function transportWindow(t, respond) {
-  const listeners = new Set(),
-    requests = [];
+  const listeners = new Set();
+  const requests = [];
   const window = {
     location: { origin: "https://blog.lucas04.top" },
     addEventListener(_type, callback) {
@@ -493,7 +498,7 @@ function transportWindow(t, respond) {
     postMessage(message, origin) {
       requests.push(message);
       assert.equal(origin, window.location.origin);
-      if (message.action !== "cancel" && respond)
+      if (message.action !== "cancel" && respond) {
         queueMicrotask(() => {
           const response = {
             type: "helios-assistant-helper-response",
@@ -504,13 +509,15 @@ function transportWindow(t, respond) {
                 ? { version: "1.0.0" }
                 : { retcode: 0, data: { list: [] } },
           };
-          for (const listener of listeners)
+          for (const listener of listeners) {
             listener({
               source: window,
               origin: window.location.origin,
               data: response,
             });
+          }
         });
+      }
     },
   };
   Object.defineProperty(globalThis, "window", {
@@ -616,7 +623,7 @@ test("Miliastra always exports Chinese while other records use the selected lang
   assert.equal(miliastra.list[0].item_name, "English outfit");
   assert.equal(
     queries
-      .find((url) => url.searchParams.get("game") === "hk4e_ugc")
+      .find(url => url.searchParams.get("game") === "hk4e_ugc")
       .searchParams.get("lang"),
     "zh-cn",
   );
@@ -644,8 +651,12 @@ test("online import remembers its cookie and explicit false disables it", (t) =>
     },
   });
   t.after(() => {
-    if (previous) Object.defineProperty(globalThis, "document", previous);
-    else delete globalThis.document;
+    if (previous) {
+      Object.defineProperty(globalThis, "document", previous);
+    }
+    else {
+      delete globalThis.document;
+    }
   });
   const tool = new URL("https://blog.lucas04.top/tools/helios-assistant/");
   applyGachaFetchPreference(null, tool);

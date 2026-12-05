@@ -73,12 +73,14 @@ In practice this means mirroring the kernel, sliding it to $(x, y)$, multiplying
 Convolution follows a few rules that are used constantly:
 
 ::: table title="Convolution properties" align="center"
+
 | Property | Form |
 | --- | --- |
 | Commutative | $f * g = g * f$ |
 | Distributive | $f * (g + h) = f * g + f * h$ |
 | Associative | $f * (g * h) = (f * g) * h$ |
 | Derivative | $D[f * g] = D[f] * g = f * D[g]$ |
+
 :::
 
 The last row is the important one in practice. ==To differentiate a noisy image, convolve it with the derivative of a smoothing kernel instead of smoothing first and differentiating afterwards.== This costs one pass and gives a well-defined derivative.
@@ -144,11 +146,13 @@ $$
 A unit eigenvector is only defined up to sign, so NumPy or MATLAB may return $x$ or $-x$.
 
 ::: table title="Corner measures built on the structure tensor" align="center"
+
 | Detector | Measure | Notes |
 | --- | --- | --- |
 | Shi–Tomasi | $\min(\lambda_1, \lambda_2)$ | A corner only when the smaller eigenvalue is large; needs a square root |
 | Harris | $R = \det T - k (\operatorname{tr} T)^2$ | Avoids the square root; corners are local maxima with $R > 0$; $k < 0.25$ |
 | Plessey | $\det T / \operatorname{tr} T$ | No constant $k$; equals $\lambda_1\lambda_2 / (\lambda_1 + \lambda_2)$ |
+
 :::
 
 The Harris constant comes from asking that the eigenvalue ratio stays in a central band, $a\lambda_1 < \lambda_2 < \lambda_1 / a$ with $0 < a < 1$. Rewriting this condition gives $k = a / (1 + a)^2$, so $k$ is at most $0.25$; values between 0.15 and 0.20 correspond to a fairly permissive band.

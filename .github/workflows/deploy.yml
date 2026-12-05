@@ -147,13 +147,63 @@ jobs:
           # A push made with GITHUB_TOKEN does not start another workflow, so deploy the new commit explicitly
           gh workflow run deploy.yml --ref "$GITHUB_REF_NAME"
 
+  lint:
+    name: Lint frontmatter, Markdown, and site code
+    runs-on: ubuntu-latest
+    outputs:
+      frontmatter: ${{ steps.frontmatter.outcome }}
+      markdown: ${{ steps.markdown.outcome }}
+      code: ${{ steps.code.outcome }}
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v6
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v6
+        with:
+          node-version: "26"
+
+      - name: Install Dependencies
+        run: pnpm install --frozen-lockfile
+
+      # Run every check even if an earlier one fails, so the push names all failures
+      - name: Check frontmatter
+        id: frontmatter
+        continue-on-error: true
+        run: pnpm lint:fm
+
+      - name: Lint Markdown
+        id: markdown
+        continue-on-error: true
+        run: pnpm lint:md "docs/**/*.md"
+
+      - name: Lint site code
+        id: code
+        continue-on-error: true
+        run: pnpm lint:code .
+
+      - name: Fail if any check failed
+        env:
+          FRONTMATTER: ${{ steps.frontmatter.outcome }}
+          MARKDOWN: ${{ steps.markdown.outcome }}
+          CODE: ${{ steps.code.outcome }}
+        run: |
+          if [ "$FRONTMATTER" != "success" ] || [ "$MARKDOWN" != "success" ] || [ "$CODE" != "success" ]; then
+            echo "::error title=Lint failed::frontmatter=$FRONTMATTER, markdown=$MARKDOWN, code=$CODE. The site was not deployed."
+            exit 1
+          fi
+
   build:
     name: Build site and upload pages artifact
     runs-on: ubuntu-latest
-    needs: [check-version, update-dependencies]
+    needs: [check-version, update-dependencies, lint]
+    # Deploy only when lint passed
     if: >-
       always() &&
       needs.check-version.result == 'success' &&
+      needs.lint.result == 'success' &&
       (needs.check-version.outputs.is_latest == 'true' ||
       (needs.update-dependencies.result == 'success' &&
       needs.update-dependencies.outputs.changes_committed == 'false'))
@@ -226,7 +276,7 @@ jobs:
 
   notify:
     name: Notify deployment result
-    needs: [check-version, update-dependencies, build, deploy, crawl]
+    needs: [check-version, update-dependencies, lint, build, deploy, crawl]
     if: ${{ !cancelled() }}
     runs-on: ubuntu-latest
     permissions: {}
@@ -236,6 +286,10 @@ jobs:
           SERVERCHAN_SENDKEY: ${{ secrets.SERVERCHAN_SENDKEY }}
           CHECK_RESULT: ${{ needs.check-version.result }}
           UPDATE_RESULT: ${{ needs.update-dependencies.result }}
+          LINT_RESULT: ${{ needs.lint.result }}
+          LINT_FRONTMATTER: ${{ needs.lint.outputs.frontmatter }}
+          LINT_MARKDOWN: ${{ needs.lint.outputs.markdown }}
+          LINT_CODE: ${{ needs.lint.outputs.code }}
           BUILD_RESULT: ${{ needs.build.result }}
           DEPLOY_RESULT: ${{ needs.deploy.result }}
           CRAWL_RESULT: ${{ needs.crawl.result }}
@@ -284,7 +338,7 @@ jobs:
           fi
 
           failed_step=""
-          for pair in "Check template version:$CHECK_RESULT" "Update template dependencies:$UPDATE_RESULT" "Build site:$BUILD_RESULT" "Deploy to GitHub Pages:$DEPLOY_RESULT"; do
+          for pair in "Lint:$LINT_RESULT" "Check template version:$CHECK_RESULT" "Update template dependencies:$UPDATE_RESULT" "Build site:$BUILD_RESULT" "Deploy to GitHub Pages:$DEPLOY_RESULT"; do
             if [ "${pair##*:}" = "failure" ]; then
               failed_step="${pair%:*}"
               break
@@ -313,6 +367,7 @@ jobs:
           - Trigger: \`$GITHUB_EVENT_NAME\`
           - Version check: \`$CHECK_RESULT\`
           - Template update: \`$UPDATE_RESULT\`
+          - Lint: \`$LINT_RESULT\`
           - Build: \`$BUILD_RESULT\`
           - Deploy: \`$DEPLOY_RESULT\`
           - Search index: \`$CRAWL_RESULT\`"
@@ -324,6 +379,13 @@ jobs:
           fi
           if [ -n "$failed_step" ]; then
             desp+=$'\n'"- Failed step: \`$failed_step\`"
+          fi
+          if [ "$LINT_RESULT" = "failure" ]; then
+            failed_checks=""
+            [ "$LINT_FRONTMATTER" = "failure" ] && failed_checks+=" \`pnpm lint:fm\`"
+            [ "$LINT_MARKDOWN" = "failure" ] && failed_checks+=" \`pnpm lint:md\`"
+            [ "$LINT_CODE" = "failure" ] && failed_checks+=" \`pnpm lint:code\`"
+            desp+=$'\n\n'"The site was not deployed because these checks failed:${failed_checks}. Run \`pnpm lint\` locally, fix the problems, and push again."
           fi
           if [ -n "$warnings" ]; then
             desp+=$'\n\n'"**Warnings**"$'\n\n'"$warnings"

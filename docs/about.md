@@ -13,8 +13,8 @@ copyright: false
 </picture>
 :::
 
-<p align="center"> 
-    <img src="https://komarev.com/ghpvc/?username=lucas04-nhr&label=Profile%20views&color=0e75b6&style=flat" alt="lucas04-nhr" /> 
+<p align="center">
+    <img src="https://komarev.com/ghpvc/?username=lucas04-nhr&label=Profile%20views&color=0e75b6&style=flat" alt="lucas04-nhr" />
     <img alt="GitHub User's stars" src="https://img.shields.io/github/stars/Lucas04-nhr?style=flat">
     <img alt="GitHub followers" src="https://img.shields.io/github/followers/Lucas04-nhr?style=flat">
 </p>
@@ -84,7 +84,7 @@ In my GitHub repositories, you can find a range of interesting projects, coverin
 
 Thanks to [@sawaratsuki1004](https://twitter.com/sawaratsuki1004) for creating the Service Logos repository, which provides these awesome technology logos!
 
-<LinkCard 
+<LinkCard
   icon="mdi:twitter"
   title="Twitter"
   href="https://twitter.com/sawaratsuki1004" >
@@ -101,13 +101,13 @@ If you share similar interests or have exciting ideas for collaboration, feel fr
 
 You can contact me via [email](https://go.lucas04.top/connect){.no-icon}, and some of my other social accounts are:
 
-<LinkCard 
+<LinkCard
   icon="mdi:twitter"
   title="Twitter"
   href="https://twitter.com/__lucas04__" >
 </LinkCard>
 
-<LinkCard 
+<LinkCard
   icon="ri:bluesky-fill"
   title="Bluesky"
   href="https://bsky.app/profile/lucas.lucas04.top" >
@@ -126,20 +126,20 @@ You can contact me via [email](https://go.lucas04.top/connect){.no-icon}, and so
   href="https://instagram.com/lucas04_11" >
 </LinkCard>
  -->
- 
-<LinkCard 
+
+<LinkCard
   icon="ic:baseline-discord"
   title="Discord"
   href="https://discord.com/users/1078951739576815626" >
 </LinkCard>
 
-<LinkCard 
+<LinkCard
   icon="mingcute:bilibili-line"
   title="Bilibili"
   href="https://space.bilibili.com/474539451" >
 </LinkCard>
 
-<LinkCard 
+<LinkCard
   icon="ri:zhihu-fill"
   title="Zhihu"
   href="https://www.zhihu.com/people/NHR-zh-cn" >

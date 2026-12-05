@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { createHighlighter } from "shiki";
-import { ref, computed, onMounted } from "vue";
+import { computed, onMounted, ref } from "vue";
 
 const props = defineProps<{
   content: string;
@@ -61,7 +61,9 @@ const escapeHtml = (content: string) =>
     .replaceAll(">", "&gt;");
 
 const highlightedCode = computed(() => {
-  if (!highlighter.value) return escapeHtml(props.content);
+  if (!highlighter.value) {
+    return escapeHtml(props.content);
+  }
 
   try {
     const highlighted = highlighter.value.codeToHtml(props.content, {
@@ -74,10 +76,11 @@ const highlightedCode = computed(() => {
     });
 
     return (
-      highlighted.match(/<code(?:\s[^>]*)?>([\s\S]*?)<\/code>/)?.[1] ??
-      escapeHtml(props.content)
+      highlighted.match(/<code(?:\s[^>]*)?>([\s\S]*?)<\/code>/)?.[1]
+      ?? escapeHtml(props.content)
     );
-  } catch {
+  }
+  catch {
     return escapeHtml(props.content);
   }
 });

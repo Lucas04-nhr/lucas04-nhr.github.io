@@ -40,6 +40,7 @@ That potential is a potential of mean force with a reference state, the construc
 Two years later the result was of a different kind. The median GDT_TS over the targets was 92.4, where GDT_TS is roughly the percentage of residues placed correctly (defined in the [post on folding and RMSD](/blog/strubi-folding-rmsd/)).
 
 ::: chartjs Accuracy at CASP14 with 95% residue coverage
+
 ```json
 {
   "type": "bar",
@@ -70,6 +71,7 @@ Two years later the result was of a different kind. The median GDT_TS over the t
   }
 }
 ```
+
 :::
 
 In numbers: a $C_\alpha$ RMSD of 0.96 Å against 2.8 Å for the next best group, and an all-atom RMSD of 1.5 Å against 3.5 Å. For scale, the slides note that a carbon atom is about 1.4 Å wide. The method also handled long proteins without homologous structures (one case had 2,180 residues) and the packing of domains against each other.

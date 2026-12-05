@@ -15,9 +15,9 @@ This Tampermonkey script redirects `https://` App Store web links to the `itms-a
 
 - Redirects App Store web links such as `https://apps.apple.com/app/<app_id>` to `itms-apps://apps.apple.com/app/<app_id>`.
 - Supports three redirect scenarios:
-  1.  Intercepting user clicks on matching links.
-  2.  Rewriting matching links in the current page (including dynamically added links).
-  3.  Auto-redirecting direct visits to `https://apps.apple.com/...` in the address bar.
+  1. Intercepting user clicks on matching links.
+  2. Rewriting matching links in the current page (including dynamically added links).
+  3. Auto-redirecting direct visits to `https://apps.apple.com/...` in the address bar.
 - Provides a menu toggle to enable or disable redirect behavior.
 - Provides 5 common App Store region switch shortcuts.
 - Region shortcuts are grouped under a collapsible menu and sorted by `cc`.

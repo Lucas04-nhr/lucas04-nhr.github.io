@@ -24,6 +24,8 @@ This is Lucas's personal blog, covering bioinformatics course notes, paper discu
 | `docs/.vuepress/theme/utils/networkTools/` | Shared network tool logic; `vendor/` holds adapted upstream code |
 | `docs/.vuepress/public/` | Static assets, served from the site root |
 | `.github/workflows/`, `.github/scripts/` | GitHub Pages deployment and dependency update automation |
+| `scripts/lint-frontmatter.mjs` | Frontmatter checks for the rules in "Content Placement and Metadata" |
+| `.markdownlint-cli2.jsonc`, `eslint.config.mjs`, `.editorconfig` | Markdown lint rules, site code lint and format rules, and editor defaults |
 
 ## Common Commands
 
@@ -35,12 +37,22 @@ pnpm docs:dev
 pnpm docs:dev-clean
 pnpm docs:build
 pnpm docs:preview
+pnpm lint
+pnpm lint:fm [file.md ...]
+pnpm lint:md <file.md|glob ...>
+pnpm lint:md:fix <file.md|glob ...>
+pnpm lint:code <file|dir ...>
+pnpm lint:code:fix <file|dir ...>
 ```
 
 - Start with `docs:dev`; use `docs:dev-clean` when the development server needs a clean cache.
 - `docs:build` clears caches and temporary files and generates `docs/.vuepress/dist`. `docs:preview` serves the existing build output.
 - `pnpm vp-update` updates VuePress and the theme. Use it only for upgrade tasks. Keep `package.json` and `pnpm-lock.yaml` synchronized when changing dependencies, and preserve existing `pnpm-workspace.yaml` settings.
-- There are currently no test, lint, or typecheck scripts. Do not claim to have run checks that are not configured.
+- `pnpm lint` runs the three checks below in order and stops at the first failing one. There are no test or typecheck scripts; do not claim to have run checks that are not configured.
+- `lint:fm` checks frontmatter: required fields, `createTime` format, permalink format, collection prefix and uniqueness, tag spelling against existing tags, declared series ids, `seriesOrder` consistency, keys from other site generators (such as `date`), and quotes that YAML does not need. Without arguments it checks every page; with file arguments it checks those files against the whole site. Identical `createTime` values are warnings, because pages added in one batch, such as a course's talks, share them; a new page with a warning probably copied a neighbor's time.
+- `lint:md` runs markdownlint on the given files or globs; `pnpm lint` passes `"docs/**/*.md"`. Files in `docs/blog/Archived/` and the Markdown syntax demo in `docs/guide/9999. Markdown/` are ignored. It reports, among others, `#` headings in the body, skipped heading levels, code fences without a language, `*` list markers, images without alt text, and in-page links to missing anchors.
+- `lint:code` runs ESLint (`@antfu/eslint-config`, double quotes and semicolons) on the given files or directories; `pnpm lint` passes `.`. It skips `vendor/` and `theme/components/VPReaderPopover.vue`, which must stay close to upstream. Markdown, YAML, and JSON files are not linted by ESLint.
+- The `:fix` variants rewrite files. Review their changes before keeping them; markdownlint fixes can touch Plume containers and math.
 
 ## Theme Agent Skills
 
@@ -136,14 +148,15 @@ The network tools use the Cloudflare Worker at `ip.lucas04.top`, whose source is
 
 ## Verification and Delivery
 
-- Perform verification of any kind only when the user explicitly requests it or explicitly agrees after being asked. An instruction to edit files does not authorize verification. This applies to status and diff checks, `git diff --check`, content and path validation, tests, type checks, local builds such as `pnpm docs:build`, and browser inspection. There is no exemption for local builds. Read files as needed to make the requested edits, and preserve the user's existing changes.
+- Perform verification of any kind only when the user explicitly requests it or explicitly agrees after being asked. An instruction to edit files does not authorize verification. The one exception is read-only lint, described in the next item.
+- After editing articles or site code, run the read-only lint scripts on the files the task changed, without asking: `pnpm lint:fm <files>` and `pnpm lint:md <files>` for Markdown, `pnpm lint:code <files>` for site code. Fix reported problems in lines the task wrote by editing them by hand. Report problems in lines the task did not touch instead of fixing them. This exception does not cover the `:fix` scripts, full-site `pnpm lint`, builds, servers, browser inspection, or `git diff --check`; those still need authorization. This applies to status and diff checks, `git diff --check`, content and path validation, tests, type checks, local builds such as `pnpm docs:build`, and browser inspection. There is no exemption for local builds. Read files as needed to make the requested edits, and preserve the user's existing changes.
 - For repository documentation changes such as this file, when verification is authorized, verify content, paths, commands, and `git diff --check`. A full site build is unnecessary.
 - After changing articles or site code, run `pnpm docs:build` only when build verification is explicitly authorized. Inspect build errors and new or affected warnings within that authorized scope. Report environmental limitations honestly if the build cannot finish; do not claim it passed.
 - Do not start a local development or preview server to connect a browser and inspect page appearance or interactions without the user's explicit permission for that verification.
 - For changes to equations, containers, Vue components, assets, or styles, inspect affected pages through the development server or build preview only when that browser verification and starting the local server are explicitly authorized. Otherwise, report browser verification as unperformed. A successful build alone does not confirm correct formula rendering, remote images, or interactions.
 - VuePress automatically fills in titles and creation times. After an authorized server start or build, check for unrelated Markdown changes only when such checks are also authorized. Handle only changes introduced by the task and preserve user edits.
 - Report what changed, which authorized checks ran, and what remains unverified. If no verification was authorized, state that none was performed.
-- Pushing to `main` currently triggers deployment. Keep commits, pushes, publishing, and dependency upgrades within the user's requested scope; completing a local edit does not itself authorize deployment.
+- Pushing to `main` currently triggers deployment. The workflow runs `lint:fm`, `lint:md`, and `lint:code` first and deploys only if all three pass; otherwise it sends a ServerChan push naming the failed checks. Keep commits, pushes, publishing, and dependency upgrades within the user's requested scope; completing a local edit does not itself authorize deployment.
 - When the user explicitly asks Codex/Claude Code to push changes, include `Co-authored-by: Codex <noreply@openai.com>` or `Co-authored-by: Claude <noreply@anthropic.com>` in the commits created for that push by default, unless the user requests otherwise.
 
 ## Commit Conventions

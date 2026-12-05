@@ -1,11 +1,7 @@
 import {
-  applyAndPersistScriptPreference,
-  parseLocaleQueryAction,
-} from "./localeScriptPreference";
-import {
-  applyAndPersistThemeAppearancePreference,
-  parseThemeQueryAction,
-} from "./themeAppearancePreference";
+  applyAndPersistAiAssistantAllowedPreference,
+  parseAiAssistantAllowedPreference,
+} from "./aiAssistantPreference";
 import {
   applyAndPersistInternalRuleBypassPreference,
   parseInternalRuleBypassQueryAction,
@@ -21,22 +17,26 @@ import {
 } from "./debugPreference";
 import { applyGachaFetchPreference } from "./gachaFetchPreference";
 import {
-  applyAndPersistAiAssistantAllowedPreference,
-  parseAiAssistantAllowedPreference,
-} from "./aiAssistantPreference";
+  applyAndPersistScriptPreference,
+  parseLocaleQueryAction,
+} from "./localeScriptPreference";
 import {
   applyAndPersistMathFontPreference,
   parseMathFontPreference,
 } from "./mathFontPreference";
+import {
+  applyAndPersistThemeAppearancePreference,
+  parseThemeQueryAction,
+} from "./themeAppearancePreference";
 
-export type UrlQueryHandlerResult = {
+export interface UrlQueryHandlerResult {
   handled: boolean;
   removeParam?: boolean;
-};
+}
 
-export type UrlQueryHandlerContext = {
+export interface UrlQueryHandlerContext {
   url: URL;
-};
+}
 
 export type UrlQueryHandler = (
   value: string | null,
@@ -57,7 +57,9 @@ export const urlQueryHandlers: Record<string, UrlQueryHandler> = {
   },
   locale(value) {
     const action = parseLocaleQueryAction(value);
-    if (!action) return unhandledResult;
+    if (!action) {
+      return unhandledResult;
+    }
 
     applyAndPersistScriptPreference(action);
     return { handled: true, removeParam: true };
@@ -65,7 +67,9 @@ export const urlQueryHandlers: Record<string, UrlQueryHandler> = {
 
   theme(value) {
     const action = parseThemeQueryAction(value);
-    if (!action) return unhandledResult;
+    if (!action) {
+      return unhandledResult;
+    }
 
     applyAndPersistThemeAppearancePreference(action);
     return { handled: true, removeParam: true };
@@ -73,7 +77,9 @@ export const urlQueryHandlers: Record<string, UrlQueryHandler> = {
 
   bypass(value) {
     const action = parseInternalRuleBypassQueryAction(value);
-    if (!action) return unhandledResult;
+    if (!action) {
+      return unhandledResult;
+    }
 
     applyAndPersistInternalRuleBypassPreference(action);
     return { handled: true, removeParam: true };
@@ -81,7 +87,9 @@ export const urlQueryHandlers: Record<string, UrlQueryHandler> = {
 
   copyAllowed(value) {
     const preference = parseBooleanPreference(value);
-    if (preference === null) return unhandledResult;
+    if (preference === null) {
+      return unhandledResult;
+    }
 
     applyAndPersistContentInteractionPreference("copyAllowed", preference);
     return { handled: true, removeParam: true };
@@ -89,7 +97,9 @@ export const urlQueryHandlers: Record<string, UrlQueryHandler> = {
 
   selectionAllowed(value) {
     const preference = parseBooleanPreference(value);
-    if (preference === null) return unhandledResult;
+    if (preference === null) {
+      return unhandledResult;
+    }
 
     applyAndPersistContentInteractionPreference("selectionAllowed", preference);
     return { handled: true, removeParam: true };
@@ -97,7 +107,9 @@ export const urlQueryHandlers: Record<string, UrlQueryHandler> = {
 
   menuAllowed(value) {
     const preference = parseMenuPreference(value);
-    if (preference === null) return unhandledResult;
+    if (preference === null) {
+      return unhandledResult;
+    }
 
     applyAndPersistContentInteractionPreference("menuAllowed", preference);
     return { handled: true, removeParam: true };
@@ -105,7 +117,9 @@ export const urlQueryHandlers: Record<string, UrlQueryHandler> = {
 
   debugAllowed(value) {
     const preference = parseDebugAllowedPreference(value);
-    if (preference === null) return unhandledResult;
+    if (preference === null) {
+      return unhandledResult;
+    }
 
     applyAndPersistDebugAllowedPreference(preference);
     return { handled: true, removeParam: true };
@@ -113,7 +127,9 @@ export const urlQueryHandlers: Record<string, UrlQueryHandler> = {
 
   aiAssistantAllowed(value) {
     const preference = parseAiAssistantAllowedPreference(value);
-    if (preference === null) return unhandledResult;
+    if (preference === null) {
+      return unhandledResult;
+    }
 
     applyAndPersistAiAssistantAllowedPreference(preference);
     return { handled: true, removeParam: true };
@@ -121,7 +137,9 @@ export const urlQueryHandlers: Record<string, UrlQueryHandler> = {
 
   mathFont(value) {
     const preference = parseMathFontPreference(value);
-    if (preference === null) return unhandledResult;
+    if (preference === null) {
+      return unhandledResult;
+    }
 
     applyAndPersistMathFontPreference(preference);
     return { handled: true, removeParam: true };

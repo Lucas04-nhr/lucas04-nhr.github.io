@@ -16,7 +16,9 @@ const isBrowser = () =>
 export const parseAiAssistantAllowedPreference = parseBooleanPreference;
 
 const readCookie = (): string | null => {
-  if (!isBrowser()) return null;
+  if (!isBrowser()) {
+    return null;
+  }
 
   const matched = document.cookie.match(
     new RegExp(`(?:^|; )${AI_ASSISTANT_ALLOWED_COOKIE}=([^;]*)`),
@@ -25,14 +27,18 @@ const readCookie = (): string | null => {
 };
 
 const writeCookie = (value: boolean) => {
-  if (!isBrowser()) return;
+  if (!isBrowser()) {
+    return;
+  }
 
   const secure = window.location.protocol === "https:" ? "; Secure" : "";
   document.cookie = `${AI_ASSISTANT_ALLOWED_COOKIE}=${String(value)}; path=/; max-age=${COOKIE_MAX_AGE_SECONDS}; SameSite=Lax${secure}`;
 };
 
 export const applyAndPersistAiAssistantAllowedPreference = (allowed: boolean) => {
-  if (!isBrowser()) return;
+  if (!isBrowser()) {
+    return;
+  }
 
   writeCookie(allowed);
   aiAssistantAllowed.value = allowed;
@@ -40,8 +46,8 @@ export const applyAndPersistAiAssistantAllowedPreference = (allowed: boolean) =>
 
 // The URL parameter itself is applied later by the URL query handlers.
 export const initializeAiAssistantPreference = (): boolean => {
-  const preference =
-    parseAiAssistantAllowedPreference(readCookie()) ?? defaultAiAssistantAllowed;
+  const preference
+    = parseAiAssistantAllowedPreference(readCookie()) ?? defaultAiAssistantAllowed;
 
   aiAssistantAllowed.value = preference;
   return preference;

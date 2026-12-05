@@ -1,6 +1,6 @@
 export type DetectionState = boolean | null;
 
-export type IpApiResponse = {
+export interface IpApiResponse {
   ip?: {
     address?: string;
     version?: number;
@@ -35,18 +35,18 @@ export type IpApiResponse = {
   headers?: {
     values?: Record<string, string | number | boolean | null | undefined>;
   };
-};
+}
 
-export type BrowserSignal = {
+export interface BrowserSignal {
   id: "language" | "timezone" | "emoji" | "font";
   label: string;
   result: DetectionState;
   value: string;
   detail: string;
   matches?: string[];
-};
+}
 
-export type IpSignal = {
+export interface IpSignal {
   result: DetectionState;
   value: string;
   detail: string;
@@ -54,37 +54,37 @@ export type IpSignal = {
   asn?: string;
   country?: string;
   data: IpApiResponse | null;
-};
+}
 
-export type InternalMainlandRuleSignal = {
+export interface InternalMainlandRuleSignal {
   id: "internal-rule-check-result";
   result: DetectionState;
   bypassed: boolean;
   detail: string;
-};
+}
 
-export type MainlandVerdictKind =
-  | "mainland"
-  | "suspected-mainland"
-  | "non-mainland";
+export type MainlandVerdictKind
+  = | "mainland"
+    | "suspected-mainland"
+    | "non-mainland";
 
-export type MainlandVerdict = {
+export interface MainlandVerdict {
   kind: MainlandVerdictKind;
   title: string;
   summary: string;
-};
+}
 
 export const IP_API_URL = "https://ip.lucas04.top";
 
 // Google's empty connectivity endpoint: blocked in the Chinese mainland and reachable almost everywhere else.
-export const INTERNAL_CONNECTIVITY_CHECK_URL =
-  "https://www.google.com/generate_204";
+export const INTERNAL_CONNECTIVITY_CHECK_URL
+  = "https://www.google.com/generate_204";
 
 const INTERNAL_RULE_BYPASS_COOKIE = "internalBypass";
 const LEGACY_INTERNAL_RULE_BYPASS_COOKIE = "internal-rule-bypass";
 const INTERNAL_RULE_BYPASS_MAX_AGE_SECONDS = 60 * 60 * 24 * 365;
 
-const mainlandLanguagePattern = /^zh(-Hans)?(-CN)?$/i;
+const mainlandLanguagePattern = /^zh(?:-Hans)?(?:-CN)?$/i;
 
 const mainlandTimeZones = new Set([
   "Asia/Shanghai",
@@ -111,20 +111,24 @@ const isBrowser = () =>
   typeof window !== "undefined" && typeof document !== "undefined";
 
 const writeCookie = (name: string, value: string, maxAge: number) => {
-  if (!isBrowser()) return;
+  if (!isBrowser()) {
+    return;
+  }
 
   const secure = window.location.protocol === "https:" ? "; Secure" : "";
   document.cookie = `${name}=${encodeURIComponent(value)}; Path=/; Max-Age=${maxAge}; SameSite=Lax${secure}`;
 };
 
 const readCookie = (name: string): string | null => {
-  if (!isBrowser()) return null;
+  if (!isBrowser()) {
+    return null;
+  }
 
   const prefix = `${name}=`;
   const cookie = document.cookie
     .split(";")
-    .map((item) => item.trim())
-    .find((item) => item.startsWith(prefix));
+    .map(item => item.trim())
+    .find(item => item.startsWith(prefix));
 
   return cookie ? decodeURIComponent(cookie.slice(prefix.length)) : null;
 };
@@ -134,14 +138,18 @@ const deleteCookie = (name: string) => {
 };
 
 const formatValue = (value: unknown) => {
-  if (value === undefined || value === null || value === "") return "N/A";
-  if (Array.isArray(value)) return value.length ? value.join(", ") : "N/A";
+  if (value === undefined || value === null || value === "") {
+    return "N/A";
+  }
+  if (Array.isArray(value)) {
+    return value.length ? value.join(", ") : "N/A";
+  }
   return String(value);
 };
 
 export const countMainlandBrowserSignals = (
   signals: BrowserSignal[],
-): number => signals.filter((signal) => signal.result === true).length;
+): number => signals.filter(signal => signal.result === true).length;
 
 export const readIpSignal = (data: IpApiResponse | null): IpSignal => {
   if (!data?.ip && !data?.geo && !data?.network) {
@@ -158,8 +166,8 @@ export const readIpSignal = (data: IpApiResponse | null): IpSignal => {
     .filter(Boolean)
     .join(", ");
   const forwardedIp = data.headers?.values?.["x-real-ip"];
-  const ipAddress =
-    data.ip?.address || (forwardedIp ? String(forwardedIp) : undefined);
+  const ipAddress
+    = data.ip?.address || (forwardedIp ? String(forwardedIp) : undefined);
   const asn = data.network?.asn
     ? `AS${String(data.network.asn).replace(/^AS/i, "")}`
     : "";
@@ -193,11 +201,17 @@ export type InternalRuleBypassQueryAction = "true" | "false";
 export const parseInternalRuleBypassQueryAction = (
   value: string | null,
 ): InternalRuleBypassQueryAction | null => {
-  if (!value) return null;
+  if (!value) {
+    return null;
+  }
 
   const normalized = value.trim().toLowerCase();
-  if (normalized === "true") return "true";
-  if (normalized === "false") return "false";
+  if (normalized === "true") {
+    return "true";
+  }
+  if (normalized === "false") {
+    return "false";
+  }
 
   return null;
 };
@@ -214,17 +228,19 @@ export const applyAndPersistInternalRuleBypassPreference = (
 };
 
 export const initializeInternalRuleBypassPreference = () => {
-  const preference =
-    parseInternalRuleBypassQueryAction(
-      readCookie(INTERNAL_RULE_BYPASS_COOKIE) ??
-        readCookie(LEGACY_INTERNAL_RULE_BYPASS_COOKIE),
+  const preference
+    = parseInternalRuleBypassQueryAction(
+      readCookie(INTERNAL_RULE_BYPASS_COOKIE)
+      ?? readCookie(LEGACY_INTERNAL_RULE_BYPASS_COOKIE),
     ) ?? "false";
 
   applyAndPersistInternalRuleBypassPreference(preference);
 };
 
 const syncInternalRuleBypassPreferenceFromUrl = () => {
-  if (!isBrowser()) return;
+  if (!isBrowser()) {
+    return;
+  }
 
   const action = parseInternalRuleBypassQueryAction(
     new URL(window.location.href).searchParams.get("bypass"),
@@ -238,8 +254,8 @@ const syncInternalRuleBypassPreferenceFromUrl = () => {
 const isInternalRuleBypassed = (): boolean =>
   readCookie(INTERNAL_RULE_BYPASS_COOKIE) === "true";
 
-export const detectInternalMainlandRule =
-  async (): Promise<InternalMainlandRuleSignal> => {
+export const detectInternalMainlandRule
+  = async (): Promise<InternalMainlandRuleSignal> => {
     if (!isBrowser()) {
       return {
         id: "internal-rule-check-result",
@@ -276,14 +292,16 @@ export const detectInternalMainlandRule =
         bypassed: false,
         detail: "Internal connectivity target is reachable.",
       };
-    } catch {
+    }
+    catch {
       return {
         id: "internal-rule-check-result",
         result: true,
         bypassed: false,
         detail: "Internal connectivity target is unreachable.",
       };
-    } finally {
+    }
+    finally {
       window.clearTimeout(timeout);
     }
   };
@@ -303,7 +321,7 @@ const detectLanguage = (): BrowserSignal => {
   const languages = navigator.languages?.length
     ? navigator.languages
     : [primary];
-  const matched = languages.some((lang) => mainlandLanguagePattern.test(lang));
+  const matched = languages.some(lang => mainlandLanguagePattern.test(lang));
 
   return {
     id: "language",
@@ -315,9 +333,9 @@ const detectLanguage = (): BrowserSignal => {
 };
 
 const detectTimeZone = (): BrowserSignal => {
-  const timeZone =
-    typeof Intl === "object" && typeof Intl.DateTimeFormat === "function"
-      ? Intl.DateTimeFormat().resolvedOptions().timeZone
+  const timeZone
+    = typeof Intl === "object" && typeof Intl.DateTimeFormat === "function"
+      ? new Intl.DateTimeFormat().resolvedOptions().timeZone
       : "";
 
   if (timeZone) {
@@ -381,8 +399,12 @@ const getCharRenderStats = (char: string) => {
 };
 
 const isWindows = (): boolean => {
-  if (typeof navigator === "undefined") return false;
-  if (navigator.platform?.startsWith("Win")) return true;
+  if (typeof navigator === "undefined") {
+    return false;
+  }
+  if (navigator.platform?.startsWith("Win")) {
+    return true;
+  }
   return /Windows/i.test(navigator.userAgent ?? "");
 };
 
@@ -408,8 +430,8 @@ const detectEmoji = (): BrowserSignal => {
   }
 
   try {
-    const controlEmoji = String.fromCodePoint(0x1f600);
-    const taiwanFlag = String.fromCodePoint(0x1f1f9, 0x1f1fc);
+    const controlEmoji = String.fromCodePoint(0x1F600);
+    const taiwanFlag = String.fromCodePoint(0x1F1F9, 0x1F1FC);
     const control = getCharRenderStats(controlEmoji);
 
     if (control.opaquePixelCount === 0 || control.isMono) {
@@ -432,7 +454,8 @@ const detectEmoji = (): BrowserSignal => {
       value: matched ? "Flag fallback detected" : "Color flag rendered",
       detail: "Checks whether the Taiwan flag emoji falls back after color emoji support is confirmed.",
     };
-  } catch (error) {
+  }
+  catch (error) {
     return {
       id: "emoji",
       label: "Emoji Rendering",
@@ -486,7 +509,7 @@ const detectFont = (): BrowserSignal => {
     };
   }
 
-  const matchedFonts = chineseFonts.filter((font) =>
+  const matchedFonts = chineseFonts.filter(font =>
     isFontAvailable(context, font),
   );
   canvas.remove();
@@ -517,8 +540,8 @@ export const shouldTreatAsMainlandUser = (
   browserSignals: BrowserSignal[],
   internalRuleSignal: InternalMainlandRuleSignal | null = null,
 ): boolean =>
-  internalRuleSignal?.result === true ||
-  ipSignal?.result === true || isBrowserMainlandLike(browserSignals);
+  internalRuleSignal?.result === true
+  || ipSignal?.result === true || isBrowserMainlandLike(browserSignals);
 
 export const resolveMainlandVerdict = (
   ipSignal: IpSignal | null,

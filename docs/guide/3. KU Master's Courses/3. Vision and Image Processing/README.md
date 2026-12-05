@@ -12,4 +12,3 @@ This section is used to have a better layout of the assignments uploaded in Absa
 ## Table of Contents {#table-of-contents}
 
 - [Assignment 01: Linear Algebra and Differential Calculus](/docs/ku/vip/as01/)
-

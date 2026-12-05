@@ -1,104 +1,9 @@
-<template>
-  <NetworkToolShell
-    eyebrow="CDN Radar"
-    :title="title"
-    :summary="summary"
-    :kind="kind"
-    :progress-range="[7000, 11000]"
-    :button-text="finished ? 'Test again' : 'Start'"
-    stoppable
-    @run="toggle"
-  >
-    <div class="network-tool-stats" aria-label="CDN summary">
-      <div class="network-tool-stat">
-        <span>Your Location</span>
-        <strong>{{ visitorText }}</strong>
-      </div>
-      <div class="network-tool-stat">
-        <span>Nearby</span>
-        <strong>{{ report ? `${report.near} of ${report.located}` : "N/A" }}</strong>
-      </div>
-      <div class="network-tool-stat">
-        <span>Median Round Trip</span>
-        <strong>{{ formatMs(report?.med) }}</strong>
-      </div>
-      <div class="network-tool-stat">
-        <span>Farthest</span>
-        <strong>{{ farthestText }}</strong>
-      </div>
-    </div>
-
-    <ul v-if="findingLines.length" class="network-tool-notes">
-      <li
-        v-for="line in findingLines"
-        :key="line.text"
-        :class="line.tone && `tool-tone-${line.tone}`"
-      >
-        {{ line.text }}
-      </li>
-    </ul>
-
-    <div class="network-tool-table-wrap">
-      <table class="network-tool-table">
-        <thead>
-          <tr>
-            <th>CDN</th>
-            <th>Location</th>
-            <th>Distance</th>
-            <th>Round Trip</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr v-for="row in tableRows" :key="row.id">
-            <td>
-              <strong>{{ row.name }}</strong>
-              <div v-if="row.flag" class="network-tool-detail">{{ row.flag }}</div>
-            </td>
-            <td>{{ row.location }}</td>
-            <td :class="row.distanceTone && `tool-tone-${row.distanceTone}`">{{ row.distance }}</td>
-            <td :class="`tool-tone-${row.msTone}`">{{ row.ms }}</td>
-          </tr>
-        </tbody>
-      </table>
-    </div>
-
-    <article class="network-tool-card cdn-radar-site" :class="`is-${siteStatus}`">
-      <header class="network-tool-card-header">
-        <VPIcon name="mdi:web-check" size="22" aria-hidden="true" />
-        <h3>Check a Website</h3>
-      </header>
-      <form class="cdn-radar-site-form" @submit.prevent="checkSite">
-        <input
-          v-model="siteInput"
-          type="text"
-          inputmode="url"
-          placeholder="example.com"
-          aria-label="Website domain"
-        />
-        <button class="network-tool-secondary-button" type="submit" :disabled="siteChecking">
-          {{ siteChecking ? "Checking..." : "Check" }}
-        </button>
-      </form>
-      <p v-if="siteLine" class="network-tool-value">{{ siteLine }}</p>
-      <p v-if="siteDetail" class="network-tool-detail">{{ siteDetail }}</p>
-    </article>
-
-    <ul class="network-tool-notes">
-      <li>Your location comes from Cloudflare's reading of your IP address, so with a proxy it is the proxy's location.</li>
-      <li>A round trip cannot be shorter than the distance divided by 100 km per millisecond, the speed of light in fiber there and back.</li>
-      <li>Google, Alibaba Cloud, Tencent EdgeOne, Wangsu, Gcore, and CDN77 do not let pages read which location answered, so they are timed only.</li>
-      <li>The website check sends the domain to this site's API for a DNS lookup through Cloudflare's resolver.</li>
-    </ul>
-  </NetworkToolShell>
-</template>
-
 <script setup lang="ts">
+import type { ConnectionSummary, Tone } from "../theme/utils/networkTools/shared";
 import { computed, onBeforeUnmount, onMounted, ref, shallowRef } from "vue";
 import { VPIcon } from "vuepress-theme-plume/client";
-import NetworkToolShell from "./networkToolShell.vue";
 import {
-  type ConnectionSummary,
-  type Tone,
+
   countryName,
   fetchMe,
   formatMs,
@@ -106,15 +11,15 @@ import {
 } from "../theme/utils/networkTools/shared";
 import {
   BY,
-  CDNS,
-  PARSE,
-  SITE_HEADERS,
-  SITE_TIMING,
   cdnOfName,
+  CDNS,
   isCloudflareIP,
   nameOf,
+  PARSE,
   placeOf,
   popMaps,
+  SITE_HEADERS,
+  SITE_TIMING,
 } from "../theme/utils/networkTools/vendor/cdn-radar/cdns.mjs";
 import {
   detoured,
@@ -132,6 +37,7 @@ import {
   probe,
   readPop,
 } from "../theme/utils/networkTools/vendor/cdn-radar/probe.mjs";
+import NetworkToolShell from "./networkToolShell.vue";
 
 type Place = [string, string, number, number];
 
@@ -231,10 +137,18 @@ const report = computed(() =>
 );
 
 const kind = computed(() => {
-  if (running.value) return "running" as const;
-  if (!report.value) return "idle" as const;
-  if (report.value.key === "v_good") return "ok" as const;
-  if (report.value.key === "v_none") return "bad" as const;
+  if (running.value) {
+    return "running" as const;
+  }
+  if (!report.value) {
+    return "idle" as const;
+  }
+  if (report.value.key === "v_good") {
+    return "ok" as const;
+  }
+  if (report.value.key === "v_none") {
+    return "bad" as const;
+  }
   return "warn" as const;
 });
 
@@ -247,12 +161,16 @@ const HEADLINES: Record<string, string> = {
 };
 
 const title = computed(() => {
-  if (running.value) return "Testing...";
+  if (running.value) {
+    return "Testing...";
+  }
   return report.value ? HEADLINES[report.value.key] : "Which CDN Locations Serve You?";
 });
 
 const summary = computed(() => {
-  if (running.value) return `${completed.value} of ${CDNS.length} CDNs answered so far.`;
+  if (running.value) {
+    return `${completed.value} of ${CDNS.length} CDNs answered so far.`;
+  }
   if (!report.value) {
     return `Tests ${CDNS.length} CDNs from your browser.`;
   }
@@ -264,14 +182,20 @@ const summary = computed(() => {
 
 const visitorText = computed(() => {
   const me = visitor.value;
-  if (!me) return running.value ? "Checking..." : "N/A";
-  if (!hasPosition.value) return "Location unknown";
+  if (!me) {
+    return running.value ? "Checking..." : "N/A";
+  }
+  if (!hasPosition.value) {
+    return "Location unknown";
+  }
   return [me.city, countryName(me.country)].filter(Boolean).join(", ");
 });
 
 const farthestText = computed(() => {
   const row: CdnRow | null | undefined = report.value?.farthest;
-  if (!row || row.d === null) return "N/A";
+  if (!row || row.d === null) {
+    return "N/A";
+  }
   return `${cdnName(row.id)}, ${kmText(row.d)}`;
 });
 
@@ -289,15 +213,17 @@ const findingText = (finding: Finding) => {
   if (finding.key === "f_fast") {
     return `${nameList(finding.ids)} answer within 30 ms.`;
   }
-  if (!row || row.d === null) return "";
+  if (!row || row.d === null) {
+    return "";
+  }
 
   const base = `${cdnName(row.id)} serves you from ${placeText(row.place)}, ${kmText(row.d)} away`;
   if (finding.key === "f_slowpath") {
     return `${base}, but takes ${formatMs(row.ms)}: far beyond the ${formatMs(floorMs(row.d))} the distance needs.`;
   }
 
-  const nearestLine =
-    row.near && missedNearest(row.d, row.near)
+  const nearestLine
+    = row.near && missedNearest(row.d, row.near)
       ? ` Its nearest location is ${placeText(row.near[1])}, ${kmText(row.near[2])} away.`
       : "";
   return `${base}: ${formatMs(row.ms)} round trip.${nearestLine}`;
@@ -311,11 +237,11 @@ const FINDING_TONES: Record<Finding["kind"], Tone> = {
 
 const findingLines = computed(() =>
   ((report.value?.findings ?? []) as Finding[])
-    .map((finding) => ({
+    .map(finding => ({
       text: findingText(finding),
       tone: FINDING_TONES[finding.kind],
     }))
-    .filter((line) => line.text),
+    .filter(line => line.text),
 );
 
 const distanceTones: Record<string, Tone> = {
@@ -355,9 +281,15 @@ const tableRows = computed(() =>
     }
 
     let location = cdn.read ? "Didn't say where" : "Not public";
-    if (row.place) location = placeText(row.place);
-    else if (row.code) location = `${row.code} (unknown place)`;
-    if (row.ms === null) location = "N/A";
+    if (row.place) {
+      location = placeText(row.place);
+    }
+    else if (row.code) {
+      location = `${row.code} (unknown place)`;
+    }
+    if (row.ms === null) {
+      location = "N/A";
+    }
 
     return {
       id: cdn.id,
@@ -382,7 +314,9 @@ const start = async () => {
   rows.value = {};
 
   const [data, me] = await Promise.all([loadPlaces(), fetchMe(signal)]);
-  if (signal.aborted) return;
+  if (signal.aborted) {
+    return;
+  }
   visitor.value = me;
 
   const queue = [...CDNS];
@@ -393,10 +327,13 @@ const start = async () => {
         let result: { ms: number | null; code: string | null } | null;
         try {
           result = await probe(cdn, signal);
-        } catch {
+        }
+        catch {
           result = null;
         }
-        if (signal.aborted) return;
+        if (signal.aborted) {
+          return;
+        }
         rows.value = {
           ...rows.value,
           [cdn.id]: buildRow(cdn.id, result?.code ?? null, result?.ms ?? null, data),
@@ -450,7 +387,9 @@ const checkSite = async () => {
   try {
     const lookup = dns(host, signal)
       .then((answer: { cnames: string[]; ips: string[] } | null) => {
-        if (!answer) return;
+        if (!answer) {
+          return;
+        }
         for (const name of answer.cnames) {
           const found = cdnOfName(name);
           if (found) {
@@ -459,7 +398,9 @@ const checkSite = async () => {
             break;
           }
         }
-        if (!site.cdn && answer.ips.some(isCloudflareIP)) site.cdn = "cloudflare";
+        if (!site.cdn && answer.ips.some(isCloudflareIP)) {
+          site.cdn = "cloudflare";
+        }
       })
       .catch(() => undefined);
 
@@ -474,13 +415,18 @@ const checkSite = async () => {
         site.code = colo;
         timeUrl = `${base}/cdn-cgi/trace`;
       }
-    } catch {
-      if (signal.aborted) return;
+    }
+    catch {
+      if (signal.aborted) {
+        return;
+      }
     }
 
     if (!site.code) {
       const readable = await once(timeUrl, true, 6000, signal).catch(() => null);
-      if (signal.aborted) return;
+      if (signal.aborted) {
+        return;
+      }
       if (readable) {
         for (const [header, id] of SITE_HEADERS) {
           const code = readPop(`h:${header}`, readable);
@@ -495,7 +441,9 @@ const checkSite = async () => {
 
     if (!site.code) {
       const opaque = await once(timeUrl, false, 6000, signal).catch(() => null);
-      if (signal.aborted) return;
+      if (signal.aborted) {
+        return;
+      }
       if (opaque) {
         for (const [name, id] of SITE_TIMING) {
           const code = readPop(`st:${name}`, opaque);
@@ -510,7 +458,9 @@ const checkSite = async () => {
 
     await lookup;
     const timing = await probe({ url: timeUrl, read: null }, signal).catch(() => null);
-    if (signal.aborted) return;
+    if (signal.aborted) {
+      return;
+    }
 
     const data = await loadPlaces();
     const row = site.cdn && BY[site.cdn] && site.code
@@ -528,11 +478,15 @@ const checkSite = async () => {
     ]
       .filter(Boolean)
       .join(" · ");
-  } catch {
-    if (signal.aborted) return;
+  }
+  catch {
+    if (signal.aborted) {
+      return;
+    }
     siteStatus.value = "bad";
     siteLine.value = `Couldn't check ${host}`;
-  } finally {
+  }
+  finally {
     if (siteController === active) {
       siteController = null;
       siteChecking.value = false;
@@ -551,6 +505,110 @@ onBeforeUnmount(() => {
   siteController = null;
 });
 </script>
+
+<template>
+  <NetworkToolShell
+    eyebrow="CDN Radar"
+    :title="title"
+    :summary="summary"
+    :kind="kind"
+    :progress-range="[7000, 11000]"
+    :button-text="finished ? 'Test again' : 'Start'"
+    stoppable
+    @run="toggle"
+  >
+    <div class="network-tool-stats" aria-label="CDN summary">
+      <div class="network-tool-stat">
+        <span>Your Location</span>
+        <strong>{{ visitorText }}</strong>
+      </div>
+      <div class="network-tool-stat">
+        <span>Nearby</span>
+        <strong>{{ report ? `${report.near} of ${report.located}` : "N/A" }}</strong>
+      </div>
+      <div class="network-tool-stat">
+        <span>Median Round Trip</span>
+        <strong>{{ formatMs(report?.med) }}</strong>
+      </div>
+      <div class="network-tool-stat">
+        <span>Farthest</span>
+        <strong>{{ farthestText }}</strong>
+      </div>
+    </div>
+
+    <ul v-if="findingLines.length" class="network-tool-notes">
+      <li
+        v-for="line in findingLines"
+        :key="line.text"
+        :class="line.tone && `tool-tone-${line.tone}`"
+      >
+        {{ line.text }}
+      </li>
+    </ul>
+
+    <div class="network-tool-table-wrap">
+      <table class="network-tool-table">
+        <thead>
+          <tr>
+            <th>CDN</th>
+            <th>Location</th>
+            <th>Distance</th>
+            <th>Round Trip</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr v-for="row in tableRows" :key="row.id">
+            <td>
+              <strong>{{ row.name }}</strong>
+              <div v-if="row.flag" class="network-tool-detail">
+                {{ row.flag }}
+              </div>
+            </td>
+            <td>{{ row.location }}</td>
+            <td :class="row.distanceTone && `tool-tone-${row.distanceTone}`">
+              {{ row.distance }}
+            </td>
+            <td :class="`tool-tone-${row.msTone}`">
+              {{ row.ms }}
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <article class="network-tool-card cdn-radar-site" :class="`is-${siteStatus}`">
+      <header class="network-tool-card-header">
+        <VPIcon name="mdi:web-check" size="22" aria-hidden="true" />
+        <h3>Check a Website</h3>
+      </header>
+      <form class="cdn-radar-site-form" @submit.prevent="checkSite">
+        <input
+          v-model="siteInput"
+          type="text"
+          inputmode="url"
+          placeholder="example.com"
+          aria-label="Website domain"
+        >
+        <button class="network-tool-secondary-button" type="submit" :disabled="siteChecking">
+          {{ siteChecking ? "Checking..." : "Check" }}
+        </button>
+      </form>
+      <p v-if="siteLine" class="network-tool-value">
+        {{ siteLine }}
+      </p>
+      <p v-if="siteDetail" class="network-tool-detail">
+        {{ siteDetail }}
+      </p>
+    </article>
+
+    <ul class="network-tool-notes">
+      <li>Your location comes from Cloudflare's reading of your IP address, so with a proxy it is the proxy's location.</li>
+      <li>A round trip cannot be shorter than the distance divided by 100 km per millisecond, the speed of light in fiber there and back.</li>
+      <li>Google, Alibaba Cloud, Tencent EdgeOne, Wangsu, Gcore, and CDN77 do not let pages read which location answered, so they are timed only.</li>
+      <li>The website check sends the domain to this site's API for a DNS lookup through Cloudflare's resolver.</li>
+    </ul>
+  </NetworkToolShell>
+</template>
 
 <style scoped>
 /* The website check has its own status, separate from the page's CDN test. */

@@ -1,20 +1,20 @@
 <script setup lang="ts">
-import { computed } from 'vue'
-import { VPIcon, VPLink } from 'vuepress-theme-plume/client'
-import { useRouteLocale } from 'vuepress/client'
+import { computed } from "vue";
+import { VPIcon, VPLink } from "vuepress-theme-plume/client";
+import { useRouteLocale } from "vuepress/client";
 
 interface Locale {
-  gh: string
-  sponsor: string
-  email: string
+  gh: string;
+  sponsor: string;
+  email: string;
 }
 
 const locales: Record<string, Locale> = {
-  '/': { gh: 'See GitHub repo', sponsor: 'Buy me a Coffee', email: 'Contact Me' },
-}
+  "/": { gh: "See GitHub repo", sponsor: "Buy me a Coffee", email: "Contact Me" },
+};
 
-const lang = useRouteLocale()
-const locale = computed(() => locales[lang.value])
+const lang = useRouteLocale();
+const locale = computed(() => locales[lang.value]);
 </script>
 
 <template>

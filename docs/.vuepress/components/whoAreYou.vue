@@ -1,129 +1,11 @@
-<template>
-  <NetworkToolShell
-    eyebrow="Who Are You"
-    :title="title"
-    :summary="summary"
-    :kind="kind"
-    :progress-range="[5000, 8000]"
-    :button-text="finished ? 'Run again' : 'Start'"
-    @run="start"
-  >
-    <div ref="bait" class="adsbox ad-banner ad-placement who-are-you-bait" aria-hidden="true" />
-
-    <div
-      v-if="running || finished"
-      ref="statsGrid"
-      class="network-tool-stats"
-      aria-label="Who sites think you are"
-    >
-      <div v-for="item in portrait" :key="item.label" class="network-tool-stat">
-        <span>{{ item.label }}</span>
-        <strong
-          ref="statValues"
-          class="who-are-you-stat-value"
-          :title="blurred && item.sensitive ? undefined : item.value"
-        >
-          <VPPlot v-if="blurred && item.sensitive" class="who-are-you-stat-text">{{ item.value }}</VPPlot>
-          <span v-else class="who-are-you-stat-text">{{ item.value }}</span>
-        </strong>
-      </div>
-    </div>
-
-    <div v-if="running || finished" class="network-tool-toolbar">
-      <span class="network-tool-count">{{ filled }} of {{ totalRows }} sniffers read</span>
-      <button type="button" class="network-tool-secondary-button" @click="blurred = !blurred">
-        {{ blurred ? "Show location" : "Blur location" }}
-      </button>
-    </div>
-
-    <div v-if="finished" class="network-tool-table-wrap">
-      <table class="network-tool-table">
-        <thead>
-          <tr>
-            <th>Disguise Check</th>
-            <th>Result</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr v-for="row in checkRows" :key="row.id">
-            <td>{{ row.label }}</td>
-            <td :class="row.tone && `tool-tone-${row.tone}`">
-              {{ row.text }}
-              <div v-if="row.tip" class="network-tool-detail who-are-you-tip">{{ row.tip }}</div>
-            </td>
-          </tr>
-        </tbody>
-      </table>
-    </div>
-
-    <details v-for="group in groups" :key="group.id" class="network-tool-disclosure">
-      <summary>
-        <span>{{ group.title }}</span>
-        <span class="network-tool-count">{{ group.rows.length }} sniffers</span>
-      </summary>
-      <div class="network-tool-disclosure-body network-tool-table-wrap">
-        <table class="network-tool-table">
-          <thead>
-            <tr>
-              <th>Reading</th>
-              <th>Value</th>
-              <th>Source</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr v-for="row in group.rows" :key="row.id">
-              <td>{{ row.label }}</td>
-              <td>
-                <VPPlot v-if="blurred && row.sensitive">{{ row.value }}</VPPlot>
-                <template v-else>{{ row.value }}</template>
-              </td>
-              <td><code>{{ row.method }}</code></td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-    </details>
-
-    <details v-if="rawOutput" class="network-tool-disclosure">
-      <summary>
-        <span>Raw JSON Output from API</span>
-        <span class="network-tool-count">/v1/whoami</span>
-      </summary>
-      <div class="network-tool-disclosure-body">
-        <p v-if="blurred" class="network-tool-detail">Hidden while location is blurred.</p>
-        <div v-else class="vp-code-group who-are-you-raw">
-          <CodeViewer lang="json" :content="rawOutput" />
-        </div>
-      </div>
-    </details>
-
-    <ul class="network-tool-notes">
-      <li>Any website can read all of this without a permission prompt. Nothing here is stored by this page.</li>
-      <li>The server only answers one request to <code>/v1/whoami</code> with what it already sees in it. To find your egress IPs and DNS resolver, your browser also contacts IPIP.NET, IP.SB, ip-api, Cloudflare Radar, the Cloudflare trace on chatgpt.com, claude.ai, and cloudflare.com, and two STUN servers.</li>
-      <li>"Nationality" is only a guess from your browser language and system time zone.</li>
-    </ul>
-  </NetworkToolShell>
-</template>
-
 <script setup lang="ts">
+import type { Tone } from "../theme/utils/networkTools/shared";
+import type { Readings } from "../theme/utils/networkTools/whoAreYou";
 import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from "vue";
-import CodeViewer from "./customCodeViewer.vue";
-import NetworkToolShell from "./networkToolShell.vue";
 import {
-  type Tone,
   countryName,
+
 } from "../theme/utils/networkTools/shared";
-import {
-  type Readings,
-  SNIFFER_GROUPS,
-  bestGpuName,
-  collectReadings,
-  isResistFingerprinting,
-  readGpuOs,
-  refineDnsCheck,
-  systemLanguages,
-  tzOffset,
-} from "../theme/utils/networkTools/whoAreYou";
 import {
   checks,
   grade,
@@ -132,6 +14,19 @@ import {
   offTxt,
   protocols,
 } from "../theme/utils/networkTools/vendor/who-are-you/infer.mjs";
+import {
+  bestGpuName,
+  collectReadings,
+  isResistFingerprinting,
+  readGpuOs,
+
+  refineDnsCheck,
+  SNIFFER_GROUPS,
+  systemLanguages,
+  tzOffset,
+} from "../theme/utils/networkTools/whoAreYou";
+import CodeViewer from "./customCodeViewer.vue";
+import NetworkToolShell from "./networkToolShell.vue";
 
 type CheckResult = [string, string, Record<string, string | number | null>] | null;
 
@@ -279,12 +174,14 @@ const rawOutput = computed(() => {
 });
 
 const allExits = (R: Readings) => {
-  if (!R.exits || !R.stack || !R.server) return null;
+  if (!R.exits || !R.stack || !R.server) {
+    return null;
+  }
 
   return [
     ["ip", R.server.ip],
     ...Object.entries(R.exits),
-    ...R.stack.map((ip) => ["stack", ip]),
+    ...R.stack.map(ip => ["stack", ip]),
   ].filter(([, ip]) => ip);
 };
 
@@ -346,7 +243,9 @@ const flagged = computed(() =>
 );
 
 const messageOf = (result: CheckResult) => {
-  if (!result) return running.value ? "Checking..." : "No data";
+  if (!result) {
+    return running.value ? "Checking..." : "No data";
+  }
 
   const [, key, vars] = result;
   const ipCountry = countryLabel(readings.value.server?.cf?.country);
@@ -361,8 +260,7 @@ const messageOf = (result: CheckResult) => {
   return (MESSAGES[key] ?? key).replace(/\{(\w+)\}/g, (match, name: string) =>
     filledVars[name] === null || filledVars[name] === undefined
       ? match
-      : String(filledVars[name]),
-  );
+      : String(filledVars[name]));
 };
 
 const LEVEL_TONES: Record<string, Tone> = {
@@ -399,7 +297,7 @@ const portrait = computed(() => {
         tz: isResistFingerprinting(R) ? null : R.tz,
         ipcc: cf.country,
         sys: systemLanguages(R) || undefined,
-        ios: /^(iOS|iPadOS)/.test(R.dev?.os ?? ""),
+        ios: /^(?:iOS|iPadOS)/.test(R.dev?.os ?? ""),
       })
     : null;
   const place = [cf.city, cf.country && countryName(cf.country)].filter(Boolean).join(", ");
@@ -426,22 +324,38 @@ const portrait = computed(() => {
 });
 
 const kind = computed(() => {
-  if (running.value) return "running" as const;
-  if (!finished.value) return "idle" as const;
-  if (score.value.score >= 90) return "ok" as const;
-  if (score.value.score >= 60) return "warn" as const;
+  if (running.value) {
+    return "running" as const;
+  }
+  if (!finished.value) {
+    return "idle" as const;
+  }
+  if (score.value.score >= 90) {
+    return "ok" as const;
+  }
+  if (score.value.score >= 60) {
+    return "warn" as const;
+  }
   return "bad" as const;
 });
 
 const title = computed(() => {
-  if (running.value) return "Sniffing...";
-  if (!finished.value) return "Who Do Sites Think You Are?";
-  if (!flagged.value.length) return `Grade ${score.value.grade}: No Contradictions Found`;
+  if (running.value) {
+    return "Sniffing...";
+  }
+  if (!finished.value) {
+    return "Who Do Sites Think You Are?";
+  }
+  if (!flagged.value.length) {
+    return `Grade ${score.value.grade}: No Contradictions Found`;
+  }
   return `Grade ${score.value.grade}: ${flagged.value.length} Things Could Give You Away`;
 });
 
 const summary = computed(() => {
-  if (running.value) return "Your browser is running the same checks any website can run.";
+  if (running.value) {
+    return "Your browser is running the same checks any website can run.";
+  }
   if (!finished.value) {
     return "See what any website learns about you without asking, and whether a VPN or proxy shows. This page stores nothing.";
   }
@@ -464,14 +378,20 @@ const start = async () => {
     nextReadings,
     bait.value,
     (id, value) => {
-      if (current === generation) values.value[id] = value;
+      if (current === generation) {
+        values.value[id] = value;
+      }
     },
     () => {
-      if (current === generation) tick.value += 1;
+      if (current === generation) {
+        tick.value += 1;
+      }
     },
   );
 
-  if (current !== generation) return;
+  if (current !== generation) {
+    return;
+  }
   tick.value += 1;
   running.value = false;
   finished.value = true;
@@ -488,11 +408,15 @@ const fitStats = () => {
   for (const el of statValues.value) {
     const text = el.firstElementChild as HTMLElement | null;
     el.style.fontSize = "";
-    if (!text) continue;
+    if (!text) {
+      continue;
+    }
 
     const available = text.clientWidth;
     const needed = text.scrollWidth;
-    if (!available || needed <= available) continue;
+    if (!available || needed <= available) {
+      continue;
+    }
 
     const base = parseFloat(getComputedStyle(el).fontSize);
     const size = Math.floor((base * available / needed) * 10) / 10;
@@ -505,19 +429,27 @@ watch([portrait, blurred], () => {
 }, { flush: "post" });
 
 watch(statsGrid, (el, old) => {
-  if (old) statsObserver?.unobserve(old);
-  if (el) statsObserver?.observe(el);
+  if (old) {
+    statsObserver?.unobserve(old);
+  }
+  if (el) {
+    statsObserver?.observe(el);
+  }
 });
 
 onMounted(() => {
   if (typeof ResizeObserver !== "undefined") {
     statsObserver = new ResizeObserver(([entry]) => {
       const width = entry?.contentRect.width ?? 0;
-      if (width === statsWidth) return;
+      if (width === statsWidth) {
+        return;
+      }
       statsWidth = width;
       fitStats();
     });
-    if (statsGrid.value) statsObserver.observe(statsGrid.value);
+    if (statsGrid.value) {
+      statsObserver.observe(statsGrid.value);
+    }
   }
   void start();
 });
@@ -528,6 +460,121 @@ onBeforeUnmount(() => {
   statsObserver = null;
 });
 </script>
+
+<template>
+  <NetworkToolShell
+    eyebrow="Who Are You"
+    :title="title"
+    :summary="summary"
+    :kind="kind"
+    :progress-range="[5000, 8000]"
+    :button-text="finished ? 'Run again' : 'Start'"
+    @run="start"
+  >
+    <div ref="bait" class="adsbox ad-banner ad-placement who-are-you-bait" aria-hidden="true" />
+
+    <div
+      v-if="running || finished"
+      ref="statsGrid"
+      class="network-tool-stats"
+      aria-label="Who sites think you are"
+    >
+      <div v-for="item in portrait" :key="item.label" class="network-tool-stat">
+        <span>{{ item.label }}</span>
+        <strong
+          ref="statValues"
+          class="who-are-you-stat-value"
+          :title="blurred && item.sensitive ? undefined : item.value"
+        >
+          <VPPlot v-if="blurred && item.sensitive" class="who-are-you-stat-text">{{ item.value }}</VPPlot>
+          <span v-else class="who-are-you-stat-text">{{ item.value }}</span>
+        </strong>
+      </div>
+    </div>
+
+    <div v-if="running || finished" class="network-tool-toolbar">
+      <span class="network-tool-count">{{ filled }} of {{ totalRows }} sniffers read</span>
+      <button type="button" class="network-tool-secondary-button" @click="blurred = !blurred">
+        {{ blurred ? "Show location" : "Blur location" }}
+      </button>
+    </div>
+
+    <div v-if="finished" class="network-tool-table-wrap">
+      <table class="network-tool-table">
+        <thead>
+          <tr>
+            <th>Disguise Check</th>
+            <th>Result</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr v-for="row in checkRows" :key="row.id">
+            <td>{{ row.label }}</td>
+            <td :class="row.tone && `tool-tone-${row.tone}`">
+              {{ row.text }}
+              <div v-if="row.tip" class="network-tool-detail who-are-you-tip">
+                {{ row.tip }}
+              </div>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <details v-for="group in groups" :key="group.id" class="network-tool-disclosure">
+      <summary>
+        <span>{{ group.title }}</span>
+        <span class="network-tool-count">{{ group.rows.length }} sniffers</span>
+      </summary>
+      <div class="network-tool-disclosure-body network-tool-table-wrap">
+        <table class="network-tool-table">
+          <thead>
+            <tr>
+              <th>Reading</th>
+              <th>Value</th>
+              <th>Source</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr v-for="row in group.rows" :key="row.id">
+              <td>{{ row.label }}</td>
+              <td>
+                <VPPlot v-if="blurred && row.sensitive">
+                  {{ row.value }}
+                </VPPlot>
+                <template v-else>
+                  {{ row.value }}
+                </template>
+              </td>
+              <td><code>{{ row.method }}</code></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </details>
+
+    <details v-if="rawOutput" class="network-tool-disclosure">
+      <summary>
+        <span>Raw JSON Output from API</span>
+        <span class="network-tool-count">/v1/whoami</span>
+      </summary>
+      <div class="network-tool-disclosure-body">
+        <p v-if="blurred" class="network-tool-detail">
+          Hidden while location is blurred.
+        </p>
+        <div v-else class="vp-code-group who-are-you-raw">
+          <CodeViewer lang="json" :content="rawOutput" />
+        </div>
+      </div>
+    </details>
+
+    <ul class="network-tool-notes">
+      <li>Any website can read all of this without a permission prompt. Nothing here is stored by this page.</li>
+      <li>The server only answers one request to <code>/v1/whoami</code> with what it already sees in it. To find your egress IPs and DNS resolver, your browser also contacts IPIP.NET, IP.SB, ip-api, Cloudflare Radar, the Cloudflare trace on chatgpt.com, claude.ai, and cloudflare.com, and two STUN servers.</li>
+      <li>"Nationality" is only a guess from your browser language and system time zone.</li>
+    </ul>
+  </NetworkToolShell>
+</template>
 
 <style scoped>
 .who-are-you-bait {

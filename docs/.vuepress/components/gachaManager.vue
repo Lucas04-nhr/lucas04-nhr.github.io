@@ -1,69 +1,68 @@
 <script setup lang="ts">
-import { gachaLog } from "../theme/utils/gachaLog";
-import { checkGachaHealth } from "../theme/utils/gachaHealth";
-import GachaProgressStatus from "./gachaProgressStatus.vue";
-import GachaTurnstile from "./gachaTurnstile.vue";
-import GachaSecretInput from "./gachaSecretInput.vue";
-import GachaConfirmButton from "./gachaConfirmButton.vue";
-import VPButton from "vuepress-theme-plume/components/VPButton.vue";
-import CardGrid from "vuepress-theme-plume/components/global/VPCardGrid.vue";
-import RepoCard from "vuepress-theme-plume/features/RepoCard.vue";
+import type { ExportLanguage, GachaAccount, GachaRecord, Game, Metadata, SelectableGame, ServerId } from "../theme/utils/gachaRecords";
 import { computed, onBeforeUnmount, onMounted, ref, watch } from "vue";
-import {
-  accountKey,
-  compactAccounts,
-  deviceRecordTime,
-  exportLanguages,
-  exportUigf,
-  games,
-  groupAccountKey,
-  groupAccounts,
-  inferredServer,
-  mergeAccounts,
-  parseUigf,
-  parseUigfAsync,
-  poolKey,
-  recordRank,
-  selectableGames,
-  servers,
-  statistics,
-  type ExportLanguage,
-  type GachaAccount,
-  type GachaRecord,
-  type Game,
-  type Metadata,
-  type SelectableGame,
-  type ServerId,
-} from "../theme/utils/gachaRecords";
-import {
-  fetchGameRecords,
-  fetchMetadata,
-  prepareExportAccounts,
-} from "../theme/utils/gachaFetch";
-import { detectGachaHelper } from "../theme/utils/gachaTransport";
-import {
-  applyGachaFetchPreference,
-  gachaFetchAllowed,
-} from "../theme/utils/gachaFetchPreference";
-
-import { fallbackGachaVersion, fetchGachaVersion } from "../theme/utils/gachaVersion";
-
-import { displayLabel, localizedPoolName } from "../theme/utils/gachaDisplay";
-
-import {
-  authorizePersonalSession,
-  verifyGachaConnection,
-  verifyPersonalToken,
-  personalApiBase,
-  synchronizePersonal,
-  validateSyncToken,
-} from "../theme/utils/gachaSync";
-
+import CardGrid from "vuepress-theme-plume/components/global/VPCardGrid.vue";
+import VPButton from "vuepress-theme-plume/components/VPButton.vue";
+import RepoCard from "vuepress-theme-plume/features/RepoCard.vue";
 import {
   clearGachaConnection,
   loadGachaConnection,
   saveGachaConnection,
 } from "../theme/utils/gachaConnection";
+import { displayLabel, localizedPoolName } from "../theme/utils/gachaDisplay";
+import {
+  fetchGameRecords,
+  fetchMetadata,
+  prepareExportAccounts,
+} from "../theme/utils/gachaFetch";
+import {
+  applyGachaFetchPreference,
+  gachaFetchAllowed,
+} from "../theme/utils/gachaFetchPreference";
+import { checkGachaHealth } from "../theme/utils/gachaHealth";
+import { gachaLog } from "../theme/utils/gachaLog";
+import {
+  accountKey,
+  compactAccounts,
+  deviceRecordTime,
+
+  exportLanguages,
+  exportUigf,
+
+  games,
+  groupAccountKey,
+  groupAccounts,
+  inferredServer,
+  mergeAccounts,
+
+  parseUigf,
+  parseUigfAsync,
+  poolKey,
+  recordRank,
+
+  selectableGames,
+
+  servers,
+  statistics,
+} from "../theme/utils/gachaRecords";
+import {
+  authorizePersonalSession,
+  personalApiBase,
+  synchronizePersonal,
+  validateSyncToken,
+  verifyGachaConnection,
+  verifyPersonalToken,
+} from "../theme/utils/gachaSync";
+import { detectGachaHelper } from "../theme/utils/gachaTransport";
+import { fallbackGachaVersion, fetchGachaVersion } from "../theme/utils/gachaVersion";
+
+import GachaConfirmButton from "./gachaConfirmButton.vue";
+
+import GachaProgressStatus from "./gachaProgressStatus.vue";
+
+import GachaSecretInput from "./gachaSecretInput.vue";
+
+import GachaTurnstile from "./gachaTurnstile.vue";
 
 const connectionStatus = ref("");
 const connectionFeedback = ref<"note" | "caution">("note");
@@ -88,34 +87,37 @@ const savedConnection = ref<{
 const connectionConfigured = computed(() => !!savedConnection.value);
 const syncEnabled = computed(
   () =>
-    !!savedConnection.value?.enableSync &&
-    !!savedConnection.value.personalToken,
+    !!savedConnection.value?.enableSync
+    && !!savedConnection.value.personalToken,
 );
 function activeWorkerOrigin() {
-  if (!savedConnection.value)
+  if (!savedConnection.value) {
     throw new Error("Save remote service settings before using this feature.");
+  }
   return savedConnection.value.worker;
 }
 
 async function rememberConnection() {
   if (
-    connectionBusy.value ||
-    busy.value ||
-    exporting.value ||
-    metadataBusy.value ||
-    !ready.value
-  )
-    return;
+    connectionBusy.value
+    || busy.value
+    || exporting.value
+    || metadataBusy.value
+    || !ready.value
+  ) { return; }
   connectionBusy.value = true;
   const controller = new AbortController();
   connectionRequest = controller;
   try {
-    if (!personalWorker.value)
+    if (!personalWorker.value) {
       throw new Error("Enter a Worker HTTPS domain before saving settings.");
+    }
     const worker = workerHttpsOrigin();
     const token = personalToken.value;
     const enableSync = ownsWorker.value;
-    if (token) validateSyncToken(token);
+    if (token) {
+      validateSyncToken(token);
+    }
     connectionFeedback.value = "note";
     savePhase.value = "health";
     connectionProtection.value = "checking";
@@ -125,37 +127,51 @@ async function rememberConnection() {
     savePhase.value = "verification";
     if (health.turnstile?.enabled) {
       connectionStatus.value = "Complete security verification to save settings…";
-      if (!syncVerification.value) throw new Error("Security verification is unavailable. Reload the page.");
+      if (!syncVerification.value) {
+        throw new Error("Security verification is unavailable. Reload the page.");
+      }
       const challenge = await syncVerification.value.verify(health.turnstile.siteKey!, controller.signal, "save settings", token ? "personal_sync" : "connection_settings");
       connectionStatus.value = "Verifying connection credentials…";
-      if (token) await authorizePersonalSession(worker, token, challenge, controller.signal, "Connection verification");
-      else await verifyGachaConnection(worker, challenge, controller.signal);
-    } else if (token) {
+      if (token) {
+        await authorizePersonalSession(worker, token, challenge, controller.signal, "Connection verification");
+      }
+      else {
+        await verifyGachaConnection(worker, challenge, controller.signal);
+      }
+    }
+    else if (token) {
       connectionStatus.value = "Verifying connection credentials…";
       await verifyPersonalToken(worker, token, controller.signal);
     }
     controller.signal.throwIfAborted();
     if (
-      !ready.value ||
-      enableSync !== ownsWorker.value ||
-      worker !== workerHttpsOrigin() ||
-      token !== personalToken.value
-    )
+      !ready.value
+      || enableSync !== ownsWorker.value
+      || worker !== workerHttpsOrigin()
+      || token !== personalToken.value
+    ) {
       throw new Error(
         "Connection details changed during verification. Save settings again.",
       );
+    }
     savePhase.value = "saving";
     await saveGachaConnection({ worker, personalToken: token, enableSync });
     controller.signal.throwIfAborted();
-    if (!ready.value) return;
+    if (!ready.value) {
+      return;
+    }
     savedConnection.value = { worker, personalToken: token, enableSync };
     connectionStatus.value = "Settings saved";
-  } catch (err) {
-    if (connectionProtection.value === "checking") connectionProtection.value = "unavailable";
+  }
+  catch (err) {
+    if (connectionProtection.value === "checking") {
+      connectionProtection.value = "unavailable";
+    }
     connectionFeedback.value = "caution";
-    connectionStatus.value =
-      err instanceof Error ? err.message : "Could not save settings.";
-  } finally {
+    connectionStatus.value
+      = err instanceof Error ? err.message : "Could not save settings.";
+  }
+  finally {
     savePhase.value = "idle";
     connectionBusy.value = false;
     connectionRequest = undefined;
@@ -169,13 +185,14 @@ function forgetConnection() {
     personalToken.value = "";
     ownsWorker.value = false;
     connectionFeedback.value = "note";
-    connectionStatus.value =
-      "Saved settings cleared. Save a valid remote service to show archive features again.";
+    connectionStatus.value
+      = "Saved settings cleared. Save a valid remote service to show archive features again.";
     return true;
-  } catch {
+  }
+  catch {
     connectionFeedback.value = "caution";
-    connectionStatus.value =
-      "Could not clear saved details. Clear this site’s cookies and storage in your browser.";
+    connectionStatus.value
+      = "Could not clear saved details. Clear this site’s cookies and storage in your browser.";
     return false;
   }
 }
@@ -190,19 +207,23 @@ const workerHost = computed({
 });
 function workerHttpsOrigin() {
   const origin = personalApiBase(personalWorker.value);
-  if (!origin.startsWith("https://"))
+  if (!origin.startsWith("https://")) {
     throw new Error("The Worker URL requires HTTPS.");
+  }
   return origin;
 }
 const remoteServiceReady = computed(() => {
   try {
     return !!workerHttpsOrigin();
-  } catch {
+  }
+  catch {
     return false;
   }
 });
 function workerUrlKeydown(event: KeyboardEvent) {
-  if (event.key === "/") event.stopPropagation();
+  if (event.key === "/") {
+    event.stopPropagation();
+  }
 }
 watch(personalWorker, () => {
   connectionProtection.value = "unchecked";
@@ -213,13 +234,15 @@ const ownsWorker = ref(false);
 const ownershipRow = ref<HTMLElement>();
 let ownershipAnimation: Animation | undefined;
 function requireWorkerOwnership() {
-  if (savedConnection.value?.enableSync) return true;
+  if (savedConnection.value?.enableSync) {
+    return true;
+  }
   ownershipAnimation?.cancel();
   ownershipRow.value?.scrollIntoView({ block: "nearest" });
   ownershipRow.value?.querySelector("input")?.focus({ preventScroll: true });
   if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
     ownershipAnimation = ownershipRow.value?.animate(
-      [0, -8, 8, -6, 6, -3, 3, 0].map((x) => ({
+      [0, -8, 8, -6, 6, -3, 3, 0].map(x => ({
         transform: `translateX(${x}px)`,
       })),
       { duration: 450, easing: "ease-in-out" },
@@ -238,8 +261,12 @@ const personalSyncCancelled = ref(false);
 let syncRequest: AbortController | undefined;
 
 async function syncPersonal(mode: "merge" | "pull" | "push" = "merge") {
-  if (busy.value || !ready.value || !syncEnabled.value) return false;
-  if (!requireWorkerOwnership()) return false;
+  if (busy.value || !ready.value || !syncEnabled.value) {
+    return false;
+  }
+  if (!requireWorkerOwnership()) {
+    return false;
+  }
   busy.value = true;
   gachaLog(mode === "merge" ? "info" : "warning", `Sync started: ${mode}`);
   personalSyncError.value = "";
@@ -263,16 +290,17 @@ async function syncPersonal(mode: "merge" | "pull" | "push" = "merge") {
       preferLocalTimes.value,
       mode,
       (siteKey, signal) => {
-        if (!syncVerification.value) throw new Error("Security verification is unavailable. Reload the page.");
+        if (!syncVerification.value) {
+          throw new Error("Security verification is unavailable. Reload the page.");
+        }
         return syncVerification.value.verify(siteKey, signal);
       },
     );
     controller.signal.throwIfAborted();
     accounts.value = synced;
     if (
-      !synced.some((account) => groupAccountKey(account) === selectedKey.value)
-    )
-      selectedKey.value = synced.length ? groupAccountKey(synced[0]) : "";
+      !synced.some(account => groupAccountKey(account) === selectedKey.value)
+    ) { selectedKey.value = synced.length ? groupAccountKey(synced[0]) : ""; }
     if (mode === "pull") {
       const keys = new Set(synced.map(groupAccountKey));
       serverByAccount.value = Object.fromEntries(
@@ -281,14 +309,15 @@ async function syncPersonal(mode: "merge" | "pull" | "push" = "merge") {
     }
     save();
     gachaLog("info", "Sync completed");
-    personalSyncStatus.value =
-      mode === "pull"
+    personalSyncStatus.value
+      = mode === "pull"
         ? "Remote records downloaded. All local records replaced; remote data unchanged."
         : mode === "push"
           ? "Remote records replaced with the local archive, including account and record deletions."
           : "Personal sync complete. Local and remote records merged; deletions are not propagated.";
     return !storageError.value;
-  } catch (err) {
+  }
+  catch (err) {
     gachaLog(
       controller.signal.aborted ? "warning" : "error",
       controller.signal.aborted
@@ -305,7 +334,8 @@ async function syncPersonal(mode: "merge" | "pull" | "push" = "merge") {
           ? err.message
           : "Personal sync failed.";
     return false;
-  } finally {
+  }
+  finally {
     busy.value = false;
     syncRequest = undefined;
     syncing.value = false;
@@ -341,7 +371,7 @@ const exportWarning = ref("");
 const includeItemNames = ref(true);
 const exportAccountKeys = ref<string[]>([]);
 const exportSelectedAccounts = computed(() =>
-  accounts.value.filter((account) =>
+  accounts.value.filter(account =>
     exportAccountKeys.value.includes(accountKey(account)),
   ),
 );
@@ -354,17 +384,18 @@ const exportAccounts = computed(() =>
 );
 const exportAllAccounts = computed(
   () =>
-    !exportSelectedAccounts.value.length ||
-    exportSelectedAccounts.value.length === accounts.value.length,
+    !exportSelectedAccounts.value.length
+    || exportSelectedAccounts.value.length === accounts.value.length,
 );
 const exportTargets = computed(() =>
   exportAllAccounts.value ? accounts.value : exportSelectedAccounts.value,
 );
 const exportButtonLabel = computed(() => {
-  if (exportAllAccounts.value)
+  if (exportAllAccounts.value) {
     return accounts.value.length === 1
       ? "Export account"
       : "Export all accounts";
+  }
   return exportSelectedAccounts.value.length === 1
     ? "Export selected account"
     : "Export selected accounts";
@@ -372,7 +403,7 @@ const exportButtonLabel = computed(() => {
 watch(
   () => accounts.value.map(accountKey),
   (keys) => {
-    exportAccountKeys.value = exportAccountKeys.value.filter((key) =>
+    exportAccountKeys.value = exportAccountKeys.value.filter(key =>
       keys.includes(key),
     );
   },
@@ -401,13 +432,13 @@ let deletedPreviewTimer: ReturnType<typeof setTimeout> | undefined;
 const selected = computed(
   () =>
     displayAccounts.value.find(
-      (account) => account.key === selectedKey.value,
+      account => account.key === selectedKey.value,
     ) ?? deletedPreview.value,
 );
 const allRows = computed(
   () =>
-    selected.value?.accounts.flatMap((account) =>
-      account.list.map((row) => ({
+    selected.value?.accounts.flatMap(account =>
+      account.list.map(row => ({
         ...row,
         __game: account.game,
         __timezone: account.timezone,
@@ -450,12 +481,16 @@ function serverAlias(game: SelectableGame) {
       : "Celestia / Irminsul";
 }
 function serverName(language = overviewLanguage) {
-  if (!selected.value) return displayLabel("Server", language);
-  if (selected.value.game !== "hk4e")
+  if (!selected.value) {
+    return displayLabel("Server", language);
+  }
+  if (selected.value.game !== "hk4e") {
     return displayLabel(serverAlias(selected.value.game), language);
+  }
   const stored = serverByAccount.value[selected.value.key];
-  if (stored === "cn")
+  if (stored === "cn") {
     return displayLabel(serverAlias(selected.value.game), language);
+  }
   const region = stored
     ? servers[stored].label
     : inferredServer(selected.value.accounts[0]);
@@ -464,9 +499,9 @@ function serverName(language = overviewLanguage) {
 const pools = computed(() => [...new Set(allRows.value.map(displayPoolKey))]);
 const rows = computed(() =>
   allRows.value.filter(
-    (row) =>
-      selectedPool.value === "all" ||
-      displayPoolKey(row) === selectedPool.value,
+    row =>
+      selectedPool.value === "all"
+      || displayPoolKey(row) === selectedPool.value,
   ),
 );
 function poolTopRank(key: string) {
@@ -476,7 +511,7 @@ const topRank = computed(() => poolTopRank(selectedPool.value));
 const rarityOptions = computed(() =>
   selectedPool.value === "hk4e_ugc:1000"
     ? [4, 3, 2]
-    : rows.value.some((row) => rowGame(row) === "hk4e_ugc")
+    : rows.value.some(row => rowGame(row) === "hk4e_ugc")
       ? [5, 4, 3, 2]
       : [5, 4, 3],
 );
@@ -487,11 +522,10 @@ function rarityLabel(rank: number) {
 }
 watch(rarityOptions, (options) => {
   if (
-    rankFilter.value !== "all" &&
-    rankFilter.value !== "null" &&
-    !options.includes(Number(rankFilter.value))
-  )
-    rankFilter.value = "all";
+    rankFilter.value !== "all"
+    && rankFilter.value !== "null"
+    && !options.includes(Number(rankFilter.value))
+  ) { rankFilter.value = "all"; }
 });
 const calculateStats = (list: GachaRecord[], rank = topRank.value) =>
   statistics(list, selected.value?.game ?? game.value, {}, rowRank, rank);
@@ -512,11 +546,11 @@ watch(goldPageCount, (count) => {
   goldPage.value = Math.min(goldPage.value, count);
 });
 const poolStats = computed(() =>
-  pools.value.map((key) => ({
+  pools.value.map(key => ({
     key,
     name: displayPoolName(key),
     ...calculateStats(
-      allRows.value.filter((row) => displayPoolKey(row) === key),
+      allRows.value.filter(row => displayPoolKey(row) === key),
       poolTopRank(key),
     ),
   })),
@@ -528,10 +562,10 @@ const filtered = computed(() =>
         b.time.localeCompare(a.time) || (BigInt(a.id) < BigInt(b.id) ? 1 : -1),
     )
     .filter(
-      (row) =>
-        (rankFilter.value === "all" ||
-          String(rowRank(row)) === String(rankFilter.value)) &&
-        `${itemName(row)} ${row.item_id}`
+      row =>
+        (rankFilter.value === "all"
+          || String(rowRank(row)) === String(rankFilter.value))
+        && `${itemName(row)} ${row.item_id}`
           .toLowerCase()
           .includes(search.value.toLowerCase()),
     ),
@@ -565,7 +599,9 @@ watch(pageCount, (count) => {
   page.value = Math.min(page.value, count);
 });
 watch(gachaFetchAllowed, (allowed) => {
-  if (allowed && ready.value) void checkHelper();
+  if (allowed && ready.value) {
+    void checkHelper();
+  }
   else if (!allowed) {
     helperCheck?.abort();
     request?.abort();
@@ -585,7 +621,9 @@ function jumpToPage(event: Event, gold = false) {
 }
 
 function save() {
-  if (!ready.value) return;
+  if (!ready.value) {
+    return;
+  }
   try {
     localStorage.setItem(
       STORAGE_KEY,
@@ -598,17 +636,19 @@ function save() {
     gachaLog("info", "Records saved locally", {
       accounts: accounts.value.length,
     });
-  } catch {
+  }
+  catch {
     gachaLog("error", "Local record save failed");
-    storageError.value =
-      "Browser storage is unavailable or full. Records remain in memory. Export a backup now; refreshing may lose recent changes.";
+    storageError.value
+      = "Browser storage is unavailable or full. Records remain in memory. Export a backup now; refreshing may lose recent changes.";
   }
 }
 function merge(incoming: GachaAccount[], correctTimes = false) {
   let result: ReturnType<typeof mergeAccounts>;
   try {
     result = mergeAccounts(accounts.value, incoming, correctTimes);
-  } catch (err) {
+  }
+  catch (err) {
     gachaLog("error", "Record merge rejected due to a conflict");
     throw err;
   }
@@ -618,8 +658,9 @@ function merge(incoming: GachaAccount[], correctTimes = false) {
     corrected: result.corrected,
   });
   accounts.value = compactAccounts(result.accounts);
-  if (!selectedKey.value && incoming.length)
+  if (!selectedKey.value && incoming.length) {
     selectedKey.value = groupAccountKey(incoming[0]);
+  }
   save();
   return result;
 }
@@ -631,12 +672,14 @@ onMounted(() => {
       const archive = saved.archive ?? saved;
       if (saved.servers && typeof saved.servers === "object") {
         for (const [key, value] of Object.entries(saved.servers)) {
-          if (typeof value === "string" && Object.hasOwn(servers, value))
+          if (typeof value === "string" && Object.hasOwn(servers, value)) {
             serverByAccount.value[key] = value as ServerId;
+          }
         }
       }
-      if (Object.keys(games).some((key) => archive[key]?.length))
+      if (Object.keys(games).some(key => archive[key]?.length)) {
         accounts.value = compactAccounts(parseUigf(archive));
+      }
       gachaLog("info", "Local archive restored", {
         accounts: accounts.value.length,
       });
@@ -644,42 +687,50 @@ onMounted(() => {
         ? groupAccountKey(accounts.value[0])
         : "";
     }
-  } catch {
+  }
+  catch {
     gachaLog("error", "Local archive restore failed");
-    storageError.value =
-      "Could not read the local archive. It has not been overwritten. Check browser storage or import a backup.";
+    storageError.value
+      = "Could not read the local archive. It has not been overwritten. Check browser storage or import a backup.";
   }
   const restoreController = new AbortController();
   connectionRequest = restoreController;
   connectionBusy.value = true;
   void loadGachaConnection()
     .then(async (connection) => {
-      if (!ready.value || !connection) return;
-      if (personalWorker.value || personalToken.value || ownsWorker.value)
+      if (!ready.value || !connection) {
         return;
+      }
+      if (personalWorker.value || personalToken.value || ownsWorker.value) {
+        return;
+      }
       personalWorker.value = connection.worker;
       personalToken.value = connection.personalToken;
       ownsWorker.value = connection.enableSync === true;
       const worker = workerHttpsOrigin();
-      if (personalToken.value) validateSyncToken(personalToken.value);
+      if (personalToken.value) {
+        validateSyncToken(personalToken.value);
+      }
       connectionStatus.value = "Verifying saved remote service…";
       await checkGachaHealth(worker, restoreController.signal);
       restoreController.signal.throwIfAborted();
-      if (!ready.value) return;
+      if (!ready.value) {
+        return;
+      }
       savedConnection.value = {
         worker,
         personalToken: connection.personalToken,
         enableSync: connection.enableSync === true,
       };
       connectionFeedback.value = "note";
-      connectionStatus.value =
-        "Saved settings restored and remote service verified.";
+      connectionStatus.value
+        = "Saved settings restored and remote service verified.";
     })
     .catch(() => {
       if (ready.value) {
         connectionFeedback.value = "caution";
-        connectionStatus.value =
-          "Could not verify saved settings. Check the Worker URL and network, then save settings again.";
+        connectionStatus.value
+          = "Could not verify saved settings. Check the Worker URL and network, then save settings again.";
       }
     })
     .finally(() => {
@@ -689,7 +740,9 @@ onMounted(() => {
       }
     });
   ready.value = true;
-  if (accounts.value.length) save();
+  if (accounts.value.length) {
+    save();
+  }
   const url = new URL(window.location.href);
   const wasEnabled = gachaFetchAllowed.value;
   const preference = url.searchParams
@@ -700,7 +753,9 @@ onMounted(() => {
     preference === "true" ? true : preference === "false" ? false : null,
     url,
   );
-  if (wasEnabled && gachaFetchAllowed.value) void checkHelper();
+  if (wasEnabled && gachaFetchAllowed.value) {
+    void checkHelper();
+  }
 });
 onBeforeUnmount(() => {
   ready.value = false;
@@ -721,8 +776,9 @@ async function checkHelper() {
   helperCheck = controller;
   helperState.value = "checking";
   const available = await detectGachaHelper(controller.signal);
-  if (!controller.signal.aborted)
+  if (!controller.signal.aborted) {
     helperState.value = available ? "available" : "unavailable";
+  }
 }
 
 const dragDepth = ref(0);
@@ -731,19 +787,23 @@ async function importFiles(event: Event) {
   const input = event.target as HTMLInputElement;
   try {
     await importJsonFiles([...(input.files ?? [])]);
-  } finally {
+  }
+  finally {
     input.value = "";
   }
 }
 
 function dragEnter(event: DragEvent) {
-  if (event.dataTransfer?.types.includes("Files")) dragDepth.value++;
+  if (event.dataTransfer?.types.includes("Files")) {
+    dragDepth.value++;
+  }
 }
 
 function dragOver(event: DragEvent) {
-  if (event.dataTransfer)
-    event.dataTransfer.dropEffect =
-      busy.value || !ready.value ? "none" : "copy";
+  if (event.dataTransfer) {
+    event.dataTransfer.dropEffect
+      = busy.value || !ready.value ? "none" : "copy";
+  }
 }
 
 async function dropFiles(event: DragEvent) {
@@ -753,12 +813,11 @@ async function dropFiles(event: DragEvent) {
 
 async function importJsonFiles(files: File[]) {
   if (
-    !files.length ||
-    busy.value ||
-    !ready.value ||
-    !connectionConfigured.value
-  )
-    return;
+    !files.length
+    || busy.value
+    || !ready.value
+    || !connectionConfigured.value
+  ) { return; }
   gachaLog("info", "Import started");
   importError.value = "";
   importStatus.value = "Reading import files… 0%";
@@ -771,19 +830,24 @@ async function importJsonFiles(files: File[]) {
     let total = 0;
     for (const file of files) {
       importStatus.value = "Reading import files… 0%";
-      if (!/\.json$/i.test(file.name))
+      if (!/\.json$/i.test(file.name)) {
         throw new Error(`${file.name} is not a JSON file.`);
-      if (file.size > 50 * 1024 * 1024)
+      }
+      if (file.size > 50 * 1024 * 1024) {
         throw new Error(`${file.name} exceeds 50 MiB. Split the file before importing.`);
+      }
       const raw: unknown = JSON.parse(await file.text());
       rawFiles.push(raw);
       if (raw && typeof raw === "object") {
         for (const game of Object.keys(games)) {
           const entries = (raw as Record<string, unknown>)[game];
-          if (!Array.isArray(entries)) continue;
+          if (!Array.isArray(entries)) {
+            continue;
+          }
           for (const entry of entries) {
-            if (entry && typeof entry === "object" && Array.isArray(entry.list))
+            if (entry && typeof entry === "object" && Array.isArray(entry.list)) {
               total += entry.list.length;
+            }
           }
         }
       }
@@ -792,25 +856,34 @@ async function importJsonFiles(files: File[]) {
     let validated = 0;
     for (const [index, raw] of rawFiles.entries()) {
       const parsed = await parseUigfAsync(raw, async (processed) => {
-        if (!ready.value) throw new Error("Import cancelled.");
+        if (!ready.value) {
+          throw new Error("Import cancelled.");
+        }
         importProgress.value = (validated + processed) / (total + 1);
         importStatus.value = `Validating records… ${Math.floor(importProgress.value * 100)}%`;
-        await new Promise<void>((resolve) => window.setTimeout(resolve, 0));
+        await new Promise<void>(resolve => window.setTimeout(resolve, 0));
       });
       incoming.push(...parsed);
       // Count input rows, including duplicates; deduplication is a separate step.
       const root = raw as Record<string, unknown>;
       for (const game of Object.keys(games)) {
         const entries = root[game];
-        if (Array.isArray(entries))
-          for (const entry of entries) validated += entry.list.length;
+        if (Array.isArray(entries)) {
+          for (const entry of entries) {
+            validated += entry.list.length;
+          }
+        }
       }
       rawFiles[index] = undefined;
     }
-    if (!ready.value) return;
+    if (!ready.value) {
+      return;
+    }
     importStatus.value = `Merging and saving imported records… ${Math.floor(importProgress.value * 100)}%`;
-    await new Promise<void>((resolve) => window.setTimeout(resolve, 0));
-    if (!ready.value) return;
+    await new Promise<void>(resolve => window.setTimeout(resolve, 0));
+    if (!ready.value) {
+      return;
+    }
     const result = merge(incoming);
     importProgress.value = 1;
     gachaLog("info", "Import completed", {
@@ -819,11 +892,13 @@ async function importJsonFiles(files: File[]) {
       duplicates: result.duplicates,
     });
     importStatus.value = `Imported ${total} records from ${files.length} files: ${result.added} added, ${result.duplicates} duplicates skipped.`;
-  } catch (err) {
+  }
+  catch (err) {
     gachaLog("error", "Import failed");
     importStatus.value = "";
     importError.value = err instanceof Error ? err.message : "Import failed.";
-  } finally {
+  }
+  finally {
     importing.value = false;
     busy.value = false;
   }
@@ -831,15 +906,14 @@ async function importJsonFiles(files: File[]) {
 
 async function retrieve() {
   if (
-    busy.value ||
-    !ready.value ||
-    !gachaFetchAllowed.value ||
-    !connectionConfigured.value
-  )
-    return;
+    busy.value
+    || !ready.value
+    || !gachaFetchAllowed.value
+    || !connectionConfigured.value
+  ) { return; }
   if (!connectionConfigured.value) {
-    error.value =
-      "Enter a valid Worker HTTPS URL in Remote service before fetching records.";
+    error.value
+      = "Enter a valid Worker HTTPS URL in Remote service before fetching records.";
     return;
   }
   busy.value = true;
@@ -849,8 +923,8 @@ async function retrieve() {
   error.value = "";
   const controller = new AbortController();
   request = controller;
-  let added = 0,
-    corrected = 0;
+  let added = 0;
+  let corrected = 0;
   const repairTimes = correctTimes.value;
   try {
     const fetchServer = server.value;
@@ -877,17 +951,19 @@ async function retrieve() {
     });
     gachaLog("info", "Fetch completed", { read: total, added, corrected });
     status.value = `Finished: ${total} records read, ${added} added, ${corrected} timestamps corrected. ${total === 0 ? "No available records returned." : ""}`;
-  } catch (err) {
+  }
+  catch (err) {
     gachaLog(
       controller.signal.aborted ? "warning" : "error",
       controller.signal.aborted ? "Fetch cancelled" : "Fetch failed",
       { added, corrected },
     );
-    if (controller.signal.aborted)
+    if (controller.signal.aborted) {
       status.value = `Stopped. Fetch cancelled; records fetched so far have been merged. ${added} new records retained, ${corrected} timestamps corrected.`;
+    }
     else {
-      const message =
-        err instanceof TypeError
+      const message
+        = err instanceof TypeError
           ? "Browser request failed: the official API may block cross-origin access (CORS), or the network may be unavailable. Install the browser helper below to fetch locally, or import a UIGF JSON file."
           : err instanceof Error && err.name === "TimeoutError"
             ? "Official API request timed out. Please try again."
@@ -896,7 +972,8 @@ async function retrieve() {
               : "Fetching failed.";
       error.value = `${message} ${added} new records retained, ${corrected} timestamps corrected.`;
     }
-  } finally {
+  }
+  finally {
     link.value = "";
     fetching.value = false;
     busy.value = false;
@@ -924,7 +1001,9 @@ async function download(
   selectedAccounts: GachaAccount[],
   filename = "UIGFv4_HeliosAssistant.json",
 ) {
-  if (exporting.value || !connectionConfigured.value) return;
+  if (exporting.value || !connectionConfigured.value) {
+    return;
+  }
   gachaLog("info", "Export started");
   exportError.value = "";
   exportWarning.value = "";
@@ -958,40 +1037,44 @@ async function download(
     anchor.click();
     setTimeout(() => URL.revokeObjectURL(url), 1000);
     gachaLog("info", "Export prepared", { accounts: prepared.accounts.length });
-    exportStatus.value =
-      `Export ready · Helios Assistant v${appVersion}. Your saved records have not been changed.`;
+    exportStatus.value
+      = `Export ready · Helios Assistant v${appVersion}. Your saved records have not been changed.`;
     if (prepared.missingNames.length) {
       gachaLog("warning", "Export omitted unavailable item names", {
         accounts: prepared.missingNames.length,
       });
       const affected = prepared.missingNames
         .map(
-          (account) =>
+          account =>
             `${account.game === "hk4e_ugc" ? "Genshin Impact - Miliastra Wonderland" : account.game === "hk4e" ? "Genshin Impact (without UGC)" : games[account.game]} · ${account.uid}`,
         )
         .join("; ");
       exportWarning.value = `Some ${exportLanguages[lang]} item names are missing for: ${affected}. All records in each affected game account were exported without name / item_name fields. Other accounts retain localized names.`;
     }
-  } catch (err) {
+  }
+  catch (err) {
     gachaLog(
       controller.signal.aborted ? "warning" : "error",
       controller.signal.aborted ? "Export cancelled" : "Export failed",
     );
     exportStatus.value = "";
-    exportError.value =
-      err instanceof Error
+    exportError.value
+      = err instanceof Error
         ? `${err.message}${includeItemNames.value ? " To export without localized names, turn off Include item names and retry." : ""}`
         : "Export failed.";
-  } finally {
+  }
+  finally {
     exporting.value = false;
     exportRequest = undefined;
   }
 }
 function deleteAccount() {
-  if (busy.value || !selected.value) return false;
+  if (busy.value || !selected.value) {
+    return false;
+  }
   const preview = {
     ...selected.value,
-    accounts: selected.value.accounts.map((account) => ({
+    accounts: selected.value.accounts.map(account => ({
       ...account,
       list: [],
     })),
@@ -1004,7 +1087,7 @@ function deleteAccount() {
   });
   delete serverByAccount.value[selectedKey.value];
   accounts.value = accounts.value.filter(
-    (account) => groupAccountKey(account) !== selectedKey.value,
+    account => groupAccountKey(account) !== selectedKey.value,
   );
   selectedKey.value = accounts.value[0]
     ? groupAccountKey(accounts.value[0])
@@ -1020,7 +1103,9 @@ function deleteAccount() {
   return !storageError.value;
 }
 async function loadMetadata() {
-  if (!selected.value || !connectionConfigured.value) return;
+  if (!selected.value || !connectionConfigured.value) {
+    return;
+  }
   metadataRequest?.abort();
   metadataBusy.value = true;
   gachaLog("info", "Metadata lookup started");
@@ -1031,14 +1116,14 @@ async function loadMetadata() {
   const controller = new AbortController();
   metadataRequest = controller;
   try {
-    let loaded = 0,
-      missing = 0;
+    let loaded = 0;
+    let missing = 0;
     for (const entry of account.accounts) {
       const languages = new Set([language, overviewLanguage]);
       for (const lang of languages) {
         const data = await fetchMetadata(
           entry.game,
-          entry.list.map((row) => row.item_id),
+          entry.list.map(row => row.item_id),
           controller.signal,
           lang,
           activeWorkerOrigin(),
@@ -1051,8 +1136,8 @@ async function loadMetadata() {
             [entry.game]: { ...metadata.value[lang]?.[entry.game], ...data },
           },
         };
-        const ids = [...new Set(entry.list.map((row) => row.item_id))];
-        const missingIds = ids.filter((id) => !data[id]);
+        const ids = [...new Set(entry.list.map(row => row.item_id))];
+        const missingIds = ids.filter(id => !data[id]);
         if (missingIds.length) {
           // Item IDs are public metadata keys; never log account IDs or records.
           console.warn("[Helios Assistant] Missing item metadata", {
@@ -1073,7 +1158,8 @@ async function loadMetadata() {
     });
     metadataFeedback.value = missing ? "warning" : "note";
     metadataStatus.value = `Loaded ${loaded} items in ${exportLanguages[language]}${missing ? `; ${missing} items have no ${exportLanguages[language]} metadata and are shown by ID. See the console for missing item IDs` : ""}.`;
-  } catch {
+  }
+  catch {
     gachaLog(
       controller.signal.aborted ? "warning" : "error",
       controller.signal.aborted
@@ -1082,10 +1168,11 @@ async function loadMetadata() {
     );
     if (!controller.signal.aborted) {
       metadataFeedback.value = "caution";
-      metadataStatus.value =
-        "Metadata lookup failed. Item IDs and saved ranks remain available. Try again later.";
+      metadataStatus.value
+        = "Metadata lookup failed. Item IDs and saved ranks remain available. Try again later.";
     }
-  } finally {
+  }
+  finally {
     if (metadataRequest === controller) {
       metadataBusy.value = false;
       metadataRequest = undefined;
@@ -1103,9 +1190,7 @@ async function loadMetadata() {
         include Miliastra Wonderland.
       </p>
       <div class="summary-line">
-        <span>{{ displayAccounts.length }} accounts</span
-        ><span>{{ totalRecords.toLocaleString() }} records</span
-        ><span>Saved in this browser</span>
+        <span>{{ displayAccounts.length }} accounts</span><span>{{ totalRecords.toLocaleString() }} records</span><span>Saved in this browser</span>
       </div>
     </section>
 
@@ -1133,7 +1218,7 @@ async function loadMetadata() {
           spellcheck="false"
           aria-description="HTTPS prefix is added automatically."
           @keydown="workerUrlKeydown"
-        />
+        >
       </div>
       <GachaTurnstile ref="syncVerification" />
       <form class="remote-service-form" @submit.prevent="rememberConnection()">
@@ -1143,14 +1228,12 @@ async function loadMetadata() {
             :disabled="busy || connectionBusy"
           />
         </div>
-        <label ref="ownershipRow" class="check ownership-check"
-          ><input
-            v-model="ownsWorker"
-            type="checkbox"
-            :disabled="busy || connectionBusy"
-          />I own and manage this Worker and D1 database and enable
-          syncing</label
-        >
+        <label ref="ownershipRow" class="check ownership-check"><input
+          v-model="ownsWorker"
+          type="checkbox"
+          :disabled="busy || connectionBusy"
+        >I own and manage this Worker and D1 database and enable
+          syncing</label>
         <div class="connection-memory">
           <p class="muted">
             Save the Worker URL with an optional personal-sync token.
@@ -1170,12 +1253,12 @@ async function loadMetadata() {
                 theme="brand"
                 type="button"
                 :disabled="
-                  busy ||
-                  exporting ||
-                  metadataBusy ||
-                  !ready ||
-                  connectionBusy ||
-                  !remoteServiceReady
+                  busy
+                    || exporting
+                    || metadataBusy
+                    || !ready
+                    || connectionBusy
+                    || !remoteServiceReady
                 "
                 @click="rememberConnection"
               />
@@ -1187,11 +1270,12 @@ async function loadMetadata() {
               />
             </template>
           </GachaProgressStatus>
-          <p class="muted" role="status" aria-live="polite">{{ protectionLabel }}</p>
+          <p class="muted" role="status" aria-live="polite">
+            {{ protectionLabel }}
+          </p>
           <p class="muted">
             To clear saved settings, click once, then press and hold to confirm.
           </p>
-
         </div>
         <div v-if="syncEnabled">
           <h4>Personal remote synchronization</h4>
@@ -1215,18 +1299,14 @@ async function loadMetadata() {
             The timestamp conflict option applies only to merging. Remote writes
             commit in separate batches; cancellation or failure can leave a
             partial replacement.
-            <strong
-              >Export a backup of your data before important operations,
-              especially either replacement operation.</strong
-            >
+            <strong>Export a backup of your data before important operations,
+              especially either replacement operation.</strong>
           </p>
-          <label class="check"
-            ><input
-              v-model="preferLocalTimes"
-              type="checkbox"
-              :disabled="busy"
-            />Use local timestamps for sync conflicts</label
-          >
+          <label class="check"><input
+            v-model="preferLocalTimes"
+            type="checkbox"
+            :disabled="busy"
+          >Use local timestamps for sync conflicts</label>
           <GachaProgressStatus
             title="Personal Sync"
             active-title="Syncing Personal Records…"
@@ -1242,10 +1322,10 @@ async function loadMetadata() {
           >
             <template #actions>
               <VPButton
-                @click="syncing ? syncRequest?.abort() : syncPersonal()"
                 :disabled="!syncing && (busy || !ready || connectionBusy || !syncEnabled)"
                 :text="syncing ? 'Cancel sync' : 'Sync personal records'"
                 type="button"
+                @click="syncing ? syncRequest?.abort() : syncPersonal()"
               />
               <GachaConfirmButton
                 :blocked="!syncEnabled"
@@ -1270,7 +1350,6 @@ async function loadMetadata() {
           <p class="muted destructive-hint">
             For replacement, click once, then press and hold to confirm.
           </p>
-
         </div>
       </form>
     </section>
@@ -1298,8 +1377,8 @@ async function loadMetadata() {
             theme="brand"
             type="button"
             :disabled="busy || helperState === 'checking'"
-            @click="checkHelper"
             :text="helperState === 'checking' ? 'Checking…' : 'Check helper'"
+            @click="checkHelper"
           />
         </template>
       </GachaProgressStatus>
@@ -1312,8 +1391,7 @@ async function loadMetadata() {
               href="https://www.tampermonkey.net/"
               target="_blank"
               rel="noopener noreferrer"
-              >Tampermonkey</a
-            >
+            >Tampermonkey</a>
             for your browser.
           </li>
           <li>
@@ -1322,8 +1400,7 @@ async function loadMetadata() {
               href="/script/gacha-manager-helper.user.js"
               target="_blank"
               rel="noopener noreferrer"
-              >Helios Assistant Helper</a
-            >
+            >Helios Assistant Helper</a>
             and install it. If it opens as text, paste its contents into a new
             script in the Tampermonkey dashboard.
           </li>
@@ -1342,46 +1419,41 @@ async function loadMetadata() {
       </details>
       <form @submit.prevent="retrieve">
         <div class="controls account-controls">
-          <label
-            >Game<select v-model="game" :disabled="busy">
+          <label>Game<select v-model="game" :disabled="busy">
+            <option
+              v-for="(name, key) in selectableGames"
+              :key="key"
+              :value="key"
+            >
+              {{ name }}
+            </option>
+          </select></label>
+          <label>Server<select v-model="server" :disabled="busy">
+            <optgroup label="Mainland China">
+              <option value="cn">{{ serverAlias(game) }}</option>
+            </optgroup>
+            <optgroup label="Overseas">
               <option
-                v-for="(name, key) in selectableGames"
-                :key="key"
-                :value="key"
+                v-for="id in ['asia', 'europe', 'america', 'tw'] as const"
+                :key="id"
+                :value="id"
               >
-                {{ name }}
+                {{ servers[id].label }}
               </option>
-            </select></label
-          >
-          <label
-            >Server<select v-model="server" :disabled="busy">
-              <optgroup label="Mainland China">
-                <option value="cn">{{ serverAlias(game) }}</option>
-              </optgroup>
-              <optgroup label="Overseas">
-                <option
-                  v-for="id in ['asia', 'europe', 'america', 'tw'] as const"
-                  :key="id"
-                  :value="id"
-                >
-                  {{ servers[id].label }}
-                </option>
-              </optgroup>
-            </select></label
-          >
+            </optgroup>
+          </select></label>
         </div>
         <p v-if="game === 'hk4e'" class="muted">
           Genshin wishes and Miliastra Wonderland records are fetched together.
         </p>
-        <label class="link-label"
-          >Gacha history URL<textarea
-            v-model="link"
-            rows="3"
-            placeholder="https://…?authkey=…"
-            autocomplete="off"
-            spellcheck="false"
-            :disabled="busy"
-          />
+        <label class="link-label">Gacha history URL<textarea
+          v-model="link"
+          rows="3"
+          placeholder="https://…?authkey=…"
+          autocomplete="off"
+          spellcheck="false"
+          :disabled="busy"
+        />
         </label>
         <GachaProgressStatus
           :title="status.startsWith('Stopped.') ? 'Records Fetch Cancelled' : 'Records Fetching'"
@@ -1396,33 +1468,29 @@ async function loadMetadata() {
             <VPButton
               theme="brand"
               type="button"
-              @click="fetching ? request?.abort() : retrieve()"
               :disabled="!fetching && (
-                busy ||
-                !ready ||
-                !connectionConfigured ||
-                helperState === 'checking' ||
-                !link.trim()
+                busy
+                || !ready
+                || !connectionConfigured
+                || helperState === 'checking'
+                || !link.trim()
               )"
               :text="fetching ? 'Cancel fetch' : 'Fetch gacha records'"
+              @click="fetching ? request?.abort() : retrieve()"
             />
           </template>
         </GachaProgressStatus>
         <div class="actions">
-          <label class="check"
-            ><input
-              v-model="incremental"
-              type="checkbox"
-              :disabled="busy"
-            />Incremental fetch</label
-          >
-          <label class="check"
-            ><input
-              v-model="correctTimes"
-              type="checkbox"
-              :disabled="busy"
-            />Correct saved record times</label
-          >
+          <label class="check"><input
+            v-model="incremental"
+            type="checkbox"
+            :disabled="busy"
+          >Incremental fetch</label>
+          <label class="check"><input
+            v-model="correctTimes"
+            type="checkbox"
+            :disabled="busy"
+          >Correct saved record times</label>
         </div>
       </form>
       <p class="muted">
@@ -1469,7 +1537,9 @@ async function loadMetadata() {
           {{ storageError }}
         </p>
         <div v-if="!gachaFetchAllowed" class="hint-container note">
-          <p class="hint-container-title">Note</p>
+          <p class="hint-container-title">
+            Note
+          </p>
           <p>
             Browser cross-origin restrictions (CORS) prevent this page from
             fetching gacha history through a link. Use Starward or Latte Helper
@@ -1498,17 +1568,15 @@ async function loadMetadata() {
               ? "Import unavailable while processing"
               : "Drop JSON files here"
           }}</strong>
-          <span
-            >or click to select files · UIGF v4.0–v4.2 · up to 50 MiB per
-            file</span
-          >
+          <span>or click to select files · UIGF v4.0–v4.2 · up to 50 MiB per
+            file</span>
           <input
             type="file"
             accept=".json,application/json"
             multiple
             :disabled="busy || !ready"
             @change="importFiles"
-          />
+          >
         </label>
         <GachaProgressStatus
           v-if="importing || importStatus || importError"
@@ -1528,8 +1596,7 @@ async function loadMetadata() {
             href="https://upgrader.uigf.org/"
             target="_blank"
             rel="noopener noreferrer"
-            >UIGF Upgrader</a
-          >.
+          >UIGF Upgrader</a>.
         </p>
       </section>
 
@@ -1539,27 +1606,23 @@ async function loadMetadata() {
           Exports use UIGF v4.2. The app version follows the latest stable
           release, with v{{ fallbackGachaVersion }} as the minimum and fallback.
         </p>
-        <label class="export-language"
-          >Export language<select
-            v-model="exportLanguage"
-            :disabled="exporting || !includeItemNames"
+        <label class="export-language">Export language<select
+          v-model="exportLanguage"
+          :disabled="exporting || !includeItemNames"
+        >
+          <option
+            v-for="(name, code) in exportLanguages"
+            :key="code"
+            :value="code"
           >
-            <option
-              v-for="(name, code) in exportLanguages"
-              :key="code"
-              :value="code"
-            >
-              {{ name }}
-            </option>
-          </select></label
-        >
-        <label class="check export-item-names"
-          ><input
-            v-model="includeItemNames"
-            type="checkbox"
-            :disabled="exporting"
-          />Include item names</label
-        >
+            {{ name }}
+          </option>
+        </select></label>
+        <label class="check export-item-names"><input
+          v-model="includeItemNames"
+          type="checkbox"
+          :disabled="exporting"
+        >Include item names</label>
         <p class="muted">
           Turn off Include item names to export without name / item_name fields
           or metadata lookups. Choose one of the four backend languages to look
@@ -1583,7 +1646,7 @@ async function loadMetadata() {
                 type="checkbox"
                 :value="accountKey(account)"
                 :disabled="busy || exporting"
-              />
+              >
               {{
                 account.game === "hk4e_ugc"
                   ? "Genshin Impact - Miliastra Wonderland"
@@ -1599,14 +1662,15 @@ async function loadMetadata() {
           <VPButton
             theme="alt"
             :disabled="
-              !accounts.length ||
-              busy ||
-              exporting ||
-              (includeItemNames && !connectionConfigured)
+              !accounts.length
+                || busy
+                || exporting
+                || (includeItemNames && !connectionConfigured)
             "
             @click="download(exportTargets, exportFilename)"
-            >{{ exportButtonLabel }}</VPButton
           >
+            {{ exportButtonLabel }}
+          </VPButton>
         </div>
         <p v-if="accounts.length" class="muted">
           {{ exportSelectedAccounts.length }}
@@ -1658,27 +1722,23 @@ async function loadMetadata() {
         <section class="gacha-panel">
           <h3>Overview</h3>
           <div class="controls account-controls">
-            <label
-              >Account<select v-model="selectedKey">
-                <option
-                  v-for="account in displayAccounts"
-                  :key="account.key"
-                  :value="account.key"
-                >
-                  {{ games[account.game] }} · {{ account.uid }}
-                </option>
-              </select></label
-            >
-            <label
-              >Pool<select v-model="selectedPool">
-                <option value="all">
-                  {{ displayLabel("all", overviewLanguage) }}
-                </option>
-                <option v-for="pool in pools" :key="pool" :value="pool">
-                  {{ displayPoolName(pool) }}
-                </option>
-              </select></label
-            >
+            <label>Account<select v-model="selectedKey">
+              <option
+                v-for="account in displayAccounts"
+                :key="account.key"
+                :value="account.key"
+              >
+                {{ games[account.game] }} · {{ account.uid }}
+              </option>
+            </select></label>
+            <label>Pool<select v-model="selectedPool">
+              <option value="all">
+                {{ displayLabel("all", overviewLanguage) }}
+              </option>
+              <option v-for="pool in pools" :key="pool" :value="pool">
+                {{ displayPoolName(pool) }}
+              </option>
+            </select></label>
           </div>
           <GachaProgressStatus
             title="Item names & icons"
@@ -1693,8 +1753,8 @@ async function loadMetadata() {
               <VPButton
                 theme="brand"
                 :disabled="metadataBusy || busy || !connectionConfigured"
-                @click="loadMetadata"
                 :text="metadataBusy ? 'Loading…' : 'Load item names & icons'"
+                @click="loadMetadata"
               />
             </template>
           </GachaProgressStatus>
@@ -1718,42 +1778,32 @@ async function loadMetadata() {
           </p>
           <div class="metrics">
             <div>
-              <span>Total pulls</span
-              ><strong>{{ stats.total.toLocaleString() }}</strong>
+              <span>Total pulls</span><strong>{{ stats.total.toLocaleString() }}</strong>
             </div>
             <div class="gold">
-              <span>{{ rarityLabel(topRank) }}</span
-              ><strong>{{ stats.gold }}</strong>
+              <span>{{ rarityLabel(topRank) }}</span><strong>{{ stats.gold }}</strong>
             </div>
             <div class="gold">
-              <span>5-star rate</span
-              ><strong>{{ stats.goldRate.toFixed(2) }}<small>%</small></strong>
+              <span>5-star rate</span><strong>{{ stats.goldRate.toFixed(2) }}<small>%</small></strong>
             </div>
             <div>
-              <span>{{ rarityLabel(topRank - 1) }}</span
-              ><strong>{{ stats.purple }}</strong>
+              <span>{{ rarityLabel(topRank - 1) }}</span><strong>{{ stats.purple }}</strong>
             </div>
             <div>
-              <span>Average {{ topRank }}-star interval</span
-              ><strong
-                >{{
-                  selectedPool === "all" ||
-                  stats.unknown ||
-                  stats.average === null
-                    ? "—"
-                    : stats.average.toFixed(1)
-                }}<small> pulls</small></strong
-              >
+              <span>Average {{ topRank }}-star interval</span><strong>{{
+                selectedPool === "all"
+                  || stats.unknown
+                  || stats.average === null
+                  ? "—"
+                  : stats.average.toFixed(1)
+              }}<small> pulls</small></strong>
             </div>
             <div>
-              <span>Pulls since last {{ topRank }}-star</span
-              ><strong
-                >{{
-                  selectedPool === "all" || stats.unknown
-                    ? "—"
-                    : `${stats.hasGold ? "" : "≥ "}${stats.sinceGold}`
-                }}<small> pulls</small></strong
-              >
+              <span>Pulls since last {{ topRank }}-star</span><strong>{{
+                selectedPool === "all" || stats.unknown
+                  ? "—"
+                  : `${stats.hasGold ? "" : "≥ "}${stats.sinceGold}`
+              }}<small> pulls</small></strong>
             </div>
           </div>
           <p class="muted">
@@ -1793,8 +1843,8 @@ async function loadMetadata() {
                     <button
                       class="text-button"
                       @click="
-                        selectedPool =
-                          selectedPool === pool.key ? 'all' : pool.key
+                        selectedPool
+                          = selectedPool === pool.key ? 'all' : pool.key
                       "
                     >
                       {{ pool.name }}
@@ -1843,17 +1893,15 @@ async function loadMetadata() {
             Intervals are hidden when any records have unknown rarity.
           </p>
           <div class="controls">
-            <label
-              >Records per page<select v-model.number="goldPageSize">
-                <option
-                  v-for="size in [5, 10, 20, 50, 100]"
-                  :key="size"
-                  :value="size"
-                >
-                  {{ size }}
-                </option>
-              </select></label
-            >
+            <label>Records per page<select v-model.number="goldPageSize">
+              <option
+                v-for="size in [5, 10, 20, 50, 100]"
+                :key="size"
+                :value="size"
+              >
+                {{ size }}
+              </option>
+            </select></label>
           </div>
           <div
             v-for="entry in visibleGoldHistory"
@@ -1863,8 +1911,7 @@ async function loadMetadata() {
             <div>
               <strong class="gold">{{
                 itemName(entry.record, overviewLanguage)
-              }}</strong
-              ><small>{{ displayTime(entry.record) }}</small>
+              }}</strong><small>{{ displayTime(entry.record) }}</small>
             </div>
             <span>{{
               stats.unknown
@@ -1884,7 +1931,7 @@ async function loadMetadata() {
                 :aria-label="`${topRank}-star history page number`"
                 @change="jumpToPage($event, true)"
                 @keydown.enter.prevent="jumpToPage($event, true)"
-              />
+              >
               / {{ goldPageCount }} · {{ stats.goldHistory.length }} records
             </span>
             <nav
@@ -1915,46 +1962,39 @@ async function loadMetadata() {
         <section class="gacha-panel">
           <h3>Record history</h3>
           <div class="controls record-controls">
-            <label
-              >Search items<input
-                v-model="search"
-                type="search"
-                placeholder="Name or item ID" /></label
-            ><label
-              >Rarity<select v-model="rankFilter">
-                <option value="all">All</option>
-                <option
-                  v-for="rank in rarityOptions"
-                  :key="rank"
-                  :value="String(rank)"
-                >
-                  {{ rarityLabel(rank) }}
-                </option>
-                <option value="null">Unknown</option>
-              </select></label
-            >
-            <label
-              >Display language<select v-model="displayLanguage">
-                <option
-                  v-for="(name, code) in exportLanguages"
-                  :key="code"
-                  :value="code"
-                >
-                  {{ name }}
-                </option>
-              </select></label
-            >
-            <label
-              >Records per page<select v-model.number="pageSize">
-                <option
-                  v-for="size in [5, 10, 20, 50, 100]"
-                  :key="size"
-                  :value="size"
-                >
-                  {{ size }}
-                </option>
-              </select></label
-            >
+            <label>Search items<input
+              v-model="search"
+              type="search"
+              placeholder="Name or item ID"
+            ></label><label>Rarity<select v-model="rankFilter">
+              <option value="all">All</option>
+              <option
+                v-for="rank in rarityOptions"
+                :key="rank"
+                :value="String(rank)"
+              >
+                {{ rarityLabel(rank) }}
+              </option>
+              <option value="null">Unknown</option>
+            </select></label>
+            <label>Display language<select v-model="displayLanguage">
+              <option
+                v-for="(name, code) in exportLanguages"
+                :key="code"
+                :value="code"
+              >
+                {{ name }}
+              </option>
+            </select></label>
+            <label>Records per page<select v-model.number="pageSize">
+              <option
+                v-for="size in [5, 10, 20, 50, 100]"
+                :key="size"
+                :value="size"
+              >
+                {{ size }}
+              </option>
+            </select></label>
           </div>
           <div class="table-scroll">
             <table>
@@ -1970,18 +2010,14 @@ async function loadMetadata() {
               <tbody>
                 <tr v-for="row in visible" :key="`${rowGame(row)}:${row.id}`">
                   <td>
-                    <span class="item"
-                      ><img
-                        v-if="itemMetadata(row)?.icon"
-                        :src="itemMetadata(row)!.icon!"
-                        alt=""
-                        loading="lazy"
-                        referrerpolicy="no-referrer"
-                      /><span :class="{ gold: rowRank(row) === 5 }"
-                        >{{ itemName(row)
-                        }}<small>ID {{ row.item_id }}</small></span
-                      ></span
-                    >
+                    <span class="item"><img
+                      v-if="itemMetadata(row)?.icon"
+                      :src="itemMetadata(row)!.icon!"
+                      alt=""
+                      loading="lazy"
+                      referrerpolicy="no-referrer"
+                    ><span :class="{ gold: rowRank(row) === 5 }">{{ itemName(row)
+                    }}<small>ID {{ row.item_id }}</small></span></span>
                   </td>
                   <td>{{ rowRank(row) ?? "Unknown" }}</td>
                   <td>
@@ -1991,7 +2027,9 @@ async function loadMetadata() {
                   <td>{{ row.time }}</td>
                 </tr>
                 <tr v-if="!visible.length">
-                  <td colspan="5">No matching records.</td>
+                  <td colspan="5">
+                    No matching records.
+                  </td>
                 </tr>
               </tbody>
             </table>
@@ -2008,7 +2046,7 @@ async function loadMetadata() {
                 aria-label="Record history page number"
                 @change="jumpToPage($event)"
                 @keydown.enter.prevent="jumpToPage($event)"
-              />
+              >
               / {{ pageCount }} · {{ filtered.length }} records
             </span>
             <nav

@@ -1,111 +1,16 @@
-<template>
-  <NetworkToolShell
-    eyebrow="EgressLens"
-    :title="title"
-    :summary="summary"
-    :kind="kind"
-    :progress-range="[9000, 13000]"
-    :button-text="finished ? 'Run again' : 'Start'"
-    @run="start"
-  >
-    <div v-if="finished && exits.length" class="network-tool-toolbar">
-      <span class="network-tool-count">{{ egressCount }} found</span>
-      <button type="button" class="network-tool-secondary-button" @click="masked = !masked">
-        {{ masked ? "Show IPs" : "Hide IPs" }}
-      </button>
-    </div>
-
-    <div v-if="finished && exits.length" class="network-tool-grid">
-      <article v-for="exit in exits" :key="exit.key" class="network-tool-card">
-        <header class="network-tool-card-header">
-          <VPIcon
-            :name="exit.kind === 'local' ? 'mdi:home-outline' : 'mdi:server-network'"
-            size="22"
-            aria-hidden="true"
-          />
-          <h3>{{ exit.letter }} · {{ exit.kind === "local" ? "Local" : "Proxy" }}</h3>
-        </header>
-        <p class="network-tool-value">{{ exitPlace(exit) }}</p>
-        <p class="network-tool-detail">{{ exitNetwork(exit) }}</p>
-        <p class="network-tool-detail network-tool-mono">
-          <VPPlot v-if="masked">{{ exit.ips.join(" · ") }}</VPPlot>
-          <template v-else>{{ exit.ips.join(" · ") }}</template>
-        </p>
-      </article>
-    </div>
-
-    <div v-if="finished" class="network-tool-table-wrap">
-      <table class="network-tool-table">
-        <thead>
-          <tr>
-            <th>Check</th>
-            <th>Result</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr v-for="row in checkRows" :key="row.id">
-            <td>{{ row.label }}</td>
-            <td :class="row.tone && `tool-tone-${row.tone}`">{{ row.text }}</td>
-          </tr>
-        </tbody>
-      </table>
-    </div>
-
-    <details v-for="group in probeGroups" :key="group.id" class="network-tool-disclosure">
-      <summary>
-        <span>{{ group.title }}</span>
-        <span class="network-tool-count">{{ group.answered }} of {{ group.rows.length }} answered</span>
-      </summary>
-      <div class="network-tool-disclosure-body network-tool-table-wrap">
-        <table class="network-tool-table">
-          <thead>
-            <tr>
-              <th>Probe</th>
-              <th>Address</th>
-              <th>Egress</th>
-              <th>Time</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr v-for="row in group.rows" :key="row.id">
-              <td>
-                <strong>{{ row.name }}</strong>
-                <div class="network-tool-detail">{{ row.host }}</div>
-              </td>
-              <td :class="row.tone && `tool-tone-${row.tone}`">
-                <VPPlot v-if="masked && row.answered"><code>{{ row.address }}</code></VPPlot>
-                <code v-else>{{ row.address }}</code>
-                <div v-if="row.note" class="network-tool-detail">{{ row.note }}</div>
-              </td>
-              <td>{{ row.exit }}</td>
-              <td>{{ row.ms }}</td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-    </details>
-
-    <ul class="network-tool-notes">
-      <li>An address registered to a cloud or hosting company is labeled a proxy, and any other is treated as your local line. A residential proxy or a VPN on an ISP network cannot be told apart this way.</li>
-      <li>Your browser talks to each probe directly, and each probe sees your address as any website does.</li>
-    </ul>
-  </NetworkToolShell>
-</template>
-
 <script setup lang="ts">
+import type { Tone } from "../theme/utils/networkTools/shared";
 import { computed, onBeforeUnmount, onMounted, ref } from "vue";
 import { VPIcon } from "vuepress-theme-plume/client";
-import NetworkToolShell from "./networkToolShell.vue";
 import {
-  type Tone,
-  TRACE_URL,
   browserTimeZoneCountry,
   countryName,
   formatMs,
+
+  TRACE_URL,
 } from "../theme/utils/networkTools/shared";
 import {
   CHECKS,
-  READERS,
   exitOfProbe,
   findings,
   geoOf,
@@ -114,6 +19,7 @@ import {
   netOf,
   oddProbes,
   parseTrace,
+  READERS,
   readProbe,
   srflxAt,
   srflxOf,
@@ -123,6 +29,7 @@ import {
   GROUPS,
   PROBES,
 } from "../theme/utils/networkTools/vendor/egresslens/probes.mjs";
+import NetworkToolShell from "./networkToolShell.vue";
 
 interface Probe {
   id: string;
@@ -162,7 +69,7 @@ interface Finding {
 }
 
 const probes = PROBES as Probe[];
-const GROUP_OF = Object.fromEntries(probes.map((probe) => [probe.id, probe.g]));
+const GROUP_OF = Object.fromEntries(probes.map(probe => [probe.id, probe.g]));
 
 const GROUP_TITLES: Record<string, string> = {
   cn: "Sites in Mainland China",
@@ -228,33 +135,41 @@ const httpProbe = async (probe: Probe): Promise<ProbeResult[]> => {
         signal: AbortSignal.timeout(7000),
       },
     );
-  } catch (err) {
+  }
+  catch (err) {
     throw probeFailure(
       err instanceof Error && err.name === "TimeoutError" ? "timeout" : "net",
     );
   }
 
-  if (!response.ok) throw probeFailure("http", response.status);
+  if (!response.ok) {
+    throw probeFailure("http", response.status);
+  }
 
   let parsed: ProbeResult | null = null;
   try {
     const text = await response.text();
     const isText = probe.read === "text" || probe.read === "trace";
     parsed = readProbe(probe, isText ? text : JSON.parse(text));
-  } catch {
+  }
+  catch {
     parsed = null;
   }
 
-  if (!parsed) throw probeFailure("parse");
+  if (!parsed) {
+    throw probeFailure("parse");
+  }
   return [parsed];
 };
 
-const gatherCandidates = async <T,>(
+async function gatherCandidates<T>(
   iceServers: RTCIceServer[],
   timeout: number,
   read: (line: string) => T | null,
-): Promise<T[]> => {
-  if (!window.RTCPeerConnection) return [];
+): Promise<T[]> {
+  if (!window.RTCPeerConnection) {
+    return [];
+  }
 
   let connection: RTCPeerConnection | null = null;
   const found: T[] = [];
@@ -270,7 +185,9 @@ const gatherCandidates = async <T,>(
           return;
         }
         const value = read(event.candidate.candidate);
-        if (value) found.push(value);
+        if (value) {
+          found.push(value);
+        }
       };
       window.setTimeout(resolve, timeout);
     });
@@ -278,12 +195,14 @@ const gatherCandidates = async <T,>(
     await connection.setLocalDescription(await connection.createOffer());
     await gathered;
     return found;
-  } catch {
+  }
+  catch {
     return found;
-  } finally {
+  }
+  finally {
     connection?.close();
   }
-};
+}
 
 const stunProbe = async (probe: Probe): Promise<ProbeResult[]> => {
   const addresses = await gatherCandidates<string>(
@@ -291,19 +210,19 @@ const stunProbe = async (probe: Probe): Promise<ProbeResult[]> => {
     4000,
     srflxOf,
   );
-  return [...new Set(addresses)].map((ip) => ({ ip }));
+  return [...new Set(addresses)].map(ip => ({ ip }));
 };
 
 const natProbe = () =>
   gatherCandidates<{ ip: string; port: number }>(
-    probes.filter((probe) => probe.g === "udp").map((probe) => ({ urls: probe.url })),
+    probes.filter(probe => probe.g === "udp").map(probe => ({ urls: probe.url })),
     5000,
     srflxAt,
   );
 
 const seenAddresses = () =>
-  probes.flatMap((probe) =>
-    (results.value[probe.id] ?? []).map((result) => ({
+  probes.flatMap(probe =>
+    (results.value[probe.id] ?? []).map(result => ({
       ip: result.ip,
       probe: probe.id,
     })),
@@ -327,14 +246,16 @@ const start = async () => {
   done.value = 0;
 
   fetch(TRACE_URL, { cache: "no-store", signal: AbortSignal.timeout(5000) })
-    .then((response) => (response.ok ? response.text() : ""))
+    .then(response => (response.ok ? response.text() : ""))
     .then((text) => {
       warp = parseTrace(text).warp || "off";
     })
     .catch(() => undefined);
 
   const lookup = (ip: string) => {
-    if (geoOf(geo, ip) || looked.has(netOf(ip)) || looked.size >= 8) return;
+    if (geoOf(geo, ip) || looked.has(netOf(ip)) || looked.size >= 8) {
+      return;
+    }
     looked.add(netOf(ip));
     lookups.push(
       fetch(`https://api.ip.sb/geoip/${encodeURIComponent(ip)}`, {
@@ -342,10 +263,12 @@ const start = async () => {
         credentials: "omit",
         signal: AbortSignal.timeout(6000),
       })
-        .then((response) => (response.ok ? response.json() : Promise.reject()))
+        .then(response => (response.ok ? response.json() : Promise.reject(new Error(`HTTP ${response.status}`))))
         .then((body) => {
           const parsed = READERS.ipsb(body);
-          if (current === generation && parsed.geo) geo[ip] = parsed.geo;
+          if (current === generation && parsed.geo) {
+            geo[ip] = parsed.geo;
+          }
         })
         .catch(() => undefined),
     );
@@ -361,16 +284,23 @@ const start = async () => {
 
       try {
         answers = await (probe.read === "stun" ? stunProbe(probe) : httpProbe(probe));
-        if (!answers.length) failure = { why: "stun" };
-      } catch (err) {
+        if (!answers.length) {
+          failure = { why: "stun" };
+        }
+      }
+      catch (err) {
         const known = err as { why?: string; status?: number };
         failure = { why: known.why ?? "net", status: known.status };
       }
-      if (current !== generation) return;
+      if (current !== generation) {
+        return;
+      }
 
-      if (failure) failures.value[probe.id] = failure;
-      timings.value[probe.id] =
-        probe.read === "stun" ? null : performance.now() - startedAt;
+      if (failure) {
+        failures.value[probe.id] = failure;
+      }
+      timings.value[probe.id]
+        = probe.read === "stun" ? null : performance.now() - startedAt;
       results.value[probe.id] = answers;
 
       for (const answer of answers) {
@@ -382,25 +312,31 @@ const start = async () => {
       done.value += 1;
     }),
   );
-  if (current !== generation) return;
+  if (current !== generation) {
+    return;
+  }
 
-  for (const { ip } of seenAddresses()) lookup(ip);
+  for (const { ip } of seenAddresses()) {
+    lookup(ip);
+  }
   await Promise.allSettled(lookups);
   const candidates = await natPromise;
-  if (current !== generation) return;
+  if (current !== generation) {
+    return;
+  }
 
   const grouped = groupExits(seenAddresses(), geo, GROUP_OF, warp) as ExitInfo[];
   const cloudflareViews = Object.fromEntries(
     probes
-      .map((probe) => [probe.id, results.value[probe.id]?.[0]?.cf])
+      .map(probe => [probe.id, results.value[probe.id]?.[0]?.cf])
       .filter(([, view]) => view),
   );
   const stunViews = Object.fromEntries(
     probes
-      .filter((probe) => probe.g === "udp")
-      .map((probe) => [
+      .filter(probe => probe.g === "udp")
+      .map(probe => [
         probe.id,
-        (results.value[probe.id] ?? []).map((result) => result.ip),
+        (results.value[probe.id] ?? []).map(result => result.ip),
       ]),
   );
   const nat = natOf(candidates, stunViews, grouped);
@@ -423,11 +359,11 @@ const egressCount = computed(() =>
 );
 
 const exitOf = (letter: string) =>
-  exits.value.find((exit) => exit.letter === letter);
+  exits.value.find(exit => exit.letter === letter);
 
 const exitPlace = (exit: ExitInfo) =>
-  [exit.city, exit.cc && countryName(exit.cc)].filter(Boolean).join(", ") ||
-  "Unknown place";
+  [exit.city, exit.cc && countryName(exit.cc)].filter(Boolean).join(", ")
+  || "Unknown place";
 
 const exitNetwork = (exit: ExitInfo) =>
   [exit.asn ? `AS${exit.asn}` : "", exit.org, exit.warp ? "WARP" : ""]
@@ -436,25 +372,39 @@ const exitNetwork = (exit: ExitInfo) =>
 
 const exitLabel = (letter?: string) => {
   const exit = letter ? exitOf(letter) : undefined;
-  if (!exit) return letter ?? "";
+  if (!exit) {
+    return letter ?? "";
+  }
   return `${letter} ${exit.cc ? countryName(exit.cc) : exitPlace(exit)}`;
 };
 
 const probeName = (id: string) => {
-  if (id === "@v6") return "IPv6-only sites";
+  if (id === "@v6") {
+    return "IPv6-only sites";
+  }
 
-  const probe = probes.find((item) => item.id === id);
-  if (!probe) return id;
-  if (probe.self) return "This site's API";
-  if (probe.g === "stack") return `${probe.name} IPv${probe.fam}`;
-  if (probe.g === "udp") return `STUN ${probe.name}`;
+  const probe = probes.find(item => item.id === id);
+  if (!probe) {
+    return id;
+  }
+  if (probe.self) {
+    return "This site's API";
+  }
+  if (probe.g === "stack") {
+    return `${probe.name} IPv${probe.fam}`;
+  }
+  if (probe.g === "udp") {
+    return `STUN ${probe.name}`;
+  }
   return probe.name;
 };
 
 const findingText = (id: string, finding: Finding) => {
   const { k, v } = finding;
 
-  if (finding.s === "none") return "N/A";
+  if (finding.s === "none") {
+    return "N/A";
+  }
 
   switch (id) {
     case "route":
@@ -476,9 +426,15 @@ const findingText = (id: string, finding: Finding) => {
       }
       return `${exitLabel(v.x)}: ChatGPT and Claude are available${v.dc ? " · data-center IP, more likely to be challenged" : ""}`;
     case "rtc":
-      if (k === "leak") return `Leaks your local IP ${exitLabel(v.a)}`;
-      if (k === "proxy") return `Via proxy ${exitLabel(v.a)}, no leak`;
-      if (k === "same") return `${exitLabel(v.a)}, same as websites`;
+      if (k === "leak") {
+        return `Leaks your local IP ${exitLabel(v.a)}`;
+      }
+      if (k === "proxy") {
+        return `Via proxy ${exitLabel(v.a)}, no leak`;
+      }
+      if (k === "same") {
+        return `${exitLabel(v.a)}, same as websites`;
+      }
       return "No leak (UDP blocked)";
     case "nat": {
       const base: Record<string, string> = {
@@ -495,8 +451,12 @@ const findingText = (id: string, finding: Finding) => {
         .join(" · ");
     }
     case "v6":
-      if (k === "leak") return `Bypasses the proxy, exposes ${exitLabel(v.a)}`;
-      if (k === "ok") return `Via ${exitLabel(v.a)}`;
+      if (k === "leak") {
+        return `Bypasses the proxy, exposes ${exitLabel(v.a)}`;
+      }
+      if (k === "ok") {
+        return `Via ${exitLabel(v.a)}`;
+      }
       return "No IPv6 egress";
     case "tz":
       return k === "ok"
@@ -517,9 +477,11 @@ const STATUS_TONES: Record<Finding["s"], Tone> = {
 
 const checkRows = computed(() => {
   const current = report.value;
-  if (!current) return [];
+  if (!current) {
+    return [];
+  }
 
-  return (CHECKS as string[]).map((id) => ({
+  return (CHECKS as string[]).map(id => ({
     id,
     label: CHECK_LABELS[id],
     text: findingText(id, current[id]),
@@ -532,7 +494,7 @@ const probeGroups = computed(() => {
 
   return (GROUPS as string[]).map((id) => {
     const rows = probes
-      .filter((probe) => probe.g === id)
+      .filter(probe => probe.g === id)
       .map((probe) => {
         const answers = results.value[probe.id];
         const failure = failures.value[probe.id];
@@ -546,17 +508,23 @@ const probeGroups = computed(() => {
             String(failure.status ?? ""),
           );
           tone = "muted";
-        } else if (odd?.k === "leak") {
+        }
+        else if (odd?.k === "leak") {
           note = `Sees your local egress ${exitLabel(odd.x)} over UDP: the proxy doesn't carry WebRTC`;
           tone = "bad";
-        } else if (odd?.k === "odd") {
+        }
+        else if (odd?.k === "odd") {
           note = `Sees ${exitLabel(odd.x)}; most similar sites see ${exitLabel(odd.y)}`;
           tone = "warn";
         }
 
         let address = running.value ? "..." : "N/A";
-        if (answers?.length) address = answers.map((answer) => answer.ip).join(" · ");
-        else if (failure) address = "No answer";
+        if (answers?.length) {
+          address = answers.map(answer => answer.ip).join(" · ");
+        }
+        else if (failure) {
+          address = "No answer";
+        }
 
         return {
           id: probe.id,
@@ -575,7 +543,7 @@ const probeGroups = computed(() => {
       id,
       title: GROUP_TITLES[id],
       rows,
-      answered: rows.filter((row) => row.answered).length,
+      answered: rows.filter(row => row.answered).length,
     };
   });
 });
@@ -585,19 +553,29 @@ const verdictKey = computed(() =>
 );
 
 const kind = computed(() => {
-  if (running.value) return "running" as const;
-  if (!finished.value) return "idle" as const;
+  if (running.value) {
+    return "running" as const;
+  }
+  if (!finished.value) {
+    return "idle" as const;
+  }
   return verdictKey.value ? VERDICTS[verdictKey.value][1] : ("bad" as const);
 });
 
 const title = computed(() => {
-  if (running.value) return "Asking the Probes...";
-  if (!finished.value) return "Which IP Addresses Does the Internet See You As?";
+  if (running.value) {
+    return "Asking the Probes...";
+  }
+  if (!finished.value) {
+    return "Which IP Addresses Does the Internet See You As?";
+  }
   return verdictKey.value ? VERDICTS[verdictKey.value][0] : "No Probe Answered";
 });
 
 const summary = computed(() => {
-  if (running.value) return `${done.value} of ${probes.length} probes finished.`;
+  if (running.value) {
+    return `${done.value} of ${probes.length} probes finished.`;
+  }
   if (!finished.value) {
     return `${probes.length} probes, in mainland China and abroad, at AI services, over IPv4, IPv6, and WebRTC, show every egress IP your traffic uses.`;
   }
@@ -614,3 +592,113 @@ onBeforeUnmount(() => {
   generation += 1;
 });
 </script>
+
+<template>
+  <NetworkToolShell
+    eyebrow="EgressLens"
+    :title="title"
+    :summary="summary"
+    :kind="kind"
+    :progress-range="[9000, 13000]"
+    :button-text="finished ? 'Run again' : 'Start'"
+    @run="start"
+  >
+    <div v-if="finished && exits.length" class="network-tool-toolbar">
+      <span class="network-tool-count">{{ egressCount }} found</span>
+      <button type="button" class="network-tool-secondary-button" @click="masked = !masked">
+        {{ masked ? "Show IPs" : "Hide IPs" }}
+      </button>
+    </div>
+
+    <div v-if="finished && exits.length" class="network-tool-grid">
+      <article v-for="exit in exits" :key="exit.key" class="network-tool-card">
+        <header class="network-tool-card-header">
+          <VPIcon
+            :name="exit.kind === 'local' ? 'mdi:home-outline' : 'mdi:server-network'"
+            size="22"
+            aria-hidden="true"
+          />
+          <h3>{{ exit.letter }} · {{ exit.kind === "local" ? "Local" : "Proxy" }}</h3>
+        </header>
+        <p class="network-tool-value">
+          {{ exitPlace(exit) }}
+        </p>
+        <p class="network-tool-detail">
+          {{ exitNetwork(exit) }}
+        </p>
+        <p class="network-tool-detail network-tool-mono">
+          <VPPlot v-if="masked">
+            {{ exit.ips.join(" · ") }}
+          </VPPlot>
+          <template v-else>
+            {{ exit.ips.join(" · ") }}
+          </template>
+        </p>
+      </article>
+    </div>
+
+    <div v-if="finished" class="network-tool-table-wrap">
+      <table class="network-tool-table">
+        <thead>
+          <tr>
+            <th>Check</th>
+            <th>Result</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr v-for="row in checkRows" :key="row.id">
+            <td>{{ row.label }}</td>
+            <td :class="row.tone && `tool-tone-${row.tone}`">
+              {{ row.text }}
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <details v-for="group in probeGroups" :key="group.id" class="network-tool-disclosure">
+      <summary>
+        <span>{{ group.title }}</span>
+        <span class="network-tool-count">{{ group.answered }} of {{ group.rows.length }} answered</span>
+      </summary>
+      <div class="network-tool-disclosure-body network-tool-table-wrap">
+        <table class="network-tool-table">
+          <thead>
+            <tr>
+              <th>Probe</th>
+              <th>Address</th>
+              <th>Egress</th>
+              <th>Time</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr v-for="row in group.rows" :key="row.id">
+              <td>
+                <strong>{{ row.name }}</strong>
+                <div class="network-tool-detail">
+                  {{ row.host }}
+                </div>
+              </td>
+              <td :class="row.tone && `tool-tone-${row.tone}`">
+                <VPPlot v-if="masked && row.answered">
+                  <code>{{ row.address }}</code>
+                </VPPlot>
+                <code v-else>{{ row.address }}</code>
+                <div v-if="row.note" class="network-tool-detail">
+                  {{ row.note }}
+                </div>
+              </td>
+              <td>{{ row.exit }}</td>
+              <td>{{ row.ms }}</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </details>
+
+    <ul class="network-tool-notes">
+      <li>An address registered to a cloud or hosting company is labeled a proxy, and any other is treated as your local line. A residential proxy or a VPN on an ISP network cannot be told apart this way.</li>
+      <li>Your browser talks to each probe directly, and each probe sees your address as any website does.</li>
+    </ul>
+  </NetworkToolShell>
+</template>

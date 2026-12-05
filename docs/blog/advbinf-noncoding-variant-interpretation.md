@@ -267,6 +267,7 @@ If the phenotype is molecular rather than organismal, we obtain a **molecular QT
 Examples include:
 
 ::: table align="center" copy="all" title="Molecular QTLs and their associated phenotypes"
+
 | QTL | Molecular phenotype |
 | --- | --- |
 | **eQTL** | gene expression |
@@ -274,6 +275,7 @@ Examples include:
 | **caQTL** | chromatin accessibility |
 | **mQTL** | DNA methylation |
 | **pQTL** | protein abundance |
+
 :::
 
 The general idea is
@@ -888,7 +890,7 @@ A 95% credible set does not give every member a 95% probability of causality. It
 
 A locus may contain several causal variants. Conditional analysis can search for a second signal after accounting for a lead variant. Joint methods model several variants at once. The lecture compares **CAVIAR**, **FINEMAP**, and **SuSiE**.
 
-**SuSiE**, or _Sum of Single Effects_, decomposes the total effect into $L$ components:
+**SuSiE**, or *Sum of Single Effects*, decomposes the total effect into $L$ components:
 
 $$
 \mathbf{b}

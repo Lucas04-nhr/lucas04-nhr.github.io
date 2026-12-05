@@ -1,11 +1,11 @@
 export type ContextMenuPreference = "custom" | "original" | false;
 
-type CustomContextMenuOptions = {
+interface CustomContextMenuOptions {
   getMode: () => ContextMenuPreference;
   getCopyAllowed: () => boolean;
   getBlockedCopyText: () => string;
   allowNextCopy: () => void;
-};
+}
 
 const CONTENT_SELECTOR = [
   "p",
@@ -45,19 +45,27 @@ const readInputSelection = (target: Element): string => {
 
   const start = target.selectionStart;
   const end = target.selectionEnd;
-  if (start === null || end === null || start === end) return "";
+  if (start === null || end === null || start === end) {
+    return "";
+  }
 
   return normalizeText(target.value.slice(start, end));
 };
 
 const readContextText = (target: EventTarget | null): string => {
-  if (!(target instanceof Element)) return "";
+  if (!(target instanceof Element)) {
+    return "";
+  }
 
   const inputSelection = readInputSelection(target);
-  if (inputSelection) return inputSelection;
+  if (inputSelection) {
+    return inputSelection;
+  }
 
   const documentSelection = normalizeText(window.getSelection()?.toString());
-  if (documentSelection) return documentSelection;
+  if (documentSelection) {
+    return documentSelection;
+  }
 
   if (target instanceof HTMLImageElement) {
     return normalizeText(target.alt);
@@ -85,9 +93,12 @@ const createMenuButton = (
 
 const copyText = async (text: string, allowNextCopy: () => void) => {
   try {
-    if (!navigator.clipboard?.writeText) throw new Error("Clipboard unavailable");
+    if (!navigator.clipboard?.writeText) {
+      throw new Error("Clipboard unavailable");
+    }
     await navigator.clipboard.writeText(text);
-  } catch {
+  }
+  catch {
     const textArea = document.createElement("textarea");
     textArea.className = "site-context-menu-copy-source";
     textArea.value = text;
@@ -106,7 +117,9 @@ const openSearch = (baseUrl: string, text: string) => {
 };
 
 const hideMenu = () => {
-  if (!menuElement || menuElement.hidden) return;
+  if (!menuElement || menuElement.hidden) {
+    return;
+  }
 
   menuElement.classList.remove("is-open");
   window.clearTimeout(hideTimer);
@@ -118,20 +131,26 @@ const hideMenu = () => {
 };
 
 export const syncCustomContextMenuMode = (mode: ContextMenuPreference) => {
-  if (typeof document === "undefined") return;
+  if (typeof document === "undefined") {
+    return;
+  }
 
   document.documentElement.classList.toggle(
     "native-context-menu-disabled",
     mode !== "original",
   );
-  if (mode !== "custom") hideMenu();
+  if (mode !== "custom") {
+    hideMenu();
+  }
 };
 
 const positionMenu = (menu: HTMLDivElement, x: number, y: number) => {
   menu.style.left = `${x}px`;
   menu.style.top = `${y}px`;
 
-  if (window.matchMedia("(max-width: 640px)").matches) return;
+  if (window.matchMedia("(max-width: 640px)").matches) {
+    return;
+  }
 
   const rect = menu.getBoundingClientRect();
   const left = Math.min(
@@ -153,7 +172,9 @@ const showMenu = (
   target: EventTarget | null,
   copyAllowed: boolean,
 ) => {
-  if (!menuElement) return;
+  if (!menuElement) {
+    return;
+  }
 
   currentText = readContextText(target);
   const preview = menuElement.querySelector<HTMLElement>(
@@ -167,9 +188,9 @@ const showMenu = (
   menuElement
     .querySelectorAll<HTMLButtonElement>(".site-context-menu__item")
     .forEach((button) => {
-      button.disabled =
-        !currentText ||
-        (button.dataset.action === "copy" && !copyAllowed);
+      button.disabled
+        = !currentText
+          || (button.dataset.action === "copy" && !copyAllowed);
     });
 
   window.clearTimeout(hideTimer);
@@ -215,20 +236,30 @@ const createMenu = ({
   );
 
   menu.addEventListener("click", (event) => {
-    if (!(event.target instanceof Element)) return;
+    if (!(event.target instanceof Element)) {
+      return;
+    }
     const button = event.target.closest<HTMLButtonElement>(
       ".site-context-menu__item",
     );
-    if (!button || !currentText) return;
+    if (!button || !currentText) {
+      return;
+    }
 
     if (button.dataset.action === "copy") {
       const text = getCopyAllowed() ? currentText : getBlockedCopyText();
       void copyText(text, allowNextCopy);
-    } else if (button.dataset.action === "google") {
-      if (button.disabled) return;
+    }
+    else if (button.dataset.action === "google") {
+      if (button.disabled) {
+        return;
+      }
       openSearch("https://www.google.com/search?q=", currentText);
-    } else if (button.dataset.action === "chatgpt") {
-      if (button.disabled) return;
+    }
+    else if (button.dataset.action === "chatgpt") {
+      if (button.disabled) {
+        return;
+      }
       openSearch("https://chatgpt.com/?q=", currentText);
     }
 
@@ -272,11 +303,15 @@ export const installCustomContextMenu = ({
     "contextmenu",
     (event) => {
       const mode = getMode();
-      if (mode === "original") return;
+      if (mode === "original") {
+        return;
+      }
 
       event.preventDefault();
       event.stopImmediatePropagation();
-      if (mode === false || Date.now() < suppressNativeContextUntil) return;
+      if (mode === false || Date.now() < suppressNativeContextUntil) {
+        return;
+      }
 
       showMenu(
         event.clientX,
@@ -291,10 +326,12 @@ export const installCustomContextMenu = ({
   document.addEventListener(
     "touchstart",
     (event) => {
-      if (getMode() !== "custom" || event.touches.length !== 1) return;
+      if (getMode() !== "custom" || event.touches.length !== 1) {
+        return;
+      }
       if (
-        event.target instanceof Element &&
-        event.target.closest(".site-context-menu, button, input, textarea, select")
+        event.target instanceof Element
+        && event.target.closest(".site-context-menu, button, input, textarea, select")
       ) {
         return;
       }
@@ -318,10 +355,12 @@ export const installCustomContextMenu = ({
     "touchmove",
     (event) => {
       const touch = event.touches[0];
-      if (!touch) return;
+      if (!touch) {
+        return;
+      }
       if (
-        Math.abs(touch.clientX - startX) > LONG_PRESS_MOVE_TOLERANCE_PX ||
-        Math.abs(touch.clientY - startY) > LONG_PRESS_MOVE_TOLERANCE_PX
+        Math.abs(touch.clientX - startX) > LONG_PRESS_MOVE_TOLERANCE_PX
+        || Math.abs(touch.clientY - startY) > LONG_PRESS_MOVE_TOLERANCE_PX
       ) {
         clearLongPress();
       }
@@ -333,7 +372,9 @@ export const installCustomContextMenu = ({
     "touchend",
     (event) => {
       clearLongPress();
-      if (longPressTriggered) event.preventDefault();
+      if (longPressTriggered) {
+        event.preventDefault();
+      }
       longPressTriggered = false;
     },
     { capture: true, passive: false },
@@ -344,9 +385,9 @@ export const installCustomContextMenu = ({
     "pointerdown",
     (event) => {
       if (
-        menuElement?.classList.contains("is-open") &&
-        event.target instanceof Node &&
-        !menuElement.contains(event.target)
+        menuElement?.classList.contains("is-open")
+        && event.target instanceof Node
+        && !menuElement.contains(event.target)
       ) {
         hideMenu();
       }
@@ -354,7 +395,9 @@ export const installCustomContextMenu = ({
     true,
   );
   document.addEventListener("keydown", (event) => {
-    if (event.key === "Escape") hideMenu();
+    if (event.key === "Escape") {
+      hideMenu();
+    }
   });
   window.addEventListener("blur", hideMenu);
   window.addEventListener("resize", hideMenu);

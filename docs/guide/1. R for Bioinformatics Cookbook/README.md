@@ -31,7 +31,6 @@ Here's the GitHub repository for this project, which contains all the code and d
 
 <RepoCard repo="Lucas04-nhr/Review-of-R" />
 
-
 ## Table of Contents {#table-of-contents}
 
 - [Talk 01: Multi-omics data analysis and visualisation](/docs/r-course/talk01/)

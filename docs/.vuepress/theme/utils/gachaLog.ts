@@ -6,8 +6,8 @@ export function gachaLog(
   operation: string,
   counts?: Record<string, number>,
 ) {
-  const write =
-    level === "warning"
+  const write
+    = level === "warning"
       ? console.warn
       : level === "error"
         ? console.error

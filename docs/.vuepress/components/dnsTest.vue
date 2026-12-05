@@ -1,70 +1,10 @@
-<template>
-  <NetworkToolShell
-    eyebrow="DNS Test"
-    :title="title"
-    :summary="summary"
-    :kind="kind"
-    :progress-range="[15000, 25000]"
-    :button-text="finished ? 'Test again' : 'Start'"
-    stoppable
-    @run="toggle"
-  >
-    <div class="network-tool-table-wrap">
-      <table class="network-tool-table">
-        <thead>
-          <tr>
-            <th>#</th>
-            <th>DNS</th>
-            <th>DoH</th>
-            <th>UDP ≈</th>
-            <th>DoT ≈</th>
-            <th>Uncached</th>
-            <th>Loss</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr v-for="row in rows" :key="row.id">
-            <td>{{ row.rank }}</td>
-            <td>
-              <details class="dns-test-resolver">
-                <summary>
-                  <strong>{{ row.name }}</strong>
-                  <span v-if="row.badge" class="network-tool-count">{{ row.badge }}</span>
-                </summary>
-                <dl class="dns-test-usage">
-                  <template v-for="item in row.usage" :key="item.label">
-                    <dt>{{ item.label }}</dt>
-                    <dd><code>{{ item.value }}</code></dd>
-                  </template>
-                </dl>
-              </details>
-            </td>
-            <td :class="`tool-tone-${row.doh.tone}`">{{ row.doh.text }}</td>
-            <td :class="`tool-tone-${row.udp.tone}`">{{ row.udp.text }}</td>
-            <td :class="`tool-tone-${row.dot.tone}`">{{ row.dot.text }}</td>
-            <td :class="row.rewrites && 'tool-tone-warn'">{{ row.uncached }}</td>
-            <td>{{ row.loss }}</td>
-          </tr>
-        </tbody>
-      </table>
-    </div>
-
-    <ul class="network-tool-notes">
-      <li>Browsers can only send DNS over HTTPS. UDP and DoT values are estimates from a warm DoH query to the same server.</li>
-      <li>Ranking uses the median cached DoH time, and each percent of lost queries makes it 3% worse. Uncached times are shown but not ranked.</li>
-      <li>"Rewrites" means the resolver answered a name that does not exist with an address.</li>
-      <li>A proxy or VPN changes the route to every resolver. Select a resolver's name to see the addresses it uses.</li>
-    </ul>
-  </NetworkToolShell>
-</template>
-
 <script setup lang="ts">
+import type { Tone } from "../theme/utils/networkTools/shared";
 import { computed, onBeforeUnmount, onMounted, ref, shallowRef } from "vue";
-import NetworkToolShell from "./networkToolShell.vue";
 import {
-  type Tone,
   formatMs,
   msTone,
+
 } from "../theme/utils/networkTools/shared";
 import {
   loss,
@@ -78,6 +18,7 @@ import {
   NXZONE,
   RESOLVERS,
 } from "../theme/utils/networkTools/vendor/dns-test/resolvers.mjs";
+import NetworkToolShell from "./networkToolShell.vue";
 
 interface Resolver {
   id: string;
@@ -122,7 +63,7 @@ const finished = ref(false);
 let controller: AbortController | null = null;
 
 const targetOf = (id: string, targetKind: "doh" | "ip") =>
-  list.value.find((target) => target.r.id === id && target.kind === targetKind);
+  list.value.find(target => target.r.id === id && target.kind === targetKind);
 
 const cellOf = (target?: Target): Cell => {
   if (!target || target.up === null) {
@@ -138,7 +79,9 @@ const cellOf = (target?: Target): Cell => {
 
 const estimateOf = (resolver: Resolver, protocol: "udp" | "dot"): Cell => {
   const source = resolver.est[protocol];
-  if (!source) return { text: "N/A", tone: "muted" };
+  if (!source) {
+    return { text: "N/A", tone: "muted" };
+  }
   return cellOf(targetOf(resolver.id, source as "doh" | "ip"));
 };
 
@@ -148,7 +91,7 @@ const usageOf = (resolver: Resolver) =>
     { label: "IPv6 DNS servers", value: resolver.udp6?.join(", ") },
     { label: "Private DNS (DoT)", value: resolver.dot },
     { label: "DNS over HTTPS", value: resolver.doh },
-  ].filter((item) => item.value);
+  ].filter(item => item.value);
 
 const badgeOf = (resolver: Resolver) =>
   [
@@ -167,9 +110,15 @@ const ranked = computed(() => {
       return { resolver, target, value: target ? score(target) : null };
     })
     .sort((first, second) => {
-      if (first.value === null && second.value === null) return 0;
-      if (first.value === null) return 1;
-      if (second.value === null) return -1;
+      if (first.value === null && second.value === null) {
+        return 0;
+      }
+      if (first.value === null) {
+        return 1;
+      }
+      if (second.value === null) {
+        return -1;
+      }
       return first.value - second.value;
     });
 });
@@ -199,8 +148,12 @@ const leader = computed(() =>
 );
 
 const kind = computed(() => {
-  if (running.value) return "running" as const;
-  if (!finished.value) return "idle" as const;
+  if (running.value) {
+    return "running" as const;
+  }
+  if (!finished.value) {
+    return "idle" as const;
+  }
   return leader.value ? ("ok" as const) : ("bad" as const);
 });
 
@@ -208,8 +161,12 @@ const title = computed(() => {
   if (running.value && leader.value) {
     return `In the lead: ${leader.value.resolver.name}`;
   }
-  if (running.value) return "Testing...";
-  if (!finished.value) return "Which DNS Is Fastest for You?";
+  if (running.value) {
+    return "Testing...";
+  }
+  if (!finished.value) {
+    return "Which DNS Is Fastest for You?";
+  }
   return leader.value
     ? `Fastest: ${leader.value.resolver.name}`
     : "No Resolver Answered";
@@ -243,7 +200,9 @@ const start = async () => {
     nxzone: NXZONE,
     signal: active.signal,
     onStep: () => {
-      if (controller !== active) return;
+      if (controller !== active) {
+        return;
+      }
       tick.value += 1;
     },
   });
@@ -276,6 +235,74 @@ onBeforeUnmount(() => {
   controller = null;
 });
 </script>
+
+<template>
+  <NetworkToolShell
+    eyebrow="DNS Test"
+    :title="title"
+    :summary="summary"
+    :kind="kind"
+    :progress-range="[15000, 25000]"
+    :button-text="finished ? 'Test again' : 'Start'"
+    stoppable
+    @run="toggle"
+  >
+    <div class="network-tool-table-wrap">
+      <table class="network-tool-table">
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>DNS</th>
+            <th>DoH</th>
+            <th>UDP ≈</th>
+            <th>DoT ≈</th>
+            <th>Uncached</th>
+            <th>Loss</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr v-for="row in rows" :key="row.id">
+            <td>{{ row.rank }}</td>
+            <td>
+              <details class="dns-test-resolver">
+                <summary>
+                  <strong>{{ row.name }}</strong>
+                  <span v-if="row.badge" class="network-tool-count">{{ row.badge }}</span>
+                </summary>
+                <dl class="dns-test-usage">
+                  <template v-for="item in row.usage" :key="item.label">
+                    <dt>{{ item.label }}</dt>
+                    <dd><code>{{ item.value }}</code></dd>
+                  </template>
+                </dl>
+              </details>
+            </td>
+            <td :class="`tool-tone-${row.doh.tone}`">
+              {{ row.doh.text }}
+            </td>
+            <td :class="`tool-tone-${row.udp.tone}`">
+              {{ row.udp.text }}
+            </td>
+            <td :class="`tool-tone-${row.dot.tone}`">
+              {{ row.dot.text }}
+            </td>
+            <td :class="row.rewrites && 'tool-tone-warn'">
+              {{ row.uncached }}
+            </td>
+            <td>{{ row.loss }}</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <ul class="network-tool-notes">
+      <li>Browsers can only send DNS over HTTPS. UDP and DoT values are estimates from a warm DoH query to the same server.</li>
+      <li>Ranking uses the median cached DoH time, and each percent of lost queries makes it 3% worse. Uncached times are shown but not ranked.</li>
+      <li>"Rewrites" means the resolver answered a name that does not exist with an address.</li>
+      <li>A proxy or VPN changes the route to every resolver. Select a resolver's name to see the addresses it uses.</li>
+    </ul>
+  </NetworkToolShell>
+</template>
 
 <style scoped>
 .dns-test-resolver summary {

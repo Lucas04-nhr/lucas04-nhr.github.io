@@ -11,18 +11,28 @@
     "docs:dev": "vuepress dev docs",
     "docs:dev-clean": "vuepress dev docs --clean-cache --clean-temp",
     "docs:preview": "http-server docs/.vuepress/dist",
-    "vp-update": "pnpm dlx vp-update"
+    "vp-update": "pnpm dlx vp-update",
+    "lint": "pnpm lint:fm && pnpm lint:md \"docs/**/*.md\" && pnpm lint:code .",
+    "lint:fm": "node scripts/lint-frontmatter.mjs",
+    "lint:md": "markdownlint-cli2",
+    "lint:md:fix": "markdownlint-cli2 --fix",
+    "lint:code": "eslint",
+    "lint:code:fix": "eslint --fix"
   },
   "devDependencies": {
+    "@antfu/eslint-config": "^10.0.0",
     "@types/markdown-it": "14.2.0",
     "@vuepress/bundler-vite": "2.0.0-rc.33",
     "@vuepress/plugin-google-analytics": "2.0.0-rc.142",
+    "eslint": "^10.16.0",
     "http-server": "^14.1.1",
+    "markdownlint-cli2": "^0.24.2",
     "typescript": "^5.9.3",
     "vue": "^3.5.46",
     "vuepress": "2.0.0-rc.33",
     "vuepress-plugin-md-power": "1.0.0-rc.220",
-    "vuepress-theme-plume": "1.0.0-rc.220"
+    "vuepress-theme-plume": "1.0.0-rc.220",
+    "yaml": "^2.9.1"
   },
   "engines": {
     "node": "^22.12.0 || >=24.0.0"

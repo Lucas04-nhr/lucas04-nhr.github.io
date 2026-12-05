@@ -10,24 +10,26 @@ const KEY = "lucas-gacha-connection-key-v1";
 const AGE = 60 * 60 * 24 * 365;
 const encode = (bytes: Uint8Array) => btoa(String.fromCharCode(...bytes));
 const decode = (value: string) =>
-  Uint8Array.from(atob(value), (char) => char.charCodeAt(0));
+  Uint8Array.from(atob(value), char => char.charCodeAt(0));
 const attributes = () =>
   `Path=/; SameSite=Strict${location.protocol === "https:" ? "; Secure" : ""}`;
 
 async function key(create: boolean): Promise<CryptoKey> {
-  if (!globalThis.crypto?.subtle)
+  if (!globalThis.crypto?.subtle) {
     throw new Error(
       "Saving connection settings requires HTTPS or localhost.",
     );
+  }
   let value = localStorage.getItem(KEY);
   if (!value && create) {
     value = encode(crypto.getRandomValues(new Uint8Array(32)));
     localStorage.setItem(KEY, value);
   }
-  if (!value)
+  if (!value) {
     throw new Error(
       "The saved connection key is missing. Clear saved details and enter them again.",
     );
+  }
   return crypto.subtle.importKey("raw", decode(value), "AES-GCM", false, [
     "encrypt",
     "decrypt",
@@ -45,13 +47,15 @@ export async function saveGachaConnection(
     new TextEncoder().encode(JSON.stringify({ worker: connection.worker, personalToken: connection.personalToken, enableSync: connection.enableSync === true })),
   );
   const value = `${encode(iv)}.${encode(new Uint8Array(encrypted))}`;
-  if (value.length > 3800)
+  if (value.length > 3800) {
     throw new Error("Connection details are too large for a cookie.");
+  }
   document.cookie = `${COOKIE}=${value}; Max-Age=${AGE}; ${attributes()}`;
-  if (!document.cookie.split("; ").includes(`${COOKIE}=${value}`))
+  if (!document.cookie.split("; ").includes(`${COOKIE}=${value}`)) {
     throw new Error(
       "Browser cookies are unavailable; connection details were not saved.",
     );
+  }
 }
 
 export async function loadGachaConnection(): Promise<
@@ -59,11 +63,15 @@ export async function loadGachaConnection(): Promise<
 > {
   const saved = document.cookie
     .split("; ")
-    .find((entry) => entry.startsWith(`${COOKIE}=`))
+    .find(entry => entry.startsWith(`${COOKIE}=`))
     ?.slice(COOKIE.length + 1);
-  if (!saved) return;
+  if (!saved) {
+    return;
+  }
   const parts = saved.split(".");
-  if (parts.length !== 2) throw new Error("Invalid saved connection cookie.");
+  if (parts.length !== 2) {
+    throw new Error("Invalid saved connection cookie.");
+  }
   const secret = await key(false);
   const decrypted = await crypto.subtle.decrypt(
     { name: "AES-GCM", iv: decode(parts[0]) },
@@ -72,12 +80,11 @@ export async function loadGachaConnection(): Promise<
   );
   const value = JSON.parse(new TextDecoder().decode(decrypted));
   if (
-    !value ||
-    ["worker", "personalToken"].some(
-      (field) => typeof value[field] !== "string",
+    !value
+    || ["worker", "personalToken"].some(
+      field => typeof value[field] !== "string",
     )
-  )
-    throw new Error("Invalid saved connection details.");
+  ) { throw new Error("Invalid saved connection details."); }
   const connection = { worker: value.worker, personalToken: value.personalToken, enableSync: value.enableSync === true };
   if (Object.hasOwn(value, "updateToken")) {
     // Remove the legacy admin token before rewriting personal connection details.

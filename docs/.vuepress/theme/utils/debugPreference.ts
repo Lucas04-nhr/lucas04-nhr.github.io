@@ -16,17 +16,25 @@ const isBrowser = () =>
 export const parseDebugAllowedPreference = (
   value: string | null | undefined,
 ): boolean | null => {
-  if (!value) return null;
+  if (!value) {
+    return null;
+  }
 
   const normalized = value.trim().toLowerCase();
-  if (normalized === "true") return true;
-  if (normalized === "false") return false;
+  if (normalized === "true") {
+    return true;
+  }
+  if (normalized === "false") {
+    return false;
+  }
 
   return null;
 };
 
 const readCookie = (): string | null => {
-  if (!isBrowser()) return null;
+  if (!isBrowser()) {
+    return null;
+  }
 
   const matched = document.cookie.match(
     new RegExp(`(?:^|; )${DEBUG_ALLOWED_COOKIE}=([^;]*)`),
@@ -35,14 +43,18 @@ const readCookie = (): string | null => {
 };
 
 const writeCookie = (value: boolean) => {
-  if (!isBrowser()) return;
+  if (!isBrowser()) {
+    return;
+  }
 
   const secure = window.location.protocol === "https:" ? "; Secure" : "";
   document.cookie = `${DEBUG_ALLOWED_COOKIE}=${String(value)}; path=/; max-age=${COOKIE_MAX_AGE_SECONDS}; SameSite=Lax${secure}`;
 };
 
 const readUrlPreference = (): boolean | null => {
-  if (!isBrowser()) return null;
+  if (!isBrowser()) {
+    return null;
+  }
 
   return parseDebugAllowedPreference(
     new URL(window.location.href).searchParams.get(DEBUG_ALLOWED_COOKIE),
@@ -50,23 +62,31 @@ const readUrlPreference = (): boolean | null => {
 };
 
 const clearDetectedState = () => {
-  if (!isBrowser()) return;
+  if (!isBrowser()) {
+    return;
+  }
   document.documentElement.classList.remove(DEBUGGER_DETECTED_CLASS);
 };
 
 const runDebugCheck = () => {
-  if (!isBrowser() || debugAllowed) return;
+  if (!isBrowser() || debugAllowed) {
+    return;
+  }
 
   try {
     console.clear();
-  } catch {
+  }
+  catch {
     // Keep the debugger probe active if console methods were replaced.
   }
 
   const startedAt = performance.now();
   try {
-    Function("debugger")();
-  } catch {
+    // Anti-debugging probe: the statement must not be visible to static analysis.
+    // eslint-disable-next-line no-new-func
+    new Function("debugger")();
+  }
+  catch {
     // A strict CSP may block Function construction.
   }
 
@@ -77,7 +97,9 @@ const runDebugCheck = () => {
 };
 
 const stopDebugChecks = () => {
-  if (!isBrowser()) return;
+  if (!isBrowser()) {
+    return;
+  }
 
   if (debugCheckTimer !== null) {
     window.clearInterval(debugCheckTimer);
@@ -87,25 +109,31 @@ const stopDebugChecks = () => {
 };
 
 const startDebugChecks = () => {
-  if (!isBrowser() || debugCheckTimer !== null) return;
+  if (!isBrowser() || debugCheckTimer !== null) {
+    return;
+  }
 
   runDebugCheck();
   debugCheckTimer = window.setInterval(runDebugCheck, DEBUG_CHECK_INTERVAL_MS);
 };
 
 const isDeveloperToolsShortcut = (event: KeyboardEvent): boolean => {
-  if (event.key === "F12") return true;
+  if (event.key === "F12") {
+    return true;
+  }
 
   const key = event.key.toLowerCase();
   const developerToolsKey = ["c", "i", "j"].includes(key);
   return (
-    developerToolsKey &&
-    ((event.ctrlKey && event.shiftKey) || (event.metaKey && event.altKey))
+    developerToolsKey
+    && ((event.ctrlKey && event.shiftKey) || (event.metaKey && event.altKey))
   );
 };
 
 const installKeyboardGuard = () => {
-  if (!isBrowser() || keyboardGuardInstalled) return;
+  if (!isBrowser() || keyboardGuardInstalled) {
+    return;
+  }
 
   keyboardGuardInstalled = true;
   window.addEventListener(
@@ -122,22 +150,28 @@ const installKeyboardGuard = () => {
 
 const applyDebugAllowedPreference = (allowed: boolean) => {
   debugAllowed = allowed;
-  if (allowed) stopDebugChecks();
-  else startDebugChecks();
+  if (allowed) {
+    stopDebugChecks();
+  }
+  else {
+    startDebugChecks();
+  }
 };
 
 export const applyAndPersistDebugAllowedPreference = (allowed: boolean) => {
-  if (!isBrowser()) return;
+  if (!isBrowser()) {
+    return;
+  }
 
   writeCookie(allowed);
   applyDebugAllowedPreference(allowed);
 };
 
 export const initializeDebugPreference = (): boolean => {
-  const preference =
-    readUrlPreference() ??
-    parseDebugAllowedPreference(readCookie()) ??
-    defaultDebugAllowed;
+  const preference
+    = readUrlPreference()
+      ?? parseDebugAllowedPreference(readCookie())
+      ?? defaultDebugAllowed;
 
   installKeyboardGuard();
   applyAndPersistDebugAllowedPreference(preference);

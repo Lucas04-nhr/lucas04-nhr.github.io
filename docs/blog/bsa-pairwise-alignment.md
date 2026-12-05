@@ -140,7 +140,7 @@ flowchart LR
 
 ## Alignment Scoring {#alignment-scoring}
 
-The alignment quality mainly depends on the scoring system used, which includes ==**match scores, mismatch penalties, and gap penalties**==. The choice of scoring parameters can significantly affect the resulting alignment. 
+The alignment quality mainly depends on the scoring system used, which includes ==**match scores, mismatch penalties, and gap penalties**==. The choice of scoring parameters can significantly affect the resulting alignment.
 
 For example, a large gap penalty may discourage gaps in the alignment, while a small gap penalty may allow for more gaps. Similarly, the match and mismatch scores can be adjusted based on the biological context of the sequences being aligned.
 
@@ -212,13 +212,13 @@ Two kinds of BLOSUM matrices commonly used:
 - **BLOSUM62**: Derived from alignments of sequences with at least 62% identity. It is widely used for ==**general-purpose**== protein sequence alignment.
 - **BLOSUM80**: Derived from alignments of sequences with at least 80% identity. It is more suitable for aligning ==**closely related sequences**==.
 
-The higher BLOSUM number is, the more closely related the sequences are. 
+The higher BLOSUM number is, the more closely related the sequences are.
 
 For example, BLOSUM80 is used for aligning sequences that are more similar, while BLOSUM62 is used for aligning sequences that are more divergent.
 
 ### PAM Matrices {#pam-matrices}
 
-PAM matrices are derived from observed substitutions in closely related protein sequences. The scores are also log-odds scores, which are calculated based on the observed frequencies of amino acid substitutions in a set of aligned sequences. 
+PAM matrices are derived from observed substitutions in closely related protein sequences. The scores are also log-odds scores, which are calculated based on the observed frequencies of amino acid substitutions in a set of aligned sequences.
 
 The most commonly used PAM matrices are PAM1 and PAM250.
 
@@ -260,6 +260,7 @@ Comparing a query of length $l$ against a database length $L$ using full dynamic
 One common strategy is to replace one difficult approximate-matching problem with many fast short-string searches. The main steps are:
 
 ::: steps
+
 1. **Seed Generation**: Identify short, exact matches (seeds) between the query and database sequences. These seeds are typically k-mers (subsequences of length k) that are shared between the query and database sequences.
 2. **Seed Extension**: Extend the seeds in both directions to find longer alignments.
 3. **Scoring and Filtering**: Score the extended alignments using a scoring system (e.g., substitution matrix and gap penalties) and filter out low-scoring alignments.
@@ -279,14 +280,14 @@ $$
 A k-mer is a substring of length $k$, and short words are used as **seeds* for finding potential alignments. There are some advantages as well as trade-offs in using k-mers:
 
 ::: flex center center
+
 - Advantages:
   - Exact matching can be much faster than dynamic programming;
   - Only promising regions need expensive alignment calculations.
 
-
-+ Trade-offs:
-  + Shorter $k$ → more sensitive but many random matches;
-  + Longer $k$ → more specific but can miss true matches.
+- Trade-offs:
+  - Shorter $k$ → more sensitive but many random matches;
+  - Longer $k$ → more specific but can miss true matches.
 :::
 
 ### Hash Tables {#hash-tables}
@@ -302,12 +303,14 @@ With a suitably sized hash table and few collisions, average lookup can be appro
 DNA alphabet has only 4 letters, so we can encode each letter as a 2-bit number:
 
 ::: table align="center" copy="all"
+
 | **Letter** | **Encoding** |
 |:----------:|:------------:|
 | A          | $(00)_2$     |
 | C          | $(01)_2$     |
 | G          | $(10)_2$     |
 | T          | $(11)_2$     |
+
 :::
 
 As a result, you only need to do an invert operation to find the paired k-mer. For example, the paired k-mer of `ACGT` is `TGCA`, which can be computed as follows:
@@ -376,6 +379,7 @@ BLAST is a ==**heuristic local sequence-search method**==. It does not run Smith
 The main BLAST workflow is:
 
 ::: steps
+
 1. **Low-complexity Filtering**: Mask regions that would otherwise produce many uninformative matches.
 2. **Word Generation**: Divide the query into short $k$-letter words and generate possible neighbourhood words.
 3. **Word Scoring**: Score the candidate words with a substitution matrix and retain those above a threshold.
@@ -394,7 +398,7 @@ A ==**High-Scoring Segment Pair (HSP)**== is a local region of strong similarity
 
 ## BLAST E-value {#blast-e-value}
 
-The E-value is the ==**expected number of random database matches with a score at least as good as the observed score**==. It is not a probability and can therefore be greater than 1. 
+The E-value is the ==**expected number of random database matches with a score at least as good as the observed score**==. It is not a probability and can therefore be greater than 1.
 
 A common form of the equation is:
 

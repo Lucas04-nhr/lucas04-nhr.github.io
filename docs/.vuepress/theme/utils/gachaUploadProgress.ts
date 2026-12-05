@@ -8,9 +8,11 @@ export function createUploadProgress(total: number, report: (percentage: number)
   let finished = false;
   report(0);
   const timer = setInterval(() => {
-    const estimatedBatch = Math.min(.9, (Date.now() - startedAt) / averageDuration);
+    const estimatedBatch = Math.min(0.9, (Date.now() - startedAt) / averageDuration);
     const target = finished ? 100 : Math.min(99, Math.floor((committed + estimatedBatch) / total * 100));
-    if (percentage < target) report(++percentage);
+    if (percentage < target) {
+      report(++percentage);
+    }
   }, 40);
   return {
     committed() {
@@ -22,9 +24,11 @@ export function createUploadProgress(total: number, report: (percentage: number)
     async finish(signal: AbortSignal) {
       finished = true;
       // Let a fast upload catch up smoothly without jumping straight to 100%.
+      // `percentage` is advanced by the interval timer while this loop waits.
+      // eslint-disable-next-line no-unmodified-loop-condition
       while (percentage < 100) {
         signal.throwIfAborted();
-        await new Promise<void>((resolve) => setTimeout(resolve, 40));
+        await new Promise<void>(resolve => setTimeout(resolve, 40));
       }
       signal.throwIfAborted();
     },

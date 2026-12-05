@@ -10,11 +10,11 @@
  */
 
 import { viteBundler } from "@vuepress/bundler-vite";
+import { googleAnalyticsPlugin } from "@vuepress/plugin-google-analytics";
 import { defineUserConfig } from "vuepress";
 import { plumeTheme } from "vuepress-theme-plume";
-import { googleAnalyticsPlugin } from "@vuepress/plugin-google-analytics";
 import { getDirname, path } from "vuepress/utils";
-const isProd = process.env.NODE_ENV === "production";
+
 const __dirname = getDirname(import.meta.url);
 
 export default defineUserConfig({
@@ -35,8 +35,8 @@ export default defineUserConfig({
       name: "preview-watermark-frontmatter",
       extendsPage(page) {
         if (
-          page.frontmatter.preview === true &&
-          page.frontmatter.watermark === undefined
+          page.frontmatter.preview === true
+          && page.frontmatter.watermark === undefined
         ) {
           page.frontmatter.watermark = {
             fullPage: true,
@@ -174,15 +174,15 @@ export default defineUserConfig({
      * @see https://theme-plume.vuejs.press/config/plugins/search/#algolia-docsearch
      */
     search: {
-      provider: 'algolia',
-      appId: '74YMW3SD6Z',
-      apiKey: '8452a5a75f5166abe464b8fe85d3b3cc',
-      indices: ['Blog Website'],
-      placeholder: 'Search the blog or ask AI',
+      provider: "algolia",
+      appId: "74YMW3SD6Z",
+      apiKey: "8452a5a75f5166abe464b8fe85d3b3cc",
+      indices: ["Blog Website"],
+      placeholder: "Search the blog or ask AI",
       // DocSearch v5 Ask AI, using the Agent Studio agent of AlgoliaAiAssistant.vue.
       // The plugin passes it through to @docsearch/js, but its option type omits
       // `askAi`, so it is spread in to avoid the excess-property check.
-      ...{ askAi: { agentId: '782ad8a9-dafa-4e57-90ef-3fc5e42ac9fd' } },
+      ...{ askAi: { agentId: "782ad8a9-dafa-4e57-90ef-3fc5e42ac9fd" } },
     },
 
     /**
@@ -302,6 +302,6 @@ export default defineUserConfig({
       // 配置 feed 订阅
       perCollection: true, // 为每个集合生成独立的 feed
       formats: ["rss", "atom", "json"], // 生成的 feed 格式
-    }
+    },
   }),
 });

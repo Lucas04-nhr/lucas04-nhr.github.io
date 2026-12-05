@@ -1,7 +1,3 @@
-<template>
-  <span v-html="processedText"></span>
-</template>
-
 <script lang="ts">
 // 盘古之白自动插入空格实现
 export function panguSpacing(text: string): string {
@@ -9,11 +5,11 @@ export function panguSpacing(text: string): string {
   return (
     text
       // 中文与英文、数字之间
-      .replace(/([\u4e00-\u9fa5])([A-Za-z0-9])/g, "$1 $2")
-      .replace(/([A-Za-z0-9])([\u4e00-\u9fa5])/g, "$1 $2")
+      .replace(/([\u4e00-\u9fa5])([A-Z0-9])/gi, "$1 $2")
+      .replace(/([A-Z0-9])([\u4e00-\u9fa5])/gi, "$1 $2")
       // 中文与符号之间
-      .replace(/([\u4e00-\u9fa5])([\!\?\,\.\;\:\)\]])/g, "$1 $2")
-      .replace(/([\!\?\,\.\;\:\(\[])([\u4e00-\u9fa5])/g, "$1 $2")
+      .replace(/([\u4e00-\u9fa5])([!?,.;:)\]])/g, "$1 $2")
+      .replace(/([!?,.;:([])([\u4e00-\u9fa5])/g, "$1 $2")
   );
 }
 
@@ -31,7 +27,7 @@ export function applyPanguSpacingToDOM(selector: string = ".vp-doc"): void {
   const walker = document.createTreeWalker(
     contentElement,
     NodeFilter.SHOW_TEXT,
-    null
+    null,
   );
 
   const nodesToReplace: Text[] = [];
@@ -69,3 +65,7 @@ export default {
   },
 };
 </script>
+
+<template>
+  <span v-html="processedText" />
+</template>

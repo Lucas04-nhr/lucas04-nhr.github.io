@@ -13,6 +13,7 @@ series: graduation-thesis
 ## 具体流程 {#workflow}
 
 ::: steps
+
 1. 数据准备与质量控制
     - 收集并整理 SNP 变异数据，确保数据完整性和准确性。
     - 使用 `bcftools stats` 统计 VCF 文件的质量信息，过滤低质量变异（如 QUAL>30, DP>10）。
@@ -156,6 +157,7 @@ graph TD
 ### 步骤 {#detailed-steps}
 
 ::: steps
+
 1. 数据准备与质量控制
     - 收集并整理完整基因组序列数据（FASTA 格式）。
     - 使用 `FastQC` 和 `fastp` 进行质量控制和过滤。
@@ -219,6 +221,7 @@ flowchart LR
 
 ::: code-tabs
 @tab quality_control.sh
+
 ```bash
 # 1.1 FastQC：对原始 reads 做质控报告（以双端测序为例）
 fastqc -t 8 \
@@ -237,6 +240,7 @@ fastp \
 ```
 
 @tab gene_annotation.sh
+
 ```bash
 # 2.1 Prokka 对单个完整基因组做注释
 prokka genome.fna \
@@ -255,6 +259,7 @@ done
 ```
 
 @tab core_genome_analysis.sh
+
 ```bash
 # 3.1 Roary：核心基因组分析
 # 假设所有 Prokka 的 gff 文件在一个目录下，例如 gff/
@@ -270,6 +275,7 @@ roary \
 ```
 
 @tab multi_sequence_alignment.sh
+
 ```bash
 # 4.1 MAFFT：对核心基因进行多序列比对
 mafft --auto \
@@ -283,6 +289,7 @@ clustalo -i core_genes.fa \
 ```
 
 @tab phylogenetic_tree_construction.sh
+
 ```bash
 # 5.1 IQ-TREE：构建最大似然法系统发育树
 iqtree2 -s core_genes_aligned.fa \
@@ -299,6 +306,7 @@ raxml-ng --all \
 ```
 
 @tab molecular_clock_analysis.sh
+
 ```bash
 # 6.1 BEAST2：分子钟与时间标定
 # 使用 BEAUti 创建 XML 配置文件，然后运行 BEAST
@@ -317,6 +325,7 @@ lsd2 \
 ```
 
 @tab tree_visualization.R
+
 ```R
 # 7.1 使用 ggtree 可视化系统发育树
 # 安装（只需一次）
@@ -339,6 +348,7 @@ ggsave("phylo_tree_ggtree.pdf", p, width = 6, height = 6)
 ```
 
 @tab tree_visualization_gffread.sh
+
 ```bash
 # Using gffread to extract CDS sequences from a genome
 # 提取一个基因组所有 CDS 序列
@@ -348,4 +358,5 @@ gffread genome.gff \
 
 # 如果只想要核心基因，可以先用脚本过滤 gff，让其中只保留核心基因条目，再执行 gffread。
 ```
+
 :::

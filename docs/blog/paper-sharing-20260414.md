@@ -12,7 +12,7 @@ tags:
 series: paper-sharing
 ---
 
-<LinkCard 
+<LinkCard
   icon="mdi:file-document-box-search-outline"
   title="Original Paper"
   href="https://www.science.org/doi/10.1126/science.adp1853" >
@@ -22,7 +22,7 @@ series: paper-sharing
 
 原文来自“生物酶催化与设计” 于 `2026 年 2 月 20 日 17:11` 发表的微信公众号文章，版权归原作者所有，如有侵权请联系删除。
 
-<LinkCard 
+<LinkCard
   icon="mdi:wechat"
   title="Science 报道：细菌进化与氧适应的地质时间尺度"
   href="https://mp.weixin.qq.com/s/BSTOtnqgZP3aaILB5tHH9Q" >

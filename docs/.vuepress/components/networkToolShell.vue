@@ -1,42 +1,3 @@
-<template>
-  <section class="network-tool" :class="`is-${kind}`">
-    <header class="network-tool-panel">
-      <p class="network-tool-eyebrow">{{ eyebrow }}</p>
-      <h2 class="network-tool-title">
-        <VPIcon :key="icon" :name="icon" color="var(--tool-accent)" size="28" aria-hidden="true" />
-        <span>{{ title }}</span>
-      </h2>
-      <div class="network-tool-action-row">
-        <div class="network-tool-progress" aria-hidden="true">
-          <span
-            v-if="running"
-            :key="`run-${progressKey}`"
-            class="is-running"
-            :style="progressStyle"
-          />
-          <span v-else :class="{ 'is-full': kind !== 'idle' }" />
-        </div>
-        <button
-          type="button"
-          class="network-tool-button"
-          :disabled="running && !stoppable"
-          @click="emit('run')"
-        >
-          {{ running ? (stoppable ? "Stop" : "Checking...") : buttonText }}
-        </button>
-      </div>
-      <p class="network-tool-summary">{{ summary }}</p>
-    </header>
-
-    <div v-if="error" class="network-tool-error">
-      <strong>The test could not finish.</strong>
-      <span>{{ error }}</span>
-    </div>
-
-    <slot />
-  </section>
-</template>
-
 <script setup lang="ts">
 import { computed, onMounted, ref, watch } from "vue";
 import { VPIcon } from "vuepress-theme-plume/client";
@@ -97,14 +58,61 @@ const startProgress = () => {
 };
 
 watch(running, (isRunning) => {
-  if (isRunning) startProgress();
+  if (isRunning) {
+    startProgress();
+  }
 });
 
 // A tool may already be running when it mounts, which the watcher never sees.
 onMounted(() => {
-  if (running.value) startProgress();
+  if (running.value) {
+    startProgress();
+  }
 });
 </script>
+
+<template>
+  <section class="network-tool" :class="`is-${kind}`">
+    <header class="network-tool-panel">
+      <p class="network-tool-eyebrow">
+        {{ eyebrow }}
+      </p>
+      <h2 class="network-tool-title">
+        <VPIcon :key="icon" :name="icon" color="var(--tool-accent)" size="28" aria-hidden="true" />
+        <span>{{ title }}</span>
+      </h2>
+      <div class="network-tool-action-row">
+        <div class="network-tool-progress" aria-hidden="true">
+          <span
+            v-if="running"
+            :key="`run-${progressKey}`"
+            class="is-running"
+            :style="progressStyle"
+          />
+          <span v-else :class="{ 'is-full': kind !== 'idle' }" />
+        </div>
+        <button
+          type="button"
+          class="network-tool-button"
+          :disabled="running && !stoppable"
+          @click="emit('run')"
+        >
+          {{ running ? (stoppable ? "Stop" : "Checking...") : buttonText }}
+        </button>
+      </div>
+      <p class="network-tool-summary">
+        {{ summary }}
+      </p>
+    </header>
+
+    <div v-if="error" class="network-tool-error">
+      <strong>The test could not finish.</strong>
+      <span>{{ error }}</span>
+    </div>
+
+    <slot />
+  </section>
+</template>
 
 <style>
 .network-tool {

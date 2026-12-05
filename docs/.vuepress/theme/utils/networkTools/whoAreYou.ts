@@ -1,6 +1,5 @@
-import { TRACE_URL, ME_URL, WHOAMI_URL, countryName } from "./shared";
+import { countryName, ME_URL, TRACE_URL, WHOAMI_URL } from "./shared";
 import {
-  SYS_FONT_LIST,
   browser,
   device,
   discreteGpu,
@@ -13,6 +12,7 @@ import {
   offTxt,
   physicalScreen,
   rfpClock,
+  SYS_FONT_LIST,
   sysLangs,
 } from "./vendor/who-are-you/infer.mjs";
 import { TZ_CC } from "./vendor/who-are-you/tz.mjs";
@@ -81,11 +81,52 @@ const NA = "this browser doesn't say";
 const NONE = "none";
 const FAILED = "couldn't read";
 const FONTS = [
-  "Segoe UI", "Calibri", "Cambria", "Consolas", "Microsoft YaHei", "SimSun", "Microsoft JhengHei", "Yu Gothic", "Meiryo", "MS Gothic",
-  "Malgun Gothic", "Leelawadee UI", "Nirmala UI", "Helvetica Neue", "PingFang SC", "PingFang TC", "Hiragino Sans", "Apple SD Gothic Neo", "Menlo",
-  "Avenir", "Songti SC", "Ubuntu", "DejaVu Sans", "Liberation Sans", "Noto Sans CJK SC", "WenQuanYi Micro Hei", "Cantarell", "Roboto", "Noto Color Emoji",
-  "Aptos", "Myriad Pro", "Minion Pro", "Source Han Sans", "Adobe Clean", "JetBrains Mono", "Fira Code", "Cascadia Code", "Source Code Pro", "Hack", "Inconsolata",
-  "Comic Sans MS", "Arial", "Times New Roman", "Courier New", "Verdana", "Georgia",
+  "Segoe UI",
+  "Calibri",
+  "Cambria",
+  "Consolas",
+  "Microsoft YaHei",
+  "SimSun",
+  "Microsoft JhengHei",
+  "Yu Gothic",
+  "Meiryo",
+  "MS Gothic",
+  "Malgun Gothic",
+  "Leelawadee UI",
+  "Nirmala UI",
+  "Helvetica Neue",
+  "PingFang SC",
+  "PingFang TC",
+  "Hiragino Sans",
+  "Apple SD Gothic Neo",
+  "Menlo",
+  "Avenir",
+  "Songti SC",
+  "Ubuntu",
+  "DejaVu Sans",
+  "Liberation Sans",
+  "Noto Sans CJK SC",
+  "WenQuanYi Micro Hei",
+  "Cantarell",
+  "Roboto",
+  "Noto Color Emoji",
+  "Aptos",
+  "Myriad Pro",
+  "Minion Pro",
+  "Source Han Sans",
+  "Adobe Clean",
+  "JetBrains Mono",
+  "Fira Code",
+  "Cascadia Code",
+  "Source Code Pro",
+  "Hack",
+  "Inconsolata",
+  "Comic Sans MS",
+  "Arial",
+  "Times New Roman",
+  "Courier New",
+  "Verdana",
+  "Georgia",
 ];
 
 export const SNIFFER_GROUPS: [string, string, [string, string, string, boolean?][]][] = [
@@ -184,36 +225,36 @@ export const SNIFFER_GROUPS: [string, string, [string, string, string, boolean?]
   ]],
 ];
 
-const within = <T,>(promise: Promise<T>, ms: number, fallback: T) =>
+const within = <T>(promise: Promise<T>, ms: number, fallback: T) =>
   Promise.race([
     promise.catch(() => fallback),
-    new Promise<T>((resolve) => window.setTimeout(() => resolve(fallback), ms)),
+    new Promise<T>(resolve => window.setTimeout(resolve, ms, fallback)),
   ]);
 
 const mq = (query: string) => matchMedia(query).matches;
 
 const getJson = (url: string, ms = 5000) =>
   fetch(url, { cache: "no-store", credentials: "omit", signal: AbortSignal.timeout(ms) }).then(
-    (response) => (response.ok ? response.json() : Promise.reject(new Error(String(response.status)))),
+    response => (response.ok ? response.json() : Promise.reject(new Error(String(response.status)))),
   );
 
 const getText = (url: string, ms = 5000) =>
   fetch(url, { cache: "no-store", credentials: "omit", signal: AbortSignal.timeout(ms) }).then(
-    (response) => (response.ok ? response.text() : Promise.reject(new Error(String(response.status)))),
+    response => (response.ok ? response.text() : Promise.reject(new Error(String(response.status)))),
   );
 
 const parseKeyValues = (text: string) =>
   Object.fromEntries(
     text
       .split("\n")
-      .map((line) => line.split("="))
-      .filter((pair) => pair.length === 2),
+      .map(line => line.split("="))
+      .filter(pair => pair.length === 2),
   ) as Record<string, string>;
 
 const sha256 = async (text: string) => {
   const digest = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(text));
   return [...new Uint8Array(digest)]
-    .map((byte) => byte.toString(16).padStart(2, "0"))
+    .map(byte => byte.toString(16).padStart(2, "0"))
     .join("");
 };
 
@@ -223,11 +264,15 @@ export const tzOffset = (timeZone: string): number | null => {
   try {
     const part = new Intl.DateTimeFormat("en-US", { timeZone, timeZoneName: "longOffset" })
       .formatToParts(new Date())
-      .find((item) => item.type === "timeZoneName")?.value ?? "";
-    const match = part.match(/GMT([+-−])(\d{2}):?(\d{2})?/);
-    if (!match) return 0;
+      .find(item => item.type === "timeZoneName")
+      ?.value ?? "";
+    const match = part.match(/GMT([+\-−])(\d{2}):?(\d{2})?/);
+    if (!match) {
+      return 0;
+    }
     return (match[1] === "+" ? 1 : -1) * (Number(match[2]) * 60 + Number(match[3] ?? 0));
-  } catch {
+  }
+  catch {
     return null;
   }
 };
@@ -242,8 +287,9 @@ const readServer = async (R: Readings, emit: Emit) => {
     sentAt = Date.now();
     answer = await getJson(WHOAMI_URL, 8000);
     receivedAt = Date.now();
-  } catch {
-    ids.forEach((id) => emit(id, FAILED));
+  }
+  catch {
+    ids.forEach(id => emit(id, FAILED));
     R.server = null;
     return;
   }
@@ -289,7 +335,7 @@ const readLocale = (R: Readings, emit: Emit) => {
   const langs = navigator.languages?.length
     ? [...navigator.languages]
     : [navigator.language].filter(Boolean);
-  const options = Intl.DateTimeFormat().resolvedOptions();
+  const options = new Intl.DateTimeFormat().resolvedOptions();
 
   R.langs = langs;
   R.tz = options.timeZone;
@@ -312,7 +358,8 @@ const readLocale = (R: Readings, emit: Emit) => {
     emit("week", week
       ? `on ${new Intl.DateTimeFormat("en", { weekday: "long" }).format(new Date(2024, 0, week.firstDay))}`
       : NA);
-  } catch {
+  }
+  catch {
     emit("week", NA);
   }
 
@@ -321,14 +368,18 @@ const readLocale = (R: Readings, emit: Emit) => {
 
 const readKeyboard = async (R: Readings, emit: Emit) => {
   const keyboard = (navigator as any).keyboard;
-  if (!keyboard?.getLayoutMap) return emit("kbd", NA);
+  if (!keyboard?.getLayoutMap) {
+    return emit("kbd", NA);
+  }
 
   R.kbd = kbdLayout(await within(keyboard.getLayoutMap(), 1500, null));
   emit("kbd", R.kbd ?? NA);
 };
 
 const readVoices = async (R: Readings, emit: Emit) => {
-  if (!window.speechSynthesis) return emit("voices", NA);
+  if (!window.speechSynthesis) {
+    return emit("voices", NA);
+  }
 
   let voices = speechSynthesis.getVoices();
   if (!voices.length) {
@@ -340,10 +391,12 @@ const readVoices = async (R: Readings, emit: Emit) => {
       [],
     );
   }
-  if (!voices.length) return emit("voices", NONE);
+  if (!voices.length) {
+    return emit("voices", NONE);
+  }
 
-  R.voices = voices.filter((voice) => voice.localService).map((voice) => voice.lang ?? "");
-  const langs = [...new Set(voices.map((voice) => (voice.lang ?? "").split(/[-_]/)[0]).filter(Boolean))];
+  R.voices = voices.filter(voice => voice.localService).map(voice => voice.lang ?? "");
+  const langs = [...new Set(voices.map(voice => (voice.lang ?? "").split(/[-_]/)[0]).filter(Boolean))];
   emit("voices", `${voices.length}: ${langs.slice(0, 6).join(", ")}${langs.length > 6 ? "…" : ""}`);
 };
 
@@ -368,16 +421,26 @@ const readArch = (
     return { name: ARCH_NAMES[`${hinted}:${hints.bitness ?? ""}`] ?? hinted, from: "client hints" };
   }
 
-  if (os === "iOS" || os === "iPadOS") return { name: "arm64", from: "iOS" };
+  if (os === "iOS" || os === "iPadOS") {
+    return { name: "arm64", from: "iOS" };
+  }
   if (os === "macOS") {
     return /\bApple M\d/.test(gpuRaw ?? "") ? { name: "arm64", from: "GPU name" } : null;
   }
 
   const text = `${nav.userAgent ?? ""} ${nav.platform ?? ""}`;
-  if (/\barmv8l\b|\barmv7/i.test(text)) return { name: "arm", from: "user agent" };
-  if (/\b(aarch64|arm64|armv8)\b/i.test(text)) return { name: "arm64", from: "user agent" };
-  if (/\b(x86_64|x64|amd64|Win64|WOW64)\b/i.test(text)) return { name: "amd64", from: "user agent" };
-  if (/\bi[3-6]86\b/i.test(text)) return { name: "x86", from: "user agent" };
+  if (/\barmv8l\b|\barmv7/i.test(text)) {
+    return { name: "arm", from: "user agent" };
+  }
+  if (/\b(?:aarch64|arm64|armv8)\b/i.test(text)) {
+    return { name: "arm64", from: "user agent" };
+  }
+  if (/\b(?:x86_64|x64|amd64|Win64|WOW64)\b/i.test(text)) {
+    return { name: "amd64", from: "user agent" };
+  }
+  if (/\bi[3-6]86\b/i.test(text)) {
+    return { name: "x86", from: "user agent" };
+  }
   return null;
 };
 
@@ -407,7 +470,8 @@ const readHardware = async (R: Readings, emit: Emit) => {
       ? `${hints.architecture} · ${hints.bitness ?? "?"}-bit`
       : `from ${R.arch.from}`;
     emit("arch", [R.arch.name, detail, R.dev?.model].filter(Boolean).join(" · "));
-  } else {
+  }
+  else {
     emit("arch", nav.platform ? `${NA} (platform says ${nav.platform})` : NA);
   }
 
@@ -415,7 +479,8 @@ const readHardware = async (R: Readings, emit: Emit) => {
   if (screen.width) {
     const [width, height] = physicalScreen(screen.width, screen.height, ratio);
     emit("screen", `${width}×${height} · ${Math.round(ratio * 100) / 100}× · ${screen.colorDepth}-bit color`);
-  } else {
+  }
+  else {
     emit("screen", NA);
   }
 
@@ -435,7 +500,7 @@ const readGpu = (R: Readings, emit: Emit): string | null => {
 
   if (!gl) {
     R.gpuRaw = null;
-    ["gpu", "webgl", "glx"].forEach((id) => emit(id, NA));
+    ["gpu", "webgl", "glx"].forEach(id => emit(id, NA));
     return null;
   }
 
@@ -451,29 +516,37 @@ const readGpu = (R: Readings, emit: Emit): string | null => {
     const highPower = document.createElement("canvas").getContext("webgl", { powerPreference: "high-performance" });
     const highDebug = highPower?.getExtension("WEBGL_debug_renderer_info");
     R.gpuHi = highDebug ? gpuName(highPower?.getParameter(highDebug.UNMASKED_RENDERER_WEBGL)) : null;
-  } catch {
+  }
+  catch {
     R.gpuHi = null;
   }
 
   const discrete = discreteGpu(R.gpu, R.gpuHi, null);
   let label = R.gpu ?? renderer ?? NONE;
-  if (software) label = `${renderer} · software-rendered`;
-  else if (renderer === "Mozilla") label = "Mozilla · hidden by Firefox's resistFingerprinting";
-  else if (discrete) label = `${label} · discrete ${discrete}`;
+  if (software) {
+    label = `${renderer} · software-rendered`;
+  }
+  else if (renderer === "Mozilla") {
+    label = "Mozilla · hidden by Firefox's resistFingerprinting";
+  }
+  else if (discrete) {
+    label = `${label} · discrete ${discrete}`;
+  }
   emit("gpu", label);
 
   const hasWebgl2 = Boolean(document.createElement("canvas").getContext("webgl2"));
   const extensions = gl.getSupportedExtensions() ?? [];
   emit("glx", `${hasWebgl2 ? "WebGL 2" : "WebGL 1"} · max texture ${gl.getParameter(gl.MAX_TEXTURE_SIZE)} · ${extensions.length} extensions`);
 
-  const parameters = ["MAX_TEXTURE_SIZE", "MAX_RENDERBUFFER_SIZE", "MAX_VIEWPORT_DIMS", "MAX_VERTEX_ATTRIBS", "MAX_VERTEX_UNIFORM_VECTORS", "MAX_FRAGMENT_UNIFORM_VECTORS",
-    "MAX_VARYING_VECTORS", "MAX_COMBINED_TEXTURE_IMAGE_UNITS", "ALIASED_LINE_WIDTH_RANGE", "ALIASED_POINT_SIZE_RANGE", "SHADING_LANGUAGE_VERSION", "VERSION"] as const;
-  return [vendor, renderer, ...parameters.map((name) => String(gl.getParameter(gl[name]))), extensions.join(",")].join("|");
+  const parameters = ["MAX_TEXTURE_SIZE", "MAX_RENDERBUFFER_SIZE", "MAX_VIEWPORT_DIMS", "MAX_VERTEX_ATTRIBS", "MAX_VERTEX_UNIFORM_VECTORS", "MAX_FRAGMENT_UNIFORM_VECTORS", "MAX_VARYING_VECTORS", "MAX_COMBINED_TEXTURE_IMAGE_UNITS", "ALIASED_LINE_WIDTH_RANGE", "ALIASED_POINT_SIZE_RANGE", "SHADING_LANGUAGE_VERSION", "VERSION"] as const;
+  return [vendor, renderer, ...parameters.map(name => String(gl.getParameter(gl[name]))), extensions.join(",")].join("|");
 };
 
 const readAudioHardware = async (emit: Emit) => {
   const Context = window.AudioContext ?? (window as any).webkitAudioContext;
-  if (!Context) return emit("audiohw", NA);
+  if (!Context) {
+    return emit("audiohw", NA);
+  }
 
   const context = new Context();
   emit("audiohw", `${Number((context.sampleRate / 1000).toFixed(1))} kHz · ${context.destination.maxChannelCount} channels`);
@@ -481,7 +554,9 @@ const readAudioHardware = async (emit: Emit) => {
 };
 
 const readYesNo = async (id: string, check: Promise<boolean> | undefined, emit: Emit) => {
-  if (!check) return emit(id, NA);
+  if (!check) {
+    return emit(id, NA);
+  }
   const answer = await within<boolean | null>(check, 1500, null);
   emit(id, answer === null ? NA : answer ? "yes" : "no");
 };
@@ -489,23 +564,38 @@ const readYesNo = async (id: string, check: Promise<boolean> | undefined, emit: 
 const readEngine = (emit: Emit) => {
   let message = "";
   try {
+    // Read a property of null on purpose: the error message identifies the engine.
+    // eslint-disable-next-line ts/no-unused-expressions
     (JSON.parse("null") as any).x;
-  } catch (err) {
+  }
+  catch (err) {
     message = String((err as Error).message);
   }
 
-  if (/Cannot read prop/.test(message)) emit("engine", "V8 · Chromium");
-  else if (/is null|has no properties/.test(message)) emit("engine", "SpiderMonkey · Firefox");
-  else if (/not an object/.test(message)) emit("engine", "JavaScriptCore · WebKit");
-  else emit("engine", "unknown");
+  if (/Cannot read prop/.test(message)) {
+    emit("engine", "V8 · Chromium");
+  }
+  else if (/is null|has no properties/.test(message)) {
+    emit("engine", "SpiderMonkey · Firefox");
+  }
+  else if (/not an object/.test(message)) {
+    emit("engine", "JavaScriptCore · WebKit");
+  }
+  else {
+    emit("engine", "unknown");
+  }
 };
 
 const readBattery = async (emit: Emit) => {
   const getBattery = (navigator as any).getBattery;
-  if (!getBattery) return emit("battery", NA);
+  if (!getBattery) {
+    return emit("battery", NA);
+  }
 
   const battery = await within<any>(getBattery.call(navigator), 1500, null);
-  if (!battery) return emit("battery", NA);
+  if (!battery) {
+    return emit("battery", NA);
+  }
   if (battery.level === 1 && battery.charging && battery.chargingTime === 0) {
     return emit("battery", "none, on mains power (a desktop?)");
   }
@@ -513,20 +603,28 @@ const readBattery = async (emit: Emit) => {
 };
 
 const readMedia = async (emit: Emit) => {
-  if (!navigator.mediaDevices?.enumerateDevices) return emit("media", NA);
+  if (!navigator.mediaDevices?.enumerateDevices) {
+    return emit("media", NA);
+  }
 
   const devices = await within<MediaDeviceInfo[] | null>(navigator.mediaDevices.enumerateDevices(), 1500, null);
-  if (!devices) return emit("media", NA);
+  if (!devices) {
+    return emit("media", NA);
+  }
 
-  const count = (kind: MediaDeviceKind) => devices.filter((item) => item.kind === kind).length;
+  const count = (kind: MediaDeviceKind) => devices.filter(item => item.kind === kind).length;
   emit("media", `${count("videoinput")} camera · ${count("audioinput")} mic · ${count("audiooutput")} speaker`);
 };
 
 const readStorage = async (emit: Emit) => {
-  if (!navigator.storage?.estimate) return emit("storage", NA);
+  if (!navigator.storage?.estimate) {
+    return emit("storage", NA);
+  }
 
   const estimate = await within<StorageEstimate | null>(navigator.storage.estimate(), 1500, null);
-  if (!estimate?.quota) return emit("storage", NA);
+  if (!estimate?.quota) {
+    return emit("storage", NA);
+  }
   emit("storage", `${estimate.quota >= 1e9 ? `${Math.round(estimate.quota / 1e9)} GB` : `${Math.round(estimate.quota / 1e6)} MB`} for this site`);
 };
 
@@ -539,7 +637,7 @@ const readPreferences = (R: Readings, emit: Emit) => {
     ["(prefers-reduced-transparency: reduce)", "Reduced transparency"],
     ["(inverted-colors: inverted)", "Inverted colors"],
   ].filter(([query]) => mq(query)).map(([, label]) => label);
-  const displayMode = ["fullscreen", "standalone", "minimal-ui"].find((mode) => mq(`(display-mode: ${mode})`));
+  const displayMode = ["fullscreen", "standalone", "minimal-ui"].find(mode => mq(`(display-mode: ${mode})`));
   const gamut = mq("(color-gamut: rec2020)") ? "Rec.2020" : mq("(color-gamut: p3)") ? "Display P3" : mq("(color-gamut: srgb)") ? "sRGB" : "unknown";
 
   R.dark = mq("(prefers-color-scheme: dark)");
@@ -561,7 +659,7 @@ const readPreferences = (R: Readings, emit: Emit) => {
 };
 
 const readAdblock = async (R: Readings, bait: HTMLElement | null, emit: Emit) => {
-  await new Promise((resolve) => window.setTimeout(resolve, 120));
+  await new Promise(resolve => window.setTimeout(resolve, 120));
   const style = bait && getComputedStyle(bait);
   R.adblock = !bait || bait.offsetHeight === 0 || style?.display === "none" || style?.visibility === "hidden";
   emit("adblock", R.adblock ? "on: the bait was hidden" : "none detected");
@@ -594,7 +692,9 @@ const drawCanvas = () => {
   canvas.width = 280;
   canvas.height = 60;
   const context = canvas.getContext("2d");
-  if (!context) return null;
+  if (!context) {
+    return null;
+  }
 
   const gradient = context.createLinearGradient(0, 0, 280, 0);
   gradient.addColorStop(0, "#f60");
@@ -618,7 +718,9 @@ const drawCanvas = () => {
 
 const renderAudio = async () => {
   const Context = window.OfflineAudioContext ?? (window as any).webkitOfflineAudioContext;
-  if (!Context) return null;
+  if (!Context) {
+    return null;
+  }
 
   const context = new Context(1, 5000, 44100);
   const oscillator = context.createOscillator();
@@ -636,11 +738,15 @@ const renderAudio = async () => {
   oscillator.start(0);
 
   const buffer = await within<AudioBuffer | null>(context.startRendering(), 2000, null);
-  if (!buffer) return null;
+  if (!buffer) {
+    return null;
+  }
 
   const samples = buffer.getChannelData(0);
   let sum = 0;
-  for (let index = 4500; index < 5000; index += 1) sum += Math.abs(samples[index]);
+  for (let index = 4500; index < 5000; index += 1) {
+    sum += Math.abs(samples[index]);
+  }
   return sum.toString();
 };
 
@@ -654,7 +760,9 @@ const readFingerprints = async (R: Readings, webglInfo: string | null, emit: Emi
   const fontHash = await sha256((R.fonts ?? []).join(","));
 
   emit("canvas", canvasHash ? shortHash(canvasHash) : NA);
-  if (webglHash) emit("webgl", shortHash(webglHash));
+  if (webglHash) {
+    emit("webgl", shortHash(webglHash));
+  }
   emit("audio", audioHash ? shortHash(audioHash) : NA);
   emit("fontfp", shortHash(fontHash));
 
@@ -670,16 +778,26 @@ const readFingerprints = async (R: Readings, webglInfo: string | null, emit: Emi
     R.noise = context.getImageData(0, 0, 16, 16).data.some(
       (value, index) => value !== [100, 150, 200, 255][index % 4],
     );
-  } catch {
+  }
+  catch {
     R.noise = false;
   }
 
   emit("rand", R.rand ? "on: the same drawing came out different" : "off: the same both times");
 
   R.fingerprint = shortHash(await sha256([
-    canvasHash, webglHash, audioHash, fontHash,
-    `${screen.width}x${screen.height}x${screen.colorDepth}`, devicePixelRatio, R.tz, (R.langs ?? []).join(),
-    navigator.hardwareConcurrency, (navigator as any).deviceMemory, navigator.platform, navigator.maxTouchPoints,
+    canvasHash,
+    webglHash,
+    audioHash,
+    fontHash,
+    `${screen.width}x${screen.height}x${screen.colorDepth}`,
+    devicePixelRatio,
+    R.tz,
+    (R.langs ?? []).join(),
+    navigator.hardwareConcurrency,
+    (navigator as any).deviceMemory,
+    navigator.platform,
+    navigator.maxTouchPoints,
   ].join("|")));
   emit("fpid", R.fingerprint);
 };
@@ -712,17 +830,23 @@ const readWebrtc = async (R: Readings, emit: Emit) => {
             const line = event.candidate.candidate ?? "";
             const reflexive = line.match(/ ([0-9a-f.:]+) \d+ typ srflx/i);
             const host = line.match(/ (\S+) \d+ typ host/i);
-            if (reflexive) publicAddresses.add(reflexive[1]);
-            if (host) localAddresses.add(host[1]);
+            if (reflexive) {
+              publicAddresses.add(reflexive[1]);
+            }
+            if (host) {
+              localAddresses.add(host[1]);
+            }
           };
           window.setTimeout(resolve, 3500);
         });
 
         await connection.setLocalDescription(await connection.createOffer());
         await finished;
-      } catch {
+      }
+      catch {
         // 单个 STUN 服务器失败不影响另一个。
-      } finally {
+      }
+      finally {
         connection?.close();
       }
     }),
@@ -734,18 +858,18 @@ const readWebrtc = async (R: Readings, emit: Emit) => {
   emit("webrtc", R.rtc.length ? R.rtc.join(", ") : "no public address");
 
   const local = [...localAddresses];
-  const visible = local.filter((address) => !/\.local$/i.test(address));
+  const visible = local.filter(address => !/\.local$/i.test(address));
   const hidden = local.length > visible.length ? "hidden (mDNS)" : "";
   emit("lan", [...visible, hidden].filter(Boolean).join(", ") || NONE);
 };
 
 const EXIT_SOURCES: [string, () => Promise<{ ip?: string; cc?: string | null; note?: string }>][] = [
-  ["ex_cn", () => getJson("https://myip.ipip.net/json").then((body) => ({
+  ["ex_cn", () => getJson("https://myip.ipip.net/json").then(body => ({
     ip: body.data.ip,
     cc: null,
     note: (body.data.location ?? []).filter(Boolean).join(" "),
   }))],
-  ["ex_intl", () => getJson("https://api.ip.sb/geoip").then((body) => ({
+  ["ex_intl", () => getJson("https://api.ip.sb/geoip").then(body => ({
     ip: body.ip,
     cc: body.country_code,
     note: body.isp ?? body.asn_organization ?? "",
@@ -786,7 +910,7 @@ const readExits = async (R: Readings, emit: Emit) => {
 const readStack = async (R: Readings, emit: Emit) => {
   const addressOf = (family: number) =>
     getJson(`https://ipv${family}-check-perf.radar.cloudflare.com/`)
-      .then((body) => (body.ip_address as string) ?? null)
+      .then(body => (body.ip_address as string) ?? null)
       .catch(() => null);
   const [v4, v6] = await Promise.all([addressOf(4), addressOf(6)]);
 
@@ -795,14 +919,28 @@ const readStack = async (R: Readings, emit: Emit) => {
 };
 
 const COUNTRY_ALIASES: Record<string, string> = {
-  "Hong Kong": "HK", Macao: "MO", Macau: "MO", Taiwan: "TW", "South Korea": "KR", Russia: "RU", Vietnam: "VN", Turkey: "TR", "Türkiye": "TR",
-  Czechia: "CZ", "The Netherlands": "NL", Netherlands: "NL", "United States": "US", "United Kingdom": "GB",
+  "Hong Kong": "HK",
+  "Macao": "MO",
+  "Macau": "MO",
+  "Taiwan": "TW",
+  "South Korea": "KR",
+  "Russia": "RU",
+  "Vietnam": "VN",
+  "Turkey": "TR",
+  "Türkiye": "TR",
+  "Czechia": "CZ",
+  "The Netherlands": "NL",
+  "Netherlands": "NL",
+  "United States": "US",
+  "United Kingdom": "GB",
 };
 
 let englishCountryCodes: Record<string, string> | null = null;
 
 const countryCodeOfName = (name: string) => {
-  if (COUNTRY_ALIASES[name]) return COUNTRY_ALIASES[name];
+  if (COUNTRY_ALIASES[name]) {
+    return COUNTRY_ALIASES[name];
+  }
 
   if (!englishCountryCodes) {
     englishCountryCodes = {};
@@ -813,10 +951,13 @@ const countryCodeOfName = (name: string) => {
         for (const second of letters) {
           const code = first + second;
           const label = names.of(code);
-          if (label && label !== code) englishCountryCodes[label] = code;
+          if (label && label !== code) {
+            englishCountryCodes[label] = code;
+          }
         }
       }
-    } catch {
+    }
+    catch {
       // 不支持 Intl.DisplayNames 时只保留别名表。
     }
   }
@@ -825,7 +966,7 @@ const countryCodeOfName = (name: string) => {
 
 const readDnsResolver = async (R: Readings, emit: Emit) => {
   const id = [...crypto.getRandomValues(new Uint8Array(16))]
-    .map((byte) => byte.toString(16).padStart(2, "0"))
+    .map(byte => byte.toString(16).padStart(2, "0"))
     .join("");
 
   try {
@@ -839,7 +980,8 @@ const readDnsResolver = async (R: Readings, emit: Emit) => {
     R.dnsOrg = parts.slice(1).join(" - ").trim();
     R.dnsEcs = answer.edns?.ip ?? null;
     emit("dns", [resolver.ip, R.dnsOrg || name, subnet].filter(Boolean).join(" · "));
-  } catch {
+  }
+  catch {
     R.dnsCC = null;
     emit("dns", FAILED);
   }
@@ -851,7 +993,8 @@ const readTrace = async (R: Readings, emit: Emit) => {
 
   if (trace.kex) {
     emit("kex", `${trace.kex}${/MLKEM|Kyber/i.test(trace.kex) ? " · post-quantum" : ""} · ECH ${trace.sni === "encrypted" ? "on" : "off"}`);
-  } else {
+  }
+  else {
     emit("kex", FAILED);
   }
   emit("warp", trace.warp ? `WARP ${trace.warp} · Gateway ${trace.gateway ?? "N/A"}` : FAILED);
@@ -859,28 +1002,36 @@ const readTrace = async (R: Readings, emit: Emit) => {
 
 const seenProtocols = () =>
   [...performance.getEntriesByType("navigation"), ...performance.getEntriesByType("resource")]
-    .map((entry) => (entry as PerformanceResourceTiming).nextHopProtocol)
+    .map(entry => (entry as PerformanceResourceTiming).nextHopProtocol)
     .filter(Boolean);
 
 const readHttp3 = async (R: Readings) => {
   R.http = [];
 
   for (let attempt = 0; attempt < 4 && !seenProtocols().includes("h3"); attempt += 1) {
-    await new Promise((resolve) => window.setTimeout(resolve, 700));
+    await new Promise(resolve => window.setTimeout(resolve, 700));
     const text = await getText(TRACE_URL).catch(() => "");
     const match = text.match(/^http=(.+)$/m);
-    if (match) R.http.push(match[1].trim());
-    if (match && /^http\/3$/i.test(match[1].trim())) break;
+    if (match) {
+      R.http.push(match[1].trim());
+    }
+    if (match && /^http\/3$/i.test(match[1].trim())) {
+      break;
+    }
   }
   R.http.push(...seenProtocols());
 };
 
 const readWebgpu = async (R: Readings, emit: Emit) => {
   const gpu = (navigator as any).gpu;
-  if (!gpu) return emit("webgpu", NA);
+  if (!gpu) {
+    return emit("webgpu", NA);
+  }
 
   const adapter = await within<any>(gpu.requestAdapter({ powerPreference: "high-performance" }), 2000, null);
-  if (!adapter) return emit("webgpu", NONE);
+  if (!adapter) {
+    return emit("webgpu", NONE);
+  }
 
   const info = adapter.info ?? {};
   R.webgpu = { vendor: info.vendor, architecture: info.architecture, description: info.description };
@@ -893,15 +1044,21 @@ const readRefreshRate = async (emit: Emit) => {
       const seen: number[] = [];
       const step = (stamp: number) => {
         seen.push(stamp);
-        if (seen.length < 40) requestAnimationFrame(step);
-        else resolve(seen);
+        if (seen.length < 40) {
+          requestAnimationFrame(step);
+        }
+        else {
+          resolve(seen);
+        }
       };
       requestAnimationFrame(step);
     }),
     2000,
     null,
   );
-  if (!stamps) return emit("hz", NA);
+  if (!stamps) {
+    return emit("hz", NA);
+  }
 
   const gaps = stamps.slice(1).map((stamp, index) => stamp - stamps[index]).sort((first, second) => first - second);
   const rate = 1000 / gaps[gaps.length >> 1];
@@ -916,26 +1073,29 @@ const readCodecs = (emit: Emit) => {
   const supported = (type: string) => {
     try {
       return window.MediaSource?.isTypeSupported ? MediaSource.isTypeSupported(type) : Boolean(video.canPlayType(type));
-    } catch {
+    }
+    catch {
       return false;
     }
   };
   const list = [
-    ["H.264", 'video/mp4; codecs="avc1.42E01E"'],
-    ["VP9", 'video/webm; codecs="vp9"'],
-    ["AV1", 'video/mp4; codecs="av01.0.05M.08"'],
-    ["HEVC", 'video/mp4; codecs="hvc1.1.6.L93.B0"'],
-    ["Dolby Vision", 'video/mp4; codecs="dvh1.05.06"'],
-    ["E-AC-3", 'audio/mp4; codecs="ec-3"'],
+    ["H.264", "video/mp4; codecs=\"avc1.42E01E\""],
+    ["VP9", "video/webm; codecs=\"vp9\""],
+    ["AV1", "video/mp4; codecs=\"av01.0.05M.08\""],
+    ["HEVC", "video/mp4; codecs=\"hvc1.1.6.L93.B0\""],
+    ["Dolby Vision", "video/mp4; codecs=\"dvh1.05.06\""],
+    ["E-AC-3", "audio/mp4; codecs=\"ec-3\""],
   ].filter(([, type]) => supported(type)).map(([name]) => name);
   emit("codecs", list.join(" · ") || NONE);
 };
 
 const readDrm = async (emit: Emit) => {
   // Firefox 会提示访客启用 DRM，这里不询问。
-  if (!navigator.requestMediaKeySystemAccess || /Firefox\//.test(navigator.userAgent)) return emit("drm", NA);
+  if (!navigator.requestMediaKeySystemAccess || /Firefox\//.test(navigator.userAgent)) {
+    return emit("drm", NA);
+  }
 
-  const config = [{ initDataTypes: ["cenc"], videoCapabilities: [{ contentType: 'video/mp4; codecs="avc1.42E01E"' }] }];
+  const config = [{ initDataTypes: ["cenc"], videoCapabilities: [{ contentType: "video/mp4; codecs=\"avc1.42E01E\"" }] }];
   const systems = [["Widevine", "com.widevine.alpha"], ["PlayReady", "com.microsoft.playready.recommendation"], ["FairPlay", "com.apple.fps"], ["ClearKey", "org.w3.clearkey"]];
   const answers = await Promise.all(
     systems.map(([name, key]) =>
@@ -946,7 +1106,9 @@ const readDrm = async (emit: Emit) => {
 };
 
 const readPermissions = async (emit: Emit) => {
-  if (!navigator.permissions) return emit("perms", NA);
+  if (!navigator.permissions) {
+    return emit("perms", NA);
+  }
 
   const names = [["geolocation", "location"], ["notifications", "notifications"], ["camera", "camera"], ["microphone", "mic"]];
   const states: Record<string, string> = { granted: "allowed", denied: "blocked", prompt: "ask" };
@@ -954,14 +1116,14 @@ const readPermissions = async (emit: Emit) => {
     names.map(([name, label]) =>
       navigator.permissions
         .query({ name: name as PermissionName })
-        .then((status) => `${label} ${states[status.state]}`, () => null),
+        .then(status => `${label} ${states[status.state]}`, () => null),
     ),
   );
   emit("perms", answers.filter(Boolean).join(" · ") || NA);
 };
 
 const readExtensions = async (emit: Emit) => {
-  await new Promise((resolve) => window.setTimeout(resolve, 1200));
+  await new Promise(resolve => window.setTimeout(resolve, 1200));
 
   const win = window as any;
   const root = document.documentElement;
@@ -969,7 +1131,8 @@ const readExtensions = async (emit: Emit) => {
   const has = (selector: string) => {
     try {
       return Boolean(document.querySelector(selector));
-    } catch {
+    }
+    catch {
       return false;
     }
   };
@@ -978,25 +1141,64 @@ const readExtensions = async (emit: Emit) => {
 
   if (wallet) {
     found.push(
-      wallet.isRabby ? "Rabby" : wallet.isCoinbaseWallet ? "Coinbase Wallet" : wallet.isBraveWallet ? "Brave Wallet"
-        : wallet.isOkxWallet || win.okxwallet ? "OKX Wallet" : wallet.isTrust ? "Trust Wallet" : wallet.isTokenPocket ? "TokenPocket"
-          : wallet.isMetaMask ? "MetaMask" : "Ethereum wallet",
+      wallet.isRabby
+        ? "Rabby"
+        : wallet.isCoinbaseWallet
+          ? "Coinbase Wallet"
+          : wallet.isBraveWallet
+            ? "Brave Wallet"
+            : wallet.isOkxWallet || win.okxwallet
+              ? "OKX Wallet"
+              : wallet.isTrust
+                ? "Trust Wallet"
+                : wallet.isTokenPocket
+                  ? "TokenPocket"
+                  : wallet.isMetaMask ? "MetaMask" : "Ethereum wallet",
     );
-  } else if (win.okxwallet) found.push("OKX Wallet");
+  }
+  else if (win.okxwallet) {
+    found.push("OKX Wallet");
+  }
 
-  if (win.phantom || win.solana?.isPhantom) found.push("Phantom");
-  if (win.tronLink || win.tronWeb) found.push("TronLink");
-  if (win.keplr) found.push("Keplr");
-  if (win.bitkeep) found.push("Bitget Wallet");
-  if (win.__REACT_DEVTOOLS_GLOBAL_HOOK__) found.push("React DevTools");
-  if (win.__VUE_DEVTOOLS_GLOBAL_HOOK__) found.push("Vue DevTools");
-  if (win.__REDUX_DEVTOOLS_EXTENSION__) found.push("Redux DevTools");
-  if (body.hasAttribute("data-gr-ext-installed") || body.hasAttribute("data-new-gr-c-s-check-loaded")) found.push("Grammarly");
-  if (root.hasAttribute("data-darkreader-mode") || root.hasAttribute("data-darkreader-scheme") || has('meta[name="darkreader"]')) found.push("Dark Reader");
-  if (has('[id*="immersive-translate"],[class*="immersive-translate"]') || root.hasAttribute("imt-state")) found.push("Immersive Translate");
-  if (has("#loom-companion-mv3")) found.push("Loom");
-  if (has('script[src*="kaspersky-labs"],link[href*="kaspersky-labs"]')) found.push("Kaspersky");
-  if (root.classList.contains("translated-ltr") || root.classList.contains("translated-rtl")) found.push("Google Translate");
+  if (win.phantom || win.solana?.isPhantom) {
+    found.push("Phantom");
+  }
+  if (win.tronLink || win.tronWeb) {
+    found.push("TronLink");
+  }
+  if (win.keplr) {
+    found.push("Keplr");
+  }
+  if (win.bitkeep) {
+    found.push("Bitget Wallet");
+  }
+  if (win.__REACT_DEVTOOLS_GLOBAL_HOOK__) {
+    found.push("React DevTools");
+  }
+  if (win.__VUE_DEVTOOLS_GLOBAL_HOOK__) {
+    found.push("Vue DevTools");
+  }
+  if (win.__REDUX_DEVTOOLS_EXTENSION__) {
+    found.push("Redux DevTools");
+  }
+  if (body.hasAttribute("data-gr-ext-installed") || body.hasAttribute("data-new-gr-c-s-check-loaded")) {
+    found.push("Grammarly");
+  }
+  if (root.hasAttribute("data-darkreader-mode") || root.hasAttribute("data-darkreader-scheme") || has("meta[name=\"darkreader\"]")) {
+    found.push("Dark Reader");
+  }
+  if (has("[id*=\"immersive-translate\"],[class*=\"immersive-translate\"]") || root.hasAttribute("imt-state")) {
+    found.push("Immersive Translate");
+  }
+  if (has("#loom-companion-mv3")) {
+    found.push("Loom");
+  }
+  if (has("script[src*=\"kaspersky-labs\"],link[href*=\"kaspersky-labs\"]")) {
+    found.push("Kaspersky");
+  }
+  if (root.classList.contains("translated-ltr") || root.classList.contains("translated-rtl")) {
+    found.push("Google Translate");
+  }
 
   emit("ext", found.join(" · ") || "none detectable");
 };
@@ -1007,7 +1209,9 @@ const readLatency = async (R: Readings) => {
   for (let attempt = 0; attempt < 5; attempt += 1) {
     const url = `${ME_URL}?rtt=${attempt}`;
     const ok = await getText(url).then(() => true, () => false);
-    if (!ok) continue;
+    if (!ok) {
+      continue;
+    }
 
     const entry = performance.getEntriesByName(url)[0] as PerformanceResourceTiming | undefined;
     if (entry && entry.requestStart > 0 && entry.responseStart > entry.requestStart) {
@@ -1037,16 +1241,43 @@ const NEAR_GROUPS: Set<string>[] = [
     ...Object.entries(TZ_CC as Record<string, string>)
       .filter(([zone]) => zone.startsWith("Europe/"))
       .map(([, cc]) => cc),
-    "IS", "FO", "SJ",
+    "IS",
+    "FO",
+    "SJ",
   ]),
   new Set(["US", "CA"]),
   new Set(["AU", "NZ"]),
 ];
 
 const ORG_NOISE = new Set([
-  "aps", "asa", "oyj", "gmbh", "ltd", "limited", "llc", "inc", "plc", "corp", "corporation", "company",
-  "group", "holding", "holdings", "network", "networks", "net", "telecom", "telecommunications",
-  "communication", "communications", "broadband", "internet", "isp", "service", "services", "the",
+  "aps",
+  "asa",
+  "oyj",
+  "gmbh",
+  "ltd",
+  "limited",
+  "llc",
+  "inc",
+  "plc",
+  "corp",
+  "corporation",
+  "company",
+  "group",
+  "holding",
+  "holdings",
+  "network",
+  "networks",
+  "net",
+  "telecom",
+  "telecommunications",
+  "communication",
+  "communications",
+  "broadband",
+  "internet",
+  "isp",
+  "service",
+  "services",
+  "the",
 ]);
 
 const orgTokens = (org: string | undefined) =>
@@ -1054,7 +1285,7 @@ const orgTokens = (org: string | undefined) =>
     String(org ?? "")
       .toLowerCase()
       .split(/[^\p{L}\p{N}]+/u)
-      .filter((token) => token.length >= 3 && !ORG_NOISE.has(token)),
+      .filter(token => token.length >= 3 && !ORG_NOISE.has(token)),
   );
 
 type CheckResult = [string, string, Record<string, string | number | null>] | null;
@@ -1065,23 +1296,27 @@ type CheckResult = [string, string, Record<string, string | number | null>] | nu
 // 3. 出口不是机房 IP，且两国在同一个邻近区域。
 // 前两种算正常，第三种只作提示、不扣分；出口是机房 IP（多为代理）时保留原判定。
 export const refineDnsCheck = (result: CheckResult, R: Readings): CheckResult => {
-  if (!result || result[0] !== "bad" || !R.dnsCC) return result;
+  if (!result || result[0] !== "bad" || !R.dnsCC) {
+    return result;
+  }
 
   const cf = R.server?.cf ?? {};
   const vars = result[2];
   const own = [R.server?.ip, ...Object.values(R.exits ?? {})].filter(Boolean) as string[];
 
-  if (R.dnsEcs && own.some((ip) => netOf(ip) === netOf(R.dnsEcs as string))) {
+  if (R.dnsEcs && own.some(ip => netOf(ip) === netOf(R.dnsEcs as string))) {
     return ["ok", "c_dns_ecs", vars];
   }
 
   const ispTokens = orgTokens(cf.asOrganization);
-  if ([...orgTokens(R.dnsOrg)].some((token) => ispTokens.has(token))) {
+  if ([...orgTokens(R.dnsOrg)].some(token => ispTokens.has(token))) {
     return ["ok", "c_dns_isp", vars];
   }
 
-  if (isDataCenter(cf.asn, cf.asOrganization)) return result;
-  if (NEAR_GROUPS.some((group) => group.has(R.dnsCC as string) && group.has(cf.country))) {
+  if (isDataCenter(cf.asn, cf.asOrganization)) {
+    return result;
+  }
+  if (NEAR_GROUPS.some(group => group.has(R.dnsCC as string) && group.has(cf.country))) {
     return ["info", "c_dns_near", vars];
   }
   return result;
@@ -1102,8 +1337,9 @@ export const collectReadings = async (
   const guard = async (ids: string[], work: () => unknown) => {
     try {
       await work();
-    } catch {
-      ids.forEach((id) => emit(id, FAILED));
+    }
+    catch {
+      ids.forEach(id => emit(id, FAILED));
     }
     onChange();
   };

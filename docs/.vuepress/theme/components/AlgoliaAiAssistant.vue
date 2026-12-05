@@ -68,10 +68,10 @@ const markdown = new MarkdownIt({
   typographer: true,
 });
 
-const defaultLinkOpen =
-  markdown.renderer.rules.link_open ??
-  ((tokens, index, options, _environment, renderer) =>
-    renderer.renderToken(tokens, index, options));
+const defaultLinkOpen
+  = markdown.renderer.rules.link_open
+    ?? ((tokens, index, options, _environment, renderer) =>
+      renderer.renderToken(tokens, index, options));
 
 markdown.renderer.rules.link_open = (
   tokens,
@@ -121,14 +121,18 @@ const canSubmit = computed(
   () => input.value.trim().length > 0 && !isLoading.value,
 );
 const showLoadingIndicator = computed(() => {
-  if (!isLoading.value) return false;
+  if (!isLoading.value) {
+    return false;
+  }
   const latest = messages.value.at(-1);
   return !latest || latest.role !== "assistant" || !latest.text;
 });
 
 function toggleAssistant() {
   isOpen.value = !isOpen.value;
-  if (isOpen.value) void scrollToLatest();
+  if (isOpen.value) {
+    void scrollToLatest();
+  }
 }
 
 function closeAssistant() {
@@ -158,7 +162,9 @@ async function scrollToLatest() {
 }
 
 function scheduleScrollToLatest() {
-  if (typeof window === "undefined" || scrollFrame !== null) return;
+  if (typeof window === "undefined" || scrollFrame !== null) {
+    return;
+  }
   scrollFrame = window.requestAnimationFrame(() => {
     scrollFrame = null;
     void scrollToLatest();
@@ -172,27 +178,34 @@ function asRecord(value: unknown): UnknownRecord | null {
 }
 
 function parseMaybeJson(value: unknown): unknown {
-  if (typeof value !== "string") return value;
+  if (typeof value !== "string") {
+    return value;
+  }
   try {
     return JSON.parse(value);
-  } catch {
+  }
+  catch {
     return value;
   }
 }
 
 function firstString(record: UnknownRecord | null, keys: string[]): string | undefined {
-  if (!record) return undefined;
+  if (!record) {
+    return undefined;
+  }
   for (const key of keys) {
     const value = record[key];
-    if (typeof value === "string" && value.trim()) return value.trim();
+    if (typeof value === "string" && value.trim()) {
+      return value.trim();
+    }
   }
   return undefined;
 }
 
 function completionText(response: CompletionResponse): string {
   return (response.parts ?? [])
-    .filter((part) => part.type === "text" && part.text)
-    .map((part) => part.text)
+    .filter(part => part.type === "text" && part.text)
+    .map(part => part.text)
     .join("\n")
     .trim();
 }
@@ -201,10 +214,14 @@ function extractSuggestions(response: CompletionResponse): string[] {
   const suggestions = new Set<string>();
 
   for (const part of response.parts ?? []) {
-    if (part.type !== "data-suggestions") continue;
+    if (part.type !== "data-suggestions") {
+      continue;
+    }
     const data = asRecord(parseMaybeJson(part.data));
     const rawSuggestions = data?.suggestions;
-    if (!Array.isArray(rawSuggestions)) continue;
+    if (!Array.isArray(rawSuggestions)) {
+      continue;
+    }
 
     for (const suggestion of rawSuggestions) {
       if (typeof suggestion === "string" && suggestion.trim()) {
@@ -218,32 +235,36 @@ function extractSuggestions(response: CompletionResponse): string[] {
 
 function hitToSearchResult(hitValue: unknown): SearchResult | null {
   const hit = asRecord(hitValue);
-  if (!hit) return null;
+  if (!hit) {
+    return null;
+  }
 
   const url = firstString(hit, [
     "url",
     "url_without_variables",
     "url_without_anchor",
   ]);
-  if (!url) return null;
+  if (!url) {
+    return null;
+  }
 
   const hierarchy = asRecord(hit.hierarchy);
-  const title =
-    firstString(hit, ["title", "name"]) ??
-    firstString(hierarchy, [
-      "lvl0",
-      "lvl1",
-      "lvl2",
-      "lvl3",
-      "lvl4",
-      "lvl5",
-      "lvl6",
-    ]) ??
-    url;
+  const title
+    = firstString(hit, ["title", "name"])
+      ?? firstString(hierarchy, [
+        "lvl0",
+        "lvl1",
+        "lvl2",
+        "lvl3",
+        "lvl4",
+        "lvl5",
+        "lvl6",
+      ])
+      ?? url;
 
   const hierarchyLevels = hierarchy
     ? ["lvl1", "lvl2", "lvl3", "lvl4", "lvl5", "lvl6"]
-        .map((key) => hierarchy[key])
+        .map(key => hierarchy[key])
         .filter(
           (value): value is string =>
             typeof value === "string" && value.trim().length > 0,
@@ -265,14 +286,22 @@ function hitToSearchResult(hitValue: unknown): SearchResult | null {
 
 function extractHitsFromOutput(outputValue: unknown): unknown[] {
   const output = asRecord(parseMaybeJson(outputValue));
-  if (!output) return [];
-  if (Array.isArray(output.hits)) return output.hits;
+  if (!output) {
+    return [];
+  }
+  if (Array.isArray(output.hits)) {
+    return output.hits;
+  }
 
   const result = asRecord(output.result);
-  if (result && Array.isArray(result.hits)) return result.hits;
+  if (result && Array.isArray(result.hits)) {
+    return result.hits;
+  }
 
   const data = asRecord(output.data);
-  if (data && Array.isArray(data.hits)) return data.hits;
+  if (data && Array.isArray(data.hits)) {
+    return data.hits;
+  }
 
   return [];
 }
@@ -281,32 +310,43 @@ function extractSearchResults(response: CompletionResponse): SearchResult[] {
   const byPage = new Map<string, SearchResult>();
 
   for (const part of response.parts ?? []) {
-    const isSearchTool =
-      part.type === "tool-algolia_search_index" ||
-      part.toolName === "algolia_search_index" ||
-      part.type?.includes("algolia_search_index") ||
-      part.toolName?.includes("algolia_search_index");
+    const isSearchTool
+      = part.type === "tool-algolia_search_index"
+        || part.toolName === "algolia_search_index"
+        || part.type?.includes("algolia_search_index")
+        || part.toolName?.includes("algolia_search_index");
 
-    if (!isSearchTool) continue;
+    if (!isSearchTool) {
+      continue;
+    }
 
     for (const hit of extractHitsFromOutput(part.output)) {
       const result = hitToSearchResult(hit);
-      if (!result) continue;
+      if (!result) {
+        continue;
+      }
 
       let pageKey = result.url;
       try {
         const parsed = new URL(result.url);
         parsed.hash = "";
         pageKey = parsed.toString();
-      } catch {
+      }
+      catch {
         pageKey = result.url.split("#", 1)[0];
       }
 
-      if (!byPage.has(pageKey)) byPage.set(pageKey, result);
-      if (byPage.size >= 5) break;
+      if (!byPage.has(pageKey)) {
+        byPage.set(pageKey, result);
+      }
+      if (byPage.size >= 5) {
+        break;
+      }
     }
 
-    if (byPage.size >= 5) break;
+    if (byPage.size >= 5) {
+      break;
+    }
   }
 
   return [...byPage.values()];
@@ -341,8 +381,8 @@ function buildRequestMessages(conversationMessages: ChatMessage[]) {
   const pageContext = getPageContext();
 
   return conversationMessages.map((message, index) => {
-    const isLatestUserMessage =
-      index === conversationMessages.length - 1 && message.role === "user";
+    const isLatestUserMessage
+      = index === conversationMessages.length - 1 && message.role === "user";
 
     return {
       role: message.role,
@@ -367,13 +407,17 @@ function upsertStreamPart(
   }
 
   const index = parts.findIndex(
-    (part) =>
-      part.toolCallId === key ||
-      (part.type === nextPart.type && nextPart.type === "data-suggestions"),
+    part =>
+      part.toolCallId === key
+      || (part.type === nextPart.type && nextPart.type === "data-suggestions"),
   );
 
-  if (index >= 0) parts[index] = { ...parts[index], ...nextPart };
-  else parts.push(nextPart);
+  if (index >= 0) {
+    parts[index] = { ...parts[index], ...nextPart };
+  }
+  else {
+    parts.push(nextPart);
+  }
 }
 
 async function consumeCompletionStream(
@@ -401,10 +445,14 @@ async function consumeCompletionStream(
 
   const applyEvent = (eventValue: unknown) => {
     const event = asRecord(eventValue);
-    if (!event) return;
+    if (!event) {
+      return;
+    }
 
     const type = firstString(event, ["type"]);
-    if (!type) return;
+    if (!type) {
+      return;
+    }
 
     if (type === "start" || type === "start-step") {
       messageId = firstString(event, ["messageId", "id"]) ?? messageId;
@@ -446,21 +494,23 @@ async function consumeCompletionStream(
     }
 
     if (
-      type === "tool-input-start" ||
-      type === "tool-input-available" ||
-      type === "tool-call"
+      type === "tool-input-start"
+      || type === "tool-input-available"
+      || type === "tool-call"
     ) {
       const toolCallId = firstString(event, ["toolCallId", "id"]);
       const toolName = firstString(event, ["toolName"]);
-      if (toolCallId && toolName) toolNames.set(toolCallId, toolName);
+      if (toolCallId && toolName) {
+        toolNames.set(toolCallId, toolName);
+      }
       return;
     }
 
     if (type === "tool-output-available" || type === "tool-result") {
       const toolCallId = firstString(event, ["toolCallId", "id"]);
-      const toolName =
-        firstString(event, ["toolName"]) ??
-        (toolCallId ? toolNames.get(toolCallId) : undefined);
+      const toolName
+        = firstString(event, ["toolName"])
+          ?? (toolCallId ? toolNames.get(toolCallId) : undefined);
       const output = event.output ?? event.result;
 
       upsertStreamPart(
@@ -480,8 +530,8 @@ async function consumeCompletionStream(
 
     if (type.startsWith("tool-") && ("output" in event || "result" in event)) {
       const toolCallId = firstString(event, ["toolCallId", "id"]);
-      const toolName =
-        firstString(event, ["toolName"]) ?? type.replace(/^tool-/, "");
+      const toolName
+        = firstString(event, ["toolName"]) ?? type.replace(/^tool-/, "");
 
       upsertStreamPart(
         parts,
@@ -500,13 +550,17 @@ async function consumeCompletionStream(
 
     if (type === "error") {
       const message = firstString(event, ["errorText", "message", "error"]);
-      if (message) throw new Error(message);
+      if (message) {
+        throw new Error(message);
+      }
     }
   };
 
   const applyLegacyLine = (line: string): boolean => {
     const match = line.match(/^([0-9a-z]):(.*)$/i);
-    if (!match) return false;
+    if (!match) {
+      return false;
+    }
 
     const [, code, payloadText] = match;
     const payload = parseMaybeJson(payloadText);
@@ -529,13 +583,17 @@ async function consumeCompletionStream(
       const record = asRecord(payload);
       const toolCallId = firstString(record, ["toolCallId"]);
       const toolName = firstString(record, ["toolName"]);
-      if (toolCallId && toolName) toolNames.set(toolCallId, toolName);
+      if (toolCallId && toolName) {
+        toolNames.set(toolCallId, toolName);
+      }
       return true;
     }
 
     if (code === "a") {
       const record = asRecord(payload);
-      if (!record) return true;
+      if (!record) {
+        return true;
+      }
       applyEvent({
         type: "tool-result",
         toolCallId: record.toolCallId,
@@ -549,12 +607,20 @@ async function consumeCompletionStream(
 
   const processLine = (rawLine: string) => {
     const line = rawLine.trim();
-    if (!line || line.startsWith(":")) return;
-    if (line.startsWith("event:") || line.startsWith("id:")) return;
+    if (!line || line.startsWith(":")) {
+      return;
+    }
+    if (line.startsWith("event:") || line.startsWith("id:")) {
+      return;
+    }
 
     let payloadText = line;
-    if (line.startsWith("data:")) payloadText = line.slice(5).trimStart();
-    if (!payloadText || payloadText === "[DONE]") return;
+    if (line.startsWith("data:")) {
+      payloadText = line.slice(5).trimStart();
+    }
+    if (!payloadText || payloadText === "[DONE]") {
+      return;
+    }
 
     const parsed = parseMaybeJson(payloadText);
     if (typeof parsed === "string" && parsed === payloadText) {
@@ -567,16 +633,22 @@ async function consumeCompletionStream(
 
   while (true) {
     const { done, value } = await reader.read();
-    if (done) break;
+    if (done) {
+      break;
+    }
 
     buffer += decoder.decode(value, { stream: true });
     const lines = buffer.split(/\r?\n/);
     buffer = lines.pop() ?? "";
-    for (const line of lines) processLine(line);
+    for (const line of lines) {
+      processLine(line);
+    }
   }
 
   buffer += decoder.decode();
-  if (buffer.trim()) processLine(buffer);
+  if (buffer.trim()) {
+    processLine(buffer);
+  }
 
   assistantMessage.text = answerText.trim();
   syncStructuredContent();
@@ -588,9 +660,9 @@ async function consumeCompletionStream(
 
 async function submitFeedback(message: ChatMessage, vote: FeedbackVote) {
   if (
-    !message.messageId ||
-    message.feedbackPending ||
-    message.feedbackVote !== undefined
+    !message.messageId
+    || message.feedbackPending
+    || message.feedbackVote !== undefined
   ) {
     return;
   }
@@ -619,7 +691,8 @@ async function submitFeedback(message: ChatMessage, vote: FeedbackVote) {
       try {
         const parsed = JSON.parse(responseBody) as AlgoliaErrorResponse;
         reason = parsed.detail ?? parsed.message ?? responseBody;
-      } catch {
+      }
+      catch {
         // Keep a non-JSON response as-is.
       }
       throw new Error(
@@ -630,23 +703,29 @@ async function submitFeedback(message: ChatMessage, vote: FeedbackVote) {
     }
 
     message.feedbackVote = vote;
-  } catch (cause) {
-    message.feedbackError =
-      cause instanceof Error ? cause.message : "Unable to submit feedback.";
-  } finally {
+  }
+  catch (cause) {
+    message.feedbackError
+      = cause instanceof Error ? cause.message : "Unable to submit feedback.";
+  }
+  finally {
     message.feedbackPending = false;
   }
 }
 
 async function submitSuggestedQuestion(suggestion: string) {
-  if (isLoading.value) return;
+  if (isLoading.value) {
+    return;
+  }
   input.value = suggestion;
   await submitQuestion();
 }
 
 async function submitQuestion() {
   const question = input.value.trim();
-  if (!question || isLoading.value) return;
+  if (!question || isLoading.value) {
+    return;
+  }
 
   messages.value.push({ role: "user", text: question });
   const conversationMessages = messages.value.slice(1);
@@ -672,7 +751,7 @@ async function submitQuestion() {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
-        Accept: "text/event-stream",
+        "Accept": "text/event-stream",
         "x-algolia-application-id": ALGOLIA_APPLICATION_ID,
         "x-algolia-api-key": ALGOLIA_SEARCH_API_KEY,
       },
@@ -686,7 +765,8 @@ async function submitQuestion() {
       try {
         const parsed = JSON.parse(responseBody) as AlgoliaErrorResponse;
         reason = parsed.detail ?? parsed.message ?? responseBody;
-      } catch {
+      }
+      catch {
         // Keep a non-JSON response as-is.
       }
       throw new Error(
@@ -707,14 +787,16 @@ async function submitQuestion() {
       if (!assistantMessage.text && !(assistantMessage.results?.length)) {
         throw new Error("The assistant returned an empty response.");
       }
-    } else {
+    }
+    else {
       await consumeCompletionStream(response, assistantMessage);
     }
-  } catch (cause) {
+  }
+  catch (cause) {
     if (cause instanceof DOMException && cause.name === "AbortError") {
       if (!assistantMessage.text && !(assistantMessage.results?.length)) {
         messages.value = messages.value.filter(
-          (message) => message !== assistantMessage,
+          message => message !== assistantMessage,
         );
       }
       return;
@@ -722,15 +804,16 @@ async function submitQuestion() {
 
     if (!assistantMessage.text && !(assistantMessage.results?.length)) {
       messages.value = messages.value.filter(
-        (message) => message !== assistantMessage,
+        message => message !== assistantMessage,
       );
     }
 
-    error.value =
-      cause instanceof Error
+    error.value
+      = cause instanceof Error
         ? cause.message
         : "The assistant is temporarily unavailable.";
-  } finally {
+  }
+  finally {
     requestController = null;
     isLoading.value = false;
     await scrollToLatest();
@@ -764,8 +847,12 @@ onBeforeUnmount(() => {
             </div>
           </div>
           <div class="assistant-actions">
-            <button type="button" title="Clear conversation" aria-label="Clear conversation" @click="resetConversation">↻</button>
-            <button type="button" title="Close assistant" aria-label="Close assistant" @click="closeAssistant">×</button>
+            <button type="button" title="Clear conversation" aria-label="Clear conversation" @click="resetConversation">
+              ↻
+            </button>
+            <button type="button" title="Close assistant" aria-label="Close assistant" @click="closeAssistant">
+              ×
+            </button>
           </div>
         </header>
 
@@ -818,7 +905,9 @@ onBeforeUnmount(() => {
               class="assistant-results"
               aria-label="Related pages"
             >
-              <div class="assistant-results-label">Related pages</div>
+              <div class="assistant-results-label">
+                Related pages
+              </div>
               <a
                 v-for="result in message.results"
                 :key="result.objectID ?? result.url"
@@ -860,7 +949,9 @@ onBeforeUnmount(() => {
           <div v-if="showLoadingIndicator" class="assistant-message assistant-loading" aria-label="AI is thinking">
             <i /><i /><i />
           </div>
-          <p v-if="error" class="assistant-error" role="alert">{{ error }}</p>
+          <p v-if="error" class="assistant-error" role="alert">
+            {{ error }}
+          </p>
         </div>
 
         <form class="assistant-form" @submit.prevent="submitQuestion">
@@ -878,7 +969,9 @@ onBeforeUnmount(() => {
             </svg>
           </button>
         </form>
-        <p class="assistant-disclaimer">AI response is for reference only and may contain mistakes.</p>
+        <p class="assistant-disclaimer">
+          AI response is for reference only and may contain mistakes.
+        </p>
       </section>
     </Transition>
 

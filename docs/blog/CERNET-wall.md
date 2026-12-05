@@ -13,7 +13,7 @@ series: network-engineering
 
 :::note
 转载于 [CERNET 国际学术资源访问专用通道技术架构分析](https://rentry.co/r9frf3i4)，原链接可能已失效，互联网档案馆提供了备份链接。
-<LinkCard 
+<LinkCard
   icon="icons8:library"
   title="Web Archive"
   href="https://web.archive.org/web/20260410191456/https://rentry.co/r9frf3i4" >
@@ -258,6 +258,7 @@ Docker Hub 看到的是另一个 CERNET 段 IP （在 `42.247.113.0/24` 的 CIDR
 3. 代理同时通过 FlowSpec 或等效的流量工程机制，在 CERNET 主干路由器上注入规则，将匹配 (用户 IP, 代理源端口) 的回程流量牵引至代理集群
 4. 目标服务器的响应报文目的地址为用户 IP，在途经 CERNET 主干时被 FlowSpec 规则捕获并导向代理
 5. 代理接收上游响应，经审计/篡改后转发至用户
+
    :::
 
 由于代理部署在 CERNET 主干网内部，CERNET 路由器不会对来自自身基础设施的源地址进行 uRPF/BCP38 过滤，IP Spoofing 可以成立。
@@ -278,12 +279,14 @@ Docker Hub 看到的是另一个 CERNET 段 IP （在 `42.247.113.0/24` 的 CIDR
 综合各站点测试结果，代理出口策略推断如下：
 
 :::table align="center" title="CERNET 国际学术资源访问专用通道出口策略" align="center" copy="all" hl-rows="notes:1"
+
 | **条件** | **出口方式** |
 | -------- | ------------ |
 | 目标可经 CERNET 国际链路直达且不封锁教育网 IP | IP Spoofing 保留用户源地址，经 CERNET 国际出口直连 |
 | 目标需特殊路由或对大陆 IP 有限制 | 使用代理自有出口节点（如北京 CERNET、香港 PCCW 等） |
 | 域名不在白名单中 | TLS 握手阶段拒绝连接 |
 | 域名在白名单中但上游不可达 | 返回 ATS 502 错误 |
+
 :::
 
 ### 开个洞？：Google Cloud PTR 域名 {#google_cloud_ptr_domain}

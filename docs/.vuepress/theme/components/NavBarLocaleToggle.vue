@@ -1,10 +1,11 @@
 <script setup lang="ts">
+import type { LocaleScriptPreference } from "../utils/localeScriptPreference";
 import { onMounted, onUnmounted, ref } from "vue";
 import {
   applyAndPersistScriptPreference,
   applyScriptPreferenceToDocument,
   initializeScriptPreference,
-  type LocaleScriptPreference,
+
 } from "../utils/localeScriptPreference";
 
 const props = defineProps<{
@@ -24,14 +25,15 @@ const applyScriptPreference = (preference: LocaleScriptPreference) => {
 const setTraditional = (t: boolean) => {
   if (t) {
     applyScriptPreference("traditional");
-  } else {
+  }
+  else {
     applyScriptPreference("simplified");
   }
 };
 
 const syncVisibility = () => {
-  const visible =
-    props.placement === "desktop" ? !isMobile.value : isMobile.value;
+  const visible
+    = props.placement === "desktop" ? !isMobile.value : isMobile.value;
 
   if (root.value) {
     root.value.style.display = visible ? "inline-flex" : "none";
@@ -39,7 +41,9 @@ const syncVisibility = () => {
 };
 
 const updateDeviceState = () => {
-  if (typeof window === "undefined") return;
+  if (typeof window === "undefined") {
+    return;
+  }
 
   isMobile.value = window.innerWidth < mobileBreakpoint;
   syncVisibility();
@@ -64,23 +68,23 @@ onUnmounted(() => {
 <template>
   <div
     ref="root"
-    :class="['nav-bar-locale-toggle', `locale-toggle-${props.placement}`]"
+    class="nav-bar-locale-toggle" :class="[`locale-toggle-${props.placement}`]"
     aria-hidden="false"
   >
     <button
-      :class="['nav-toggle-btn', { active: current === 'simplified' }]"
-      @click.prevent="setTraditional(false)"
+      class="nav-toggle-btn" :class="[{ active: current === 'simplified' }]"
       title="切换到简"
+      @click.prevent="setTraditional(false)"
     >
       简
     </button>
 
-    <span class="locale-toggle-divider" aria-hidden="true"></span>
+    <span class="locale-toggle-divider" aria-hidden="true" />
 
     <button
-      :class="['nav-toggle-btn', { active: current === 'traditional' }]"
-      @click.prevent="setTraditional(true)"
+      class="nav-toggle-btn" :class="[{ active: current === 'traditional' }]"
       title="切换到繁"
+      @click.prevent="setTraditional(true)"
     >
       繁
     </button>

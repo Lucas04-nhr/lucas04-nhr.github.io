@@ -15,7 +15,7 @@ tags:
 
 ### Martin Frith {#martin-frith}
 
-<LinkCard 
+<LinkCard
   icon="mdi:web"
   title="Martin Frith"
   href="https://sites.google.com/site/frithbioinfo/" >
@@ -32,10 +32,10 @@ Professor Frith holds a B.A. in Physics and Philosophy from the University of Ox
 
 The lab develops algorithmic and mathematical methods to extract insights from genetic sequences, focusing on evolutionary history, genome regulation, and conserved elements. Key areas include:
 
-  - Sensitive sequence alignment tools (e.g., **LAST**, for homology detection in noisy or long-read data).
-  - Probabilistic models for alignment scores and sequence sampling.
-  - Detection of ancient evolutionary signals (e.g., transposable elements, viral integrations, protein fossils, chromosome rearrangements).
-  - Repeat masking and analysis of conserved regulatory DNA across animal phyla.
+- Sensitive sequence alignment tools (e.g., **LAST**, for homology detection in noisy or long-read data).
+- Probabilistic models for alignment scores and sequence sampling.
+- Detection of ancient evolutionary signals (e.g., transposable elements, viral integrations, protein fossils, chromosome rearrangements).
+- Repeat masking and analysis of conserved regulatory DNA across animal phyla.
 
 ==**Notable tools and contributions:**== LAST (widely used for large-scale alignments), methods for frameshift alignments, and repeat-masking techniques. Recent work (as of 2025) includes position-specific probability models for sequence similarity and studies on Precambrian-conserved developmental control regions.
 
@@ -45,7 +45,7 @@ This aligns closely with your proposed research on extending sensitive alignment
 
 ### GOTO Susumu （後藤 晋） {#goto-susumu}
 
-<LinkCard 
+<LinkCard
   icon="mdi:web"
   title="GOTO Susumu （後藤 晋）"
   href="https://www.researchgate.net/lab/Susumu-Goto-Lab" >
@@ -62,10 +62,10 @@ Professor Goto is a prominent figure in bioinformatics databases, with a long as
 
 The group emphasizes database integration, Semantic Web technologies, and tools for cross-database querying in life sciences. Key projects include:
 
-  - **TogoID**: An identifier conversion service that links IDs across diverse databases (e.g., genes, compounds, pathways) with semantic relationships (e.g., "glycan attached to protein").
-  - Integration of heterogeneous biological data for pathway analysis, enzyme gene identification, and multi-omics studies.
-  - Development of web services for usability, including ontology-based tools and automatic data updates.
-  - DBCLS also organizes BioHackathons and promotes open science/data initiatives.
+- **TogoID**: An identifier conversion service that links IDs across diverse databases (e.g., genes, compounds, pathways) with semantic relationships (e.g., "glycan attached to protein").
+- Integration of heterogeneous biological data for pathway analysis, enzyme gene identification, and multi-omics studies.
+- Development of web services for usability, including ontology-based tools and automatic data updates.
+- DBCLS also organizes BioHackathons and promotes open science/data initiatives.
 
 #### Relevance {#goto-relevance}
 
@@ -73,7 +73,7 @@ You mentioned this choice due to alignment with your database coursework and int
 
 ### KIRYU Hisanori （桐生 久則） {#kiryu-hisanori}
 
-<LinkCard 
+<LinkCard
   icon="mdi:web"
   title="KIRYU Hisanori （桐生 久則）"
   href="https://www.s.u-tokyo.ac.jp/en/people/kiryu_hisanori/" >
@@ -85,12 +85,13 @@ You mentioned this choice due to alignment with your database coursework and int
 Associate Professor Kiryu specializes in computational biology, with expertise in statistical methods for biological data analysis.
 
 #### Research Focus {#kiryu-research}
+
 The lab is a "dry" lab (computational only) that applies statistical, probabilistic, and machine learning methods to genome-scale data. Key areas include:
 
-  - Inference of gene regulatory networks (e.g., **RENGE** and **SCODE** algorithms for single-cell RNA-seq during differentiation).
-  - RNA secondary structure prediction and analysis (e.g., tools combining homologous sequences, base-pairing probabilities).
-  - Biological network analysis, including promoter sequences, transcription networks, and RNA-binding protein motifs.
-  - Data-driven approaches using AI/ML for single-cell sequencing, animal behavior, and plant morphology data.
+- Inference of gene regulatory networks (e.g., **RENGE** and **SCODE** algorithms for single-cell RNA-seq during differentiation).
+- RNA secondary structure prediction and analysis (e.g., tools combining homologous sequences, base-pairing probabilities).
+- Biological network analysis, including promoter sequences, transcription networks, and RNA-binding protein motifs.
+- Data-driven approaches using AI/ML for single-cell sequencing, animal behavior, and plant morphology data.
 
 ==**Notable contributions:**== Development of tools like Rtools (web server for RNA structural analyses) and methods for reproducible high-throughput structural analyses.
 
@@ -115,11 +116,13 @@ This fits your mention of exploring microbial interactions through graph-based m
 3. **Your GPA is 3.27. Can you explain any challenges and how you've overcome them?**
 
     While my overall GPA is 3.27, I ranked in the top 10% in key courses like Bioinformatics and Omics Data Analysis, demonstrating strong performance in relevant areas. Early challenges included balancing rigorous coursework with extracurriculars like leading the iGEM team and News Agency. I overcame this by prioritizing time management and applying practical skills from projects, such as scripting in R and Python, which boosted my later achievements, including gold medals in iGEM and SynBio. This experience has prepared me for graduate-level research demands.
+
 :::
 
 ### Research Experience Questions {#research-experience-questions}
 
 :::steps
+
 1. **Describe your role in the microbiome project under Prof. Wei-Hua Chen. What were the key challenges and outcomes?**
 
     As team leader since December 2023, I managed tasks, wrote analysis scripts, and performed data processing for the project "Investigation of the Relationship between Genetic Background, Skin Microbiota, and Skin Characteristics." Challenges included integrating multi-omics data and handling variability in microbiota samples. I used QIIME for diversity metrics and DESeq2 for statistical correlations, leading to preliminary insights on genetic-microbiota links. The project was submitted as a province-level innovation initiative and is on track for results in 2025, enhancing my skills in experimental design and big-data handling.
@@ -135,11 +138,13 @@ This fits your mention of exploring microbial interactions through graph-based m
 4. **How has your iGEM experience (2023-2025) prepared you for graduate research?**
 
     As leader of the Network Engineering Group, I constructed front-end web pages for project display and collaborated in Human Practices for team communications. We won gold in 2023 and 2025, silver in 2024, plus a SynBio gold in 2024. This taught me interdisciplinary teamwork, project management, and applying bioinformatics to synthetic biology, skills I'll use in lab collaborations and tool development.
+
 :::
 
 ### Proposed Research and Technical Skills Questions {#proposed-research-questions}
 
 :::steps
+
 1. **In your research plan, you propose applying sensitive alignment algorithms to long-read metagenomic data. Can you elaborate on the methods and potential impacts?**
 
     I aim to extend tools like Prof. Frith's LAST to microbial metagenomes, integrating machine learning for GC skew and SNP analysis with probabilistic models to handle noisy long-read data from environments like the human gut. Methods would include homology detection for transposable elements and viral integrations, identifying habitat-specific adaptations. Impacts could include biomarkers for microbiome-linked diseases, advancing precision medicine by revealing evolutionary pressures on bacteria.
@@ -151,11 +156,13 @@ This fits your mention of exploring microbial interactions through graph-based m
 3. **How would you address challenges in noisy long-read data for bacterial metagenomics?**
 
     Noisy data often includes errors in base calling and assembly. I'd use probabilistic models from Prof. Frith's work, like in LAST, combined with error-correction via machine learning (e.g., trained on GC skew patterns from my BGI experience). Statistical filtering with tools like DESeq2 could reduce false positives, ensuring reliable detection of evolutionary signals like SNPs or non-existent sequences.
+
 :::
 
 ### Future Plans and General Questions {#future-plans-questions}
 
 :::steps
+
 1. **What are your career goals after completing the Master's?**
 
     After the Master's, I plan to pursue a PhD in computational biology, possibly at the University of Tokyo or internationally. Long-term, I aim for a research position in academia or industry, like at BGI, developing microbiome-based tools for therapeutics against antibiotic resistance or environmental health issues. I'll focus on mentoring and collaborations to translate computational advances into global health solutions.
@@ -175,4 +182,5 @@ This fits your mention of exploring microbial interactions through graph-based m
 5. **Any questions for us? (Common closing question)**
 
     Could you tell me more about ongoing projects in Prof. Frith's lab involving metagenomics or microbial evolution, and how new students typically contribute in their first year?
+
 :::

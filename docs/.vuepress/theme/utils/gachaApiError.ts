@@ -32,15 +32,18 @@ export async function gachaApiError(response: Response, operation: string): Prom
         if (typeof code === "string" && Object.hasOwn(reasons, code)) {
           const message = payload?.error?.message;
           const reason = code === "TURNSTILE_UNAVAILABLE" && typeof message === "string" && Object.hasOwn(protectionReasons, message)
-            ? protectionReasons[message] : reasons[code];
+            ? protectionReasons[message]
+            : reasons[code];
           detail = `${code}: ${reason}`;
         }
-      } catch { /* Platform HTML and proxy errors are not application JSON. */ }
+      }
+      catch { /* Platform HTML and proxy errors are not application JSON. */ }
     }
-  } catch {
+  }
+  catch {
     detail = "The error response body could not be read.";
   }
   const trace = response.headers.get("cf-ray");
-  const suffix = trace && /^[a-zA-Z0-9-]{1,80}$/.test(trace) ? ` Cloudflare Ray ID: ${trace}.` : "";
+  const suffix = trace && /^[a-z0-9-]{1,80}$/i.test(trace) ? ` Cloudflare Ray ID: ${trace}.` : "";
   return new Error(`${operation} failed (HTTP ${response.status}). ${detail}${suffix}`);
 }

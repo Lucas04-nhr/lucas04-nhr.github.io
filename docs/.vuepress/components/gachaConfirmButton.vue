@@ -27,22 +27,35 @@ function waitForHold() {
   holding.value = false;
   activePointer = undefined;
   activeKey = undefined;
-  if (armed.value) expiry = setTimeout(reset, 5000);
+  if (armed.value) {
+    expiry = setTimeout(reset, 5000);
+  }
 }
 function click() {
-  if (suppressClick) { suppressClick = false; return; }
-  if (props.disabled || executing.value || succeeded.value || armed.value) return;
-  if (props.beforeArm && !props.beforeArm()) return;
+  if (suppressClick) {
+    suppressClick = false;
+    return;
+  }
+  if (props.disabled || executing.value || succeeded.value || armed.value) {
+    return;
+  }
+  if (props.beforeArm && !props.beforeArm()) {
+    return;
+  }
   armed.value = true;
   waitForHold();
 }
 function start() {
-  if (props.disabled || executing.value || succeeded.value || !armed.value || holding.value) return false;
+  if (props.disabled || executing.value || succeeded.value || !armed.value || holding.value) {
+    return false;
+  }
   suppressClick = true;
   clearTimeout(expiry);
   holding.value = true;
   hold = setTimeout(() => {
-    if (!holding.value || props.disabled) return;
+    if (!holding.value || props.disabled) {
+      return;
+    }
     reset();
     void execute();
   }, 3000);
@@ -54,46 +67,75 @@ async function execute() {
     const success = await props.action();
     if (mounted && success) {
       succeeded.value = true;
-      feedback = setTimeout(() => { succeeded.value = false; }, 1500);
+      feedback = setTimeout(() => {
+        succeeded.value = false;
+      }, 1500);
     }
-  } finally {
+  }
+  finally {
     executing.value = false;
   }
 }
 function pointerDown(event: PointerEvent) {
-  if (!event.isPrimary || event.button !== 0) return;
+  if (!event.isPrimary || event.button !== 0) {
+    return;
+  }
   if (start()) {
     activePointer = event.pointerId;
     (event.currentTarget as HTMLElement).setPointerCapture(event.pointerId);
   }
 }
 function pointerEnd(event: PointerEvent) {
-  if (activePointer === event.pointerId) waitForHold();
+  if (activePointer === event.pointerId) {
+    waitForHold();
+  }
 }
 function keyDown(event: KeyboardEvent) {
-  if (event.key === "Escape") { reset(); return; }
-  if (![" ", "Enter"].includes(event.key)) return;
+  if (event.key === "Escape") {
+    reset();
+    return;
+  }
+  if (![" ", "Enter"].includes(event.key)) {
+    return;
+  }
   event.preventDefault();
-  if (event.repeat) return;
-  if (!armed.value) { click(); return; }
-  if (start()) activeKey = event.key;
+  if (event.repeat) {
+    return;
+  }
+  if (!armed.value) {
+    click();
+    return;
+  }
+  if (start()) {
+    activeKey = event.key;
+  }
 }
 function keyUp(event: KeyboardEvent) {
-  if (![" ", "Enter"].includes(event.key)) return;
+  if (![" ", "Enter"].includes(event.key)) {
+    return;
+  }
   event.preventDefault();
   suppressClick = false;
-  if (activeKey === event.key) waitForHold();
+  if (activeKey === event.key) {
+    waitForHold();
+  }
 }
 watch(() => [props.disabled, props.context], reset);
-onBeforeUnmount(() => { mounted = false; reset(); clearTimeout(feedback); });
+onBeforeUnmount(() => {
+  mounted = false;
+  reset();
+  clearTimeout(feedback);
+});
 </script>
 
 <template>
-  <button type="button" class="gacha-confirm-button" :class="{ armed: armed || succeeded, holding, succeeded, blocked }" :aria-disabled="disabled || blocked || executing || succeeded" :disabled="disabled || executing || succeeded"
+  <button
+    type="button" class="gacha-confirm-button" :class="{ armed: armed || succeeded, holding, succeeded, blocked }" :aria-disabled="disabled || blocked || executing || succeeded" :disabled="disabled || executing || succeeded"
     :aria-label="succeeded ? successText : armed ? `${text}: Confirm? Press and hold to confirm` : text"
     @click="click" @pointerdown="pointerDown" @pointerup="pointerEnd"
     @pointercancel="pointerEnd" @lostpointercapture="pointerEnd"
-    @keydown="keyDown" @keyup="keyUp" @blur="reset" @contextmenu.prevent>
+    @keydown="keyDown" @keyup="keyUp" @blur="reset" @contextmenu.prevent
+  >
     <span class="sizing" aria-hidden="true">{{ text }}</span>
     <span class="sizing" aria-hidden="true">Confirm?</span>
     <span class="sizing" aria-hidden="true">{{ successText }}</span>

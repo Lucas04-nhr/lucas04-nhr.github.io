@@ -14,31 +14,41 @@ const isBrowser = () =>
 export const parseMathFontPreference = (
   value: string | null | undefined,
 ): MathFontPreference | null => {
-  if (!value) return null;
+  if (!value) {
+    return null;
+  }
 
   const normalized = value.trim().toLowerCase();
-  if (normalized === "default" || normalized === "katex") return "default";
+  if (normalized === "default" || normalized === "katex") {
+    return "default";
+  }
   return (mathFontFamilies as readonly string[]).includes(normalized)
     ? (normalized as MathFontFamily)
     : null;
 };
 
 const readStoredMathFontPreference = (): MathFontPreference | null => {
-  if (!isBrowser()) return null;
+  if (!isBrowser()) {
+    return null;
+  }
 
   try {
     return parseMathFontPreference(localStorage.getItem(STORAGE_KEY));
-  } catch {
+  }
+  catch {
     return null;
   }
 };
 
 const applyMathFontPreference = (preference: MathFontPreference) => {
-  if (!isBrowser()) return;
+  if (!isBrowser()) {
+    return;
+  }
 
   if (preference === "default") {
     delete document.documentElement.dataset.mathFont;
-  } else {
+  }
+  else {
     document.documentElement.dataset.mathFont = preference;
   }
 };
@@ -46,12 +56,19 @@ const applyMathFontPreference = (preference: MathFontPreference) => {
 export const applyAndPersistMathFontPreference = (
   preference: MathFontPreference,
 ) => {
-  if (!isBrowser()) return;
+  if (!isBrowser()) {
+    return;
+  }
 
   try {
-    if (preference === "default") localStorage.removeItem(STORAGE_KEY);
-    else localStorage.setItem(STORAGE_KEY, preference);
-  } catch {}
+    if (preference === "default") {
+      localStorage.removeItem(STORAGE_KEY);
+    }
+    else {
+      localStorage.setItem(STORAGE_KEY, preference);
+    }
+  }
+  catch {}
 
   applyMathFontPreference(preference);
 };

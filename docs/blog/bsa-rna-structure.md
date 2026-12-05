@@ -133,10 +133,12 @@ Thus, tmRNA acts as a quality-control mechanism during translation.
 Two major snoRNA classes are:
 
 ::: table align="center" copy="all"
+
 | snoRNA class | Main function |
 | :---: | :---: |
 | **Box C/D** | $2'$-O-methylation |
 | **Box H/ACA** | Pseudouridylation $(\Psi)$ |
+
 :::
 
 snoRNAs generally:
@@ -596,6 +598,7 @@ Actual RNA stability depends on:
 Therefore, modern thermodynamic RNA folding replaces the simple maximization objective with ==**free-energy minimization**==.
 
 ::: table align="center" copy="all"
+
 | Property | Nussinov | MFE folding |
 | :---: | :---: | :---: |
 | Objective | Maximize number of base pairs | Minimize free energy |
@@ -605,6 +608,7 @@ Therefore, modern thermodynamic RNA folding replaces the simple maximization obj
 | Biological realism | Low | Higher |
 | Pseudoknots | Usually excluded | Usually excluded |
 | Main purpose | Simple DP model | Practical structure prediction |
+
 :::
 
 The conceptual transition is therefore

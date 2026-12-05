@@ -2,22 +2,33 @@
 import { onBeforeUnmount, onMounted, ref, watch } from "vue";
 import { VPIcon } from "vuepress-theme-plume/client";
 
-const value = defineModel<string>({ required: true });
 const props = defineProps<{ disabled?: boolean }>();
+const value = defineModel<string>({ required: true });
 const revealed = ref(false);
-const hide = () => { revealed.value = false; };
+const hide = () => {
+  revealed.value = false;
+};
 function reveal(event: PointerEvent) {
-  if (props.disabled || !event.isPrimary || event.button !== 0) return;
+  if (props.disabled || !event.isPrimary || event.button !== 0) {
+    return;
+  }
   revealed.value = true;
   (event.currentTarget as HTMLElement).setPointerCapture(event.pointerId);
 }
 function keyDown(event: KeyboardEvent) {
-  if (![" ", "Enter"].includes(event.key)) return;
+  if (![" ", "Enter"].includes(event.key)) {
+    return;
+  }
   event.preventDefault();
-  if (!props.disabled) revealed.value = true;
+  if (!props.disabled) {
+    revealed.value = true;
+  }
 }
 function keyUp(event: KeyboardEvent) {
-  if ([" ", "Enter"].includes(event.key)) { event.preventDefault(); hide(); }
+  if ([" ", "Enter"].includes(event.key)) {
+    event.preventDefault();
+    hide();
+  }
 }
 watch(() => props.disabled, hide);
 onMounted(() => {
@@ -34,10 +45,12 @@ onBeforeUnmount(() => {
   <div class="secret-field">
     <label for="personal-sync-token" class="muted">PERSONAL_SYNC_TOKEN (optional)</label>
     <div class="secret-control">
-      <input id="personal-sync-token" v-model="value" :type="revealed ? 'text' : 'password'" autocomplete="off" :disabled="disabled" spellcheck="false" autocapitalize="off" />
-      <button type="button" :disabled="disabled" aria-label="Press and hold to show token" title="Press and hold to show token" :aria-pressed="revealed"
+      <input id="personal-sync-token" v-model="value" :type="revealed ? 'text' : 'password'" autocomplete="off" :disabled="disabled" spellcheck="false" autocapitalize="off">
+      <button
+        type="button" :disabled="disabled" aria-label="Press and hold to show token" title="Press and hold to show token" :aria-pressed="revealed"
         @pointerdown="reveal" @pointerup="hide" @pointercancel="hide" @lostpointercapture="hide" @blur="hide"
-        @keydown="keyDown" @keyup="keyUp" @contextmenu.prevent>
+        @keydown="keyDown" @keyup="keyUp" @contextmenu.prevent
+      >
         <span v-show="!revealed" aria-hidden="true"><VPIcon name="mdi:eye-off-outline" size="22" /></span>
         <span v-show="revealed" aria-hidden="true"><VPIcon name="mdi:eye-outline" size="22" /></span>
       </button>

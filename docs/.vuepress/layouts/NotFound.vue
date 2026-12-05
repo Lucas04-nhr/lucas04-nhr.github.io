@@ -9,7 +9,7 @@ import { NotFound } from "vuepress-theme-plume/client";
         src="https://static.lucas04.top/NotFound.png"
         alt="404 Not Found"
         style="width: 300px"
-      />
+      >
     </div>
   </NotFound>
 </template>

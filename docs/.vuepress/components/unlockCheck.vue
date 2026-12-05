@@ -1,104 +1,20 @@
-<template>
-  <NetworkToolShell
-    eyebrow="Unlock Check"
-    :title="title"
-    :summary="summary"
-    :kind="kind"
-    :progress-range="[10000, 16000]"
-    :button-text="finished ? 'Check again' : 'Start'"
-    @run="start"
-  >
-    <div class="network-tool-stats" aria-label="Unlock summary">
-      <div v-for="stat in tallyStats" :key="stat.label" class="network-tool-stat">
-        <span>{{ stat.label }}</span>
-        <strong :class="`tool-tone-${stat.tone}`">{{ stat.value }}</strong>
-      </div>
-    </div>
-
-    <div v-if="finished" class="network-tool-toolbar">
-      <ul class="network-tool-notes">
-        <li v-for="note in notes" :key="note.text" :class="note.tone && `tool-tone-${note.tone}`">
-          {{ note.text }}
-          <template v-for="([ip, count], index) in note.ips ?? []" :key="ip">
-            <template v-if="index"> · </template>
-            <VPPlot v-if="masked">{{ ip }}</VPPlot><template v-else>{{ ip }}</template> ×{{ count }}
-          </template>
-        </li>
-      </ul>
-      <button type="button" class="network-tool-secondary-button" @click="masked = !masked">
-        {{ masked ? "Show IPs" : "Hide IPs" }}
-      </button>
-    </div>
-
-    <details
-      v-for="group in groups"
-      :key="group.id"
-      class="network-tool-disclosure"
-      open
-    >
-      <summary>
-        <span>{{ group.title }}</span>
-        <span class="network-tool-count">{{ group.count }}</span>
-      </summary>
-      <div class="network-tool-disclosure-body network-tool-table-wrap">
-        <table class="network-tool-table">
-          <thead>
-            <tr>
-              <th>Service</th>
-              <th>Result</th>
-              <th>Country</th>
-              <th>Evidence</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr v-for="row in group.rows" :key="row.id">
-              <td>
-                <a :href="row.site" class="no-icon" target="_blank" rel="noopener noreferrer">
-                  {{ row.name }}
-                </a>
-              </td>
-              <td :class="`tool-tone-${row.tone}`">{{ row.result }}</td>
-              <td>{{ row.country }}</td>
-              <td>
-                <strong v-if="row.how">{{ row.how }}</strong>
-                <div class="network-tool-detail">
-                  {{ row.why }}
-                  <template v-if="row.ip">
-                    IP <VPPlot v-if="masked">{{ row.ip }}</VPPlot><template v-else>{{ row.ip }}</template>.
-                  </template>
-                </div>
-              </td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-    </details>
-
-    <ul class="network-tool-notes">
-      <li>Your browser contacts each service over the route you normally use for it. Reliability runs from Official API to Its location to Redirect test to Guess.</li>
-      <li>Netflix limits many proxy and data-center IPs to its own shows, and a browser cannot see that.</li>
-      <li>Google locates IPs with its own database, which can disagree with other services, so Gemini may not work even when the result says it does.</li>
-    </ul>
-  </NetworkToolShell>
-</template>
-
 <script setup lang="ts">
+import type { ConnectionSummary, Tone } from "../theme/utils/networkTools/shared";
 import { computed, onBeforeUnmount, onMounted, ref, shallowRef } from "vue";
-import NetworkToolShell from "./networkToolShell.vue";
 import { IP_API_URL } from "../theme/utils/chinaMainlandUserDetection";
 import {
-  type ConnectionSummary,
-  type Tone,
   browserTimeZoneCountry,
+
   countryName,
   fetchMe,
   fillTemplate,
+
 } from "../theme/utils/networkTools/shared";
 import {
-  READERS,
   exitsByCountry,
   guessCountry,
   judge,
+  READERS,
   tally,
 } from "../theme/utils/networkTools/vendor/unlock-check/lib.mjs";
 import {
@@ -106,6 +22,7 @@ import {
   NETFLIX_TRY,
   SERVICES,
 } from "../theme/utils/networkTools/vendor/unlock-check/services.mjs";
+import NetworkToolShell from "./networkToolShell.vue";
 
 interface Service {
   id: string;
@@ -150,7 +67,7 @@ interface Verdict {
 
 const TIMEOUT = 8000;
 const services = SERVICES as Service[];
-const byId = Object.fromEntries(services.map((service) => [service.id, service]));
+const byId = Object.fromEntries(services.map(service => [service.id, service]));
 
 const CATEGORY_TITLES: Record<string, string> = {
   ai: "AI",
@@ -223,7 +140,8 @@ const read = async (url: string, init?: RequestInit) => {
       signal: AbortSignal.timeout(TIMEOUT),
       ...init,
     });
-  } catch (err) {
+  }
+  catch (err) {
     const why = err instanceof Error && err.name === "TimeoutError" ? "timeout" : "net";
     return { why };
   }
@@ -247,9 +165,11 @@ const loads = async (url: string) => {
       signal: abort.signal,
     });
     return true;
-  } catch {
+  }
+  catch {
     return false;
-  } finally {
+  }
+  finally {
     window.clearTimeout(timer);
     abort.abort();
   }
@@ -261,14 +181,20 @@ const maxHops = () => {
   redirectLimit ??= (async () => {
     const at = (count: number) => loads(hop(count, `${IP_API_URL}/v1/hop.txt`));
     const [twenty, twentyOne] = await Promise.all([at(20), at(21)]);
-    if (twenty && !twentyOne) return 20;
+    if (twenty && !twentyOne) {
+      return 20;
+    }
 
     let low = 0;
     let high = 24;
     while (low < high) {
       const middle = (low + high + 1) >> 1;
-      if (await at(middle)) low = middle;
-      else high = middle - 1;
+      if (await at(middle)) {
+        low = middle;
+      }
+      else {
+        high = middle - 1;
+      }
     }
     return low >= 4 ? low : 0;
   })();
@@ -277,33 +203,43 @@ const maxHops = () => {
 
 const addedHops = async (url: string, upTo: number) => {
   const max = await maxHops();
-  if (!max) return null;
+  if (!max) {
+    return null;
+  }
 
   for (let extra = 0; extra <= upTo; extra += 1) {
-    if (await loads(hop(max - extra, url))) return extra;
+    if (await loads(hop(max - extra, url))) {
+      return extra;
+    }
   }
   return null;
 };
 
 const netflixCountry = async (prefer: string[]) => {
   const max = await maxHops();
-  if (!max) return { hops: null };
-  if (await loads(hop(max, "https://www.netflix.com/"))) return { cc: "US", hops: 0 };
+  if (!max) {
+    return { hops: null };
+  }
+  if (await loads(hop(max, "https://www.netflix.com/"))) {
+    return { cc: "US", hops: 0 };
+  }
 
   const denied = (byId.netflix.deny ?? "").split(" ");
   const candidates = [...new Set([...prefer, ...(NETFLIX_TRY as string[])])].filter(
-    (code) => code !== "US" && !denied.includes(code),
+    code => code !== "US" && !denied.includes(code),
   );
 
   for (let index = 0; index < candidates.length; index += 6) {
     const batch = candidates.slice(index, index + 6);
     const answers = await Promise.all(
-      batch.map((code) =>
+      batch.map(code =>
         loads(hop(max - 1, `https://www.netflix.com/${code.toLowerCase()}/`)),
       ),
     );
     const found = answers.indexOf(true);
-    if (found >= 0) return { cc: batch[found], hops: 0 };
+    if (found >= 0) {
+      return { cc: batch[found], hops: 0 };
+    }
   }
   return { hops: 1 };
 };
@@ -320,9 +256,12 @@ const ask = async (service: Service): Promise<ProbeState> => {
 
     if ("why" in answer) {
       state.err = answer.why ?? "net";
-    } else {
+    }
+    else {
       const parsed = READERS[probe.read as string](answer.st, answer.text);
-      if (parsed) Object.assign(state, parsed);
+      if (parsed) {
+        Object.assign(state, parsed);
+      }
       else {
         state.err = "http";
         state.n = answer.st;
@@ -331,7 +270,9 @@ const ask = async (service: Service): Promise<ProbeState> => {
 
     if (edge && !("why" in edge)) {
       const parsed = READERS.trace(edge.st, edge.text);
-      if (parsed) state.edge = parsed;
+      if (parsed) {
+        state.edge = parsed;
+      }
     }
     return state;
   }
@@ -340,9 +281,12 @@ const ask = async (service: Service): Promise<ProbeState> => {
     const answer = await read(probe.trace);
     if ("why" in answer) {
       state.err = answer.why ?? "net";
-    } else {
+    }
+    else {
       const parsed = READERS.trace(answer.st, answer.text);
-      if (parsed) Object.assign(state, parsed);
+      if (parsed) {
+        Object.assign(state, parsed);
+      }
       else {
         state.err = "http";
         state.n = answer.st;
@@ -358,9 +302,9 @@ const ask = async (service: Service): Promise<ProbeState> => {
 
 const isLate = (service: Service) =>
   Boolean(
-    service.probe.netflix ||
-      service.probe.hops ||
-      (!service.probe.api && !service.probe.trace),
+    service.probe.netflix
+    || service.probe.hops
+    || (!service.probe.api && !service.probe.trace),
   );
 
 const whyOf = (service: Service, verdict: Verdict) => {
@@ -371,26 +315,33 @@ const whyOf = (service: Service, verdict: Verdict) => {
   };
 
   if (verdict.v === "fail") {
-    const reason =
-      verdict.why === "timeout" || verdict.why === "http" ? verdict.why : "net";
+    const reason
+      = verdict.why === "timeout" || verdict.why === "http" ? verdict.why : "net";
     return fillTemplate(WHY_TEXT[`fail_${reason}`], values);
   }
 
   let key: string;
-  if (service.id === "netflix") key = verdict.cc ? `nf_${verdict.v}` : "nf_none";
-  else if (verdict.v === "reach") key = verdict.cc ? "reach_nolist" : "reach_nocc";
+  if (service.id === "netflix") {
+    key = verdict.cc ? `nf_${verdict.v}` : "nf_none";
+  }
+  else if (verdict.v === "reach") {
+    key = verdict.cc ? "reach_nolist" : "reach_nocc";
+  }
   else if (verdict.how === "api" || verdict.how === "hops") {
     key = `${verdict.how}_${verdict.v}`;
-  } else key = `${verdict.how}_${service.allow ? "list" : "block"}_${verdict.v}`;
+  }
+  else {
+    key = `${verdict.how}_${service.allow ? "list" : "block"}_${verdict.v}`;
+  }
 
   return fillTemplate(WHY_TEXT[key] ?? "", values);
 };
 
 const groups = computed(() =>
   (CATS as string[]).map((id) => {
-    const members = services.filter((service) => service.cat === id);
-    const resolved = members.filter((service) => verdicts.value[service.id]);
-    const working = resolved.filter((service) => verdicts.value[service.id].v === "ok");
+    const members = services.filter(service => service.cat === id);
+    const resolved = members.filter(service => verdicts.value[service.id]);
+    const working = resolved.filter(service => verdicts.value[service.id].v === "ok");
 
     return {
       id,
@@ -447,27 +398,47 @@ const KEY_SERVICES = ["chatgpt", "claude", "gemini", "netflix", "disney"];
 const AI_SERVICES = ["chatgpt", "claude", "gemini"];
 
 const worksCount = (ids: string[]) =>
-  ids.filter((id) => verdicts.value[id]?.v === "ok").length;
+  ids.filter(id => verdicts.value[id]?.v === "ok").length;
 
 const kind = computed(() => {
-  if (running.value) return "running" as const;
-  if (!finished.value) return "idle" as const;
-  if (worksCount(KEY_SERVICES) === KEY_SERVICES.length) return "ok" as const;
-  if (worksCount(AI_SERVICES) === 0) return "bad" as const;
+  if (running.value) {
+    return "running" as const;
+  }
+  if (!finished.value) {
+    return "idle" as const;
+  }
+  if (worksCount(KEY_SERVICES) === KEY_SERVICES.length) {
+    return "ok" as const;
+  }
+  if (worksCount(AI_SERVICES) === 0) {
+    return "bad" as const;
+  }
   return "warn" as const;
 });
 
 const title = computed(() => {
-  if (running.value) return "Checking...";
-  if (!finished.value) return "Which Streaming and AI Services Work on Your IP?";
-  if (kind.value === "ok") return "ChatGPT, Claude, Gemini, Netflix, and Disney+ All Work";
-  if (kind.value === "bad") return "AI Services Are Blocked on This IP";
+  if (running.value) {
+    return "Checking...";
+  }
+  if (!finished.value) {
+    return "Which Streaming and AI Services Work on Your IP?";
+  }
+  if (kind.value === "ok") {
+    return "ChatGPT, Claude, Gemini, Netflix, and Disney+ All Work";
+  }
+  if (kind.value === "bad") {
+    return "AI Services Are Blocked on This IP";
+  }
   return "Some Major Services Don't Work on This IP";
 });
 
 const summary = computed(() => {
-  if (running.value) return `${done.value} of ${services.length} services checked.`;
-  if (finished.value) return `${services.length} services checked.`;
+  if (running.value) {
+    return `${done.value} of ${services.length} services checked.`;
+  }
+  if (finished.value) {
+    return `${services.length} services checked.`;
+  }
   return `Your browser visits ${services.length} services directly to see whether each one works and which country it places you in.`;
 });
 
@@ -477,19 +448,23 @@ const notes = computed(() => {
 
   if (!exits.length) {
     output.push({ text: "No service returned your location.", tone: "" });
-  } else if (exits.length === 1) {
+  }
+  else if (exits.length === 1) {
     output.push({ text: `Every service places you in ${countryName(exits[0].cc)}.`, tone: "ok" });
-  } else {
+  }
+  else {
     const parts = exits.map(
       (exit, index) =>
-        `${countryName(exit.cc)} (${index ? exit.ids.map((id) => byId[id].name).join(", ") : `×${exit.ids.length}`})`,
+        `${countryName(exit.cc)} (${index ? exit.ids.map(id => byId[id].name).join(", ") : `×${exit.ids.length}`})`,
     );
     output.push({ text: `Services place you in different countries: ${parts.join(" · ")}`, tone: "warn" });
   }
 
   const addresses = new Map<string, number>();
   Object.values(verdicts.value).forEach((verdict) => {
-    if (verdict?.ip) addresses.set(verdict.ip, (addresses.get(verdict.ip) ?? 0) + 1);
+    if (verdict?.ip) {
+      addresses.set(verdict.ip, (addresses.get(verdict.ip) ?? 0) + 1);
+    }
   });
   if (addresses.size) {
     output.push({
@@ -503,7 +478,8 @@ const notes = computed(() => {
   const timeZone = browserTimeZoneCountry();
   if (main && timeZone && timeZone === main) {
     output.push({ text: `Your browser's time zone matches ${countryName(main)}.`, tone: "ok" });
-  } else if (main && timeZone) {
+  }
+  else if (main && timeZone) {
     output.push({
       text: `Your browser's time zone is in ${countryName(timeZone)}, but services place you in ${countryName(main)}. AI services may take this as a sign of a proxy.`,
       tone: "warn",
@@ -524,7 +500,9 @@ const start = async () => {
 
   let guess: string | null = null;
   const settle = (service: Service, state: ProbeState) => {
-    if (current !== generation) return;
+    if (current !== generation) {
+      return;
+    }
     verdicts.value = {
       ...verdicts.value,
       [service.id]: judge(service, state, guess),
@@ -535,23 +513,27 @@ const start = async () => {
   const mePromise = fetchMe();
   void maxHops();
 
-  const early = services.filter((service) => !isLate(service));
+  const early = services.filter(service => !isLate(service));
   const late = services.filter(isLate);
   const reachability = Object.fromEntries(
-    late.map((service) => [service.id, ask(service)]),
+    late.map(service => [service.id, ask(service)]),
   );
 
   await Promise.all(
-    early.map(async (service) => settle(service, await ask(service))),
+    early.map(async service => settle(service, await ask(service))),
   );
-  if (current !== generation) return;
+  if (current !== generation) {
+    return;
+  }
 
   const seen = early
-    .map((service) => verdicts.value[service.id])
-    .filter((verdict) => verdict?.cc && verdict.how !== "guess")
-    .map((verdict) => verdict.cc as string);
+    .map(service => verdicts.value[service.id])
+    .filter(verdict => verdict?.cc && verdict.how !== "guess")
+    .map(verdict => verdict.cc as string);
   const me = await mePromise;
-  if (current !== generation) return;
+  if (current !== generation) {
+    return;
+  }
 
   visitor.value = me;
   guess = guessCountry(seen) || me?.country || null;
@@ -566,14 +548,17 @@ const start = async () => {
       if (state.reach) {
         if (service.probe.netflix) {
           Object.assign(state, await netflixCountry(prefer));
-        } else if (service.probe.hops) {
+        }
+        else if (service.probe.hops) {
           state.hops = await addedHops(service.probe.hops, service.probe.zero ? 3 : 0);
         }
       }
       settle(service, state);
     }),
   );
-  if (current !== generation) return;
+  if (current !== generation) {
+    return;
+  }
 
   running.value = false;
   finished.value = true;
@@ -587,3 +572,99 @@ onBeforeUnmount(() => {
   generation += 1;
 });
 </script>
+
+<template>
+  <NetworkToolShell
+    eyebrow="Unlock Check"
+    :title="title"
+    :summary="summary"
+    :kind="kind"
+    :progress-range="[10000, 16000]"
+    :button-text="finished ? 'Check again' : 'Start'"
+    @run="start"
+  >
+    <div class="network-tool-stats" aria-label="Unlock summary">
+      <div v-for="stat in tallyStats" :key="stat.label" class="network-tool-stat">
+        <span>{{ stat.label }}</span>
+        <strong :class="`tool-tone-${stat.tone}`">{{ stat.value }}</strong>
+      </div>
+    </div>
+
+    <div v-if="finished" class="network-tool-toolbar">
+      <ul class="network-tool-notes">
+        <li v-for="note in notes" :key="note.text" :class="note.tone && `tool-tone-${note.tone}`">
+          {{ note.text }}
+          <template v-for="([ip, count], index) in note.ips ?? []" :key="ip">
+            <template v-if="index">
+              ·
+            </template>
+            <VPPlot v-if="masked">
+              {{ ip }}
+            </VPPlot><template v-else>
+              {{ ip }}
+            </template> ×{{ count }}
+          </template>
+        </li>
+      </ul>
+      <button type="button" class="network-tool-secondary-button" @click="masked = !masked">
+        {{ masked ? "Show IPs" : "Hide IPs" }}
+      </button>
+    </div>
+
+    <details
+      v-for="group in groups"
+      :key="group.id"
+      class="network-tool-disclosure"
+      open
+    >
+      <summary>
+        <span>{{ group.title }}</span>
+        <span class="network-tool-count">{{ group.count }}</span>
+      </summary>
+      <div class="network-tool-disclosure-body network-tool-table-wrap">
+        <table class="network-tool-table">
+          <thead>
+            <tr>
+              <th>Service</th>
+              <th>Result</th>
+              <th>Country</th>
+              <th>Evidence</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr v-for="row in group.rows" :key="row.id">
+              <td>
+                <a :href="row.site" class="no-icon" target="_blank" rel="noopener noreferrer">
+                  {{ row.name }}
+                </a>
+              </td>
+              <td :class="`tool-tone-${row.tone}`">
+                {{ row.result }}
+              </td>
+              <td>{{ row.country }}</td>
+              <td>
+                <strong v-if="row.how">{{ row.how }}</strong>
+                <div class="network-tool-detail">
+                  {{ row.why }}
+                  <template v-if="row.ip">
+                    IP <VPPlot v-if="masked">
+                      {{ row.ip }}
+                    </VPPlot><template v-else>
+                      {{ row.ip }}
+                    </template>.
+                  </template>
+                </div>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </details>
+
+    <ul class="network-tool-notes">
+      <li>Your browser contacts each service over the route you normally use for it. Reliability runs from Official API to Its location to Redirect test to Guess.</li>
+      <li>Netflix limits many proxy and data-center IPs to its own shows, and a browser cannot see that.</li>
+      <li>Google locates IPs with its own database, which can disagree with other services, so Gemini may not work even when the result says it does.</li>
+    </ul>
+  </NetworkToolShell>
+</template>

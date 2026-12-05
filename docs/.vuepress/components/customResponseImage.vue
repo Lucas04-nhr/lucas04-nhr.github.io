@@ -1,15 +1,5 @@
-<template>
-  <img
-    :src="src"
-    :alt="alt"
-    :title="title"
-    :style="imageStyle"
-    class="responsive-image"
-  />
-</template>
-
 <script setup lang="ts">
-import { ref, computed, onMounted, onBeforeUnmount } from "vue";
+import { computed, onBeforeUnmount, onMounted, ref } from "vue";
 
 interface Props {
   src: string;
@@ -52,6 +42,16 @@ onBeforeUnmount(() => {
   window.removeEventListener("resize", checkIsMobile);
 });
 </script>
+
+<template>
+  <img
+    :src="src"
+    :alt="alt"
+    :title="title"
+    :style="imageStyle"
+    class="responsive-image"
+  >
+</template>
 
 <style scoped>
 .responsive-image {

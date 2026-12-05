@@ -2,7 +2,7 @@
 title: Hidden Markov Models, PSMC and Local Ancestry
 createTime: 2026/09/30 09:30:50
 permalink: /blog/ku-advbinf-hmm-psmc-local-ancestry/
-excerpt: "This is part of the summary of Advanced Bioinformatics for NGS at KU. The article connects discrete and continuous-time hidden Markov models with the coalescent, PSMC demographic inference, and local ancestry along chromosomes."
+excerpt: This is part of the summary of Advanced Bioinformatics for NGS at KU. The article connects discrete and continuous-time hidden Markov models with the coalescent, PSMC demographic inference, and local ancestry along chromosomes.
 tags:
   - KU
   - Advanced Bioinformatics

@@ -2,7 +2,7 @@
 title: Medicine Exercises
 createTime: 2024/09/09
 permalink: /blog/medicine-exercises/
-excerpt: "Archived medicine exercise and review materials, covering fundamental medical concepts and clinical applications."
+excerpt: Archived medicine exercise and review materials, covering fundamental medical concepts and clinical applications.
 tags:
   - Medicine
   - Review

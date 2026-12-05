@@ -5,7 +5,7 @@ permalink: /blog/ku-advbinf-phylogenetics-tree-inference-comparative-methods/
 tags:
   - KU
   - Advanced Bioinformatics
-excerpt: "This is part of the summary of the course Advanced Bioinformatics for NGS at KU. This article explains how evolutionary trees are inferred, why gene trees can disagree with species trees, and how shared ancestry changes the analysis of traits. A connected guide to substitution models, likelihood, coalescent methods, ancestral reconstruction, PIC, and PGLS."
+excerpt: This is part of the summary of the course Advanced Bioinformatics for NGS at KU. This article explains how evolutionary trees are inferred, why gene trees can disagree with species trees, and how shared ancestry changes the analysis of traits. A connected guide to substitution models, likelihood, coalescent methods, ancestral reconstruction, PIC, and PGLS.
 series: ku-advanced-bioinformatics
 ---
 

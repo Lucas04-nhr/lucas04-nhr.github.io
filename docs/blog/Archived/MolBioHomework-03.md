@@ -2,7 +2,7 @@
 title: Molecular Biology Homework 03
 createTime: 2024/09/19
 permalink: /blog/molecular-biology-homework-03/
-excerpt: "Archived molecular biology homework addressing gene expression regulation and molecular signal transduction pathways."
+excerpt: Archived molecular biology homework addressing gene expression regulation and molecular signal transduction pathways.
 tags:
   - Molecular Biology
   - Homework

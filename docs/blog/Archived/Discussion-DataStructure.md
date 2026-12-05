@@ -2,7 +2,7 @@
 title: Data Structure Q&A
 createTime: 2024/03/18
 permalink: /blog/data-structure-qa/
-excerpt: "Archived discussion and Q&A on data structures, addressing common questions and clarifying complex concepts in the field."
+excerpt: Archived discussion and Q&A on data structures, addressing common questions and clarifying complex concepts in the field.
 tags:
   - Data Structure
   - Review

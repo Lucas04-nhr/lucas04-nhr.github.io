@@ -2,7 +2,7 @@
 title: Molecular Biology Homework 01
 createTime: 2024/09/04
 permalink: /blog/molecular-biology-homework-01/
-excerpt: "Archived molecular biology homework solutions covering fundamental concepts and molecular mechanisms in living systems."
+excerpt: Archived molecular biology homework solutions covering fundamental concepts and molecular mechanisms in living systems.
 tags:
   - Molecular Biology
   - Homework

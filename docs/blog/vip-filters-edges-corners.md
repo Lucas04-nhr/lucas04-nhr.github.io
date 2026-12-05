@@ -1,8 +1,8 @@
 ---
-title: "Image Derivatives, Filters, Edges and Corners"
+title: Image Derivatives, Filters, Edges and Corners
 createTime: 2026/11/25 11:13:25
 permalink: /blog/ku-vip-image-derivatives-filters-edges-corners/
-excerpt: "Image derivatives, linear filtering and Gaussian derivatives, edge and blob detection, and structure-tensor corner detectors, ending with interest points, scale and descriptors for matching."
+excerpt: Image derivatives, linear filtering and Gaussian derivatives, edge and blob detection, and structure-tensor corner detectors, ending with interest points, scale and descriptors for matching.
 tags:
   - KU
   - Vision and Image Processing

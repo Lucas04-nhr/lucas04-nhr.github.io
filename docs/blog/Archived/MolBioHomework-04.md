@@ -2,7 +2,7 @@
 title: Molecular Biology Homework 04
 createTime: 2024/10/03
 permalink: /blog/molecular-biology-homework-04/
-excerpt: "Archived molecular biology homework on advanced topics including genetic engineering and biotechnology applications."
+excerpt: Archived molecular biology homework on advanced topics including genetic engineering and biotechnology applications.
 tags:
   - Molecular Biology
   - Homework

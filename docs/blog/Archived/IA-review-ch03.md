@@ -2,7 +2,7 @@
 title: Instrumental Analysis Chapter 03 Review
 createTime: 2024/04/20
 permalink: /blog/instrumental-analysis-chapter-03-review/
-excerpt: "Archived review notes on Instrumental Analysis Chapter 03, exploring advanced analytical methods and instrument applications."
+excerpt: Archived review notes on Instrumental Analysis Chapter 03, exploring advanced analytical methods and instrument applications.
 tags:
   - Instrumental Analysis
   - Review

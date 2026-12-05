@@ -1,5 +1,5 @@
 ---
-title: "RNA Covariation and NGS Data Analysis"
+title: RNA Covariation and NGS Data Analysis
 createTime: 2026/09/17 09:30:31
 permalink: /blog/ku-bsa-rna-covariation-ngs/
 tags:

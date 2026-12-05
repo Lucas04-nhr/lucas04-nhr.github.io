@@ -2,7 +2,7 @@
 title: Molecular Biology Homework 05
 createTime: 2024/10/12
 permalink: /blog/molecular-biology-homework-05/
-excerpt: "Archived molecular biology homework synthesizing comprehensive knowledge on molecular mechanisms and biological applications."
+excerpt: Archived molecular biology homework synthesizing comprehensive knowledge on molecular mechanisms and biological applications.
 tags:
   - Molecular Biology
   - Homework

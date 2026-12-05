@@ -2,7 +2,7 @@
 title: Molecular Biology Homework 02
 createTime: 2024/09/12
 permalink: /blog/molecular-biology-homework-02/
-excerpt: "Archived molecular biology homework exploring DNA, RNA, and protein synthesis mechanisms and their biological significance."
+excerpt: Archived molecular biology homework exploring DNA, RNA, and protein synthesis mechanisms and their biological significance.
 tags:
   - Molecular Biology
   - Homework

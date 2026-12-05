@@ -2,7 +2,7 @@
 title: Note of SNP Evolution Project
 createTime: 2026/02/02 10:02:12
 permalink: /blog/snp-evolution/
-excerpt: "A brief note on the SNP evolution project, discussing its objectives, methodologies, and expected outcomes in the field of genomics."
+excerpt: A brief note on the SNP evolution project, discussing its objectives, methodologies, and expected outcomes in the field of genomics.
 tags:
   - BGI Nutrition
   - Graduation Thesis

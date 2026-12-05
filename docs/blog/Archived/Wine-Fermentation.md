@@ -2,7 +2,7 @@
 title: Wine Fermentation
 createTime: 2024/02/29
 permalink: /blog/wine-fermentation/
-excerpt: "Archived presentation on wine fermentation processes, covering biochemical mechanisms and biotechnological applications in winemaking."
+excerpt: Archived presentation on wine fermentation processes, covering biochemical mechanisms and biotechnological applications in winemaking.
 tags:
   - Biochemistry
   - Presentation

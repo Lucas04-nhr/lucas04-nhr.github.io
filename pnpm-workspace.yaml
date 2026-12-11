@@ -2,10 +2,10 @@ allowBuilds:
   core-js: true
   esbuild: true
 minimumReleaseAgeExclude:
-  - '@vuepress-plume/plugin-fonts@1.0.0-rc.203 || 1.0.0-rc.204 || 1.0.0-rc.208 || 1.0.0-rc.209 || 1.0.0-rc.210 || 1.0.0-rc.211 || 1.0.0-rc.212 || 1.0.0-rc.213 || 1.0.0-rc.215 || 1.0.0-rc.216 || 1.0.0-rc.219'
-  - '@vuepress-plume/plugin-search@1.0.0-rc.203 || 1.0.0-rc.204 || 1.0.0-rc.208 || 1.0.0-rc.209 || 1.0.0-rc.210 || 1.0.0-rc.211 || 1.0.0-rc.212 || 1.0.0-rc.213 || 1.0.0-rc.215 || 1.0.0-rc.216 || 1.0.0-rc.219'
-  - vuepress-plugin-md-power@1.0.0-rc.203 || 1.0.0-rc.204 || 1.0.0-rc.208 || 1.0.0-rc.209 || 1.0.0-rc.210 || 1.0.0-rc.211 || 1.0.0-rc.212 || 1.0.0-rc.213 || 1.0.0-rc.215 || 1.0.0-rc.216 || 1.0.0-rc.219
-  - vuepress-theme-plume@1.0.0-rc.203 || 1.0.0-rc.204 || 1.0.0-rc.208 || 1.0.0-rc.209 || 1.0.0-rc.210 || 1.0.0-rc.211 || 1.0.0-rc.212 || 1.0.0-rc.213 || 1.0.0-rc.215 || 1.0.0-rc.216 || 1.0.0-rc.219
+  - '@vuepress-plume/plugin-fonts@1.0.0-rc.203 || 1.0.0-rc.204 || 1.0.0-rc.208 || 1.0.0-rc.209 || 1.0.0-rc.210 || 1.0.0-rc.211 || 1.0.0-rc.212 || 1.0.0-rc.213 || 1.0.0-rc.215 || 1.0.0-rc.216 || 1.0.0-rc.219 || 1.0.0-rc.221'
+  - '@vuepress-plume/plugin-search@1.0.0-rc.203 || 1.0.0-rc.204 || 1.0.0-rc.208 || 1.0.0-rc.209 || 1.0.0-rc.210 || 1.0.0-rc.211 || 1.0.0-rc.212 || 1.0.0-rc.213 || 1.0.0-rc.215 || 1.0.0-rc.216 || 1.0.0-rc.219 || 1.0.0-rc.221'
+  - vuepress-plugin-md-power@1.0.0-rc.203 || 1.0.0-rc.204 || 1.0.0-rc.208 || 1.0.0-rc.209 || 1.0.0-rc.210 || 1.0.0-rc.211 || 1.0.0-rc.212 || 1.0.0-rc.213 || 1.0.0-rc.215 || 1.0.0-rc.216 || 1.0.0-rc.219 || 1.0.0-rc.221
+  - vuepress-theme-plume@1.0.0-rc.203 || 1.0.0-rc.204 || 1.0.0-rc.208 || 1.0.0-rc.209 || 1.0.0-rc.210 || 1.0.0-rc.211 || 1.0.0-rc.212 || 1.0.0-rc.213 || 1.0.0-rc.215 || 1.0.0-rc.216 || 1.0.0-rc.219 || 1.0.0-rc.221
   - '@vuepress/helper@2.0.0-rc.134'
   - '@vuepress/highlighter-helper@2.0.0-rc.134'
   - '@vuepress/plugin-cache@2.0.0-rc.134'
@@ -39,14 +39,12 @@ minimumReleaseAgeExclude:
   - '@vue/shared@3.5.45'
   - vue@3.5.45
 overrides:
-  rolldown: 1.2.16
+  rolldown: 1.4.0
   webworkify-webpack: 2.1.5
 peerDependencyRules:
   allowedVersions:
     # vuepress-theme-plume requires katex ^0.19, while @vuepress/plugin-markdown-math still declares ^0.16 || ^0.18
     '@vuepress/plugin-markdown-math>katex': '0.19'
-    # @mdit/* plugins declare markdown-it ^15, but VuePress and @mdit-vue still depend on markdown-it 14
-    markdown-it: '14'
 permissions:
   vuepress-theme-plume:
     skills: [vuepress-plume-config, vuepress-plume-markdown]

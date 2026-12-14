@@ -38,13 +38,6 @@ minimumReleaseAgeExclude:
   - '@vue/server-renderer@3.5.45'
   - '@vue/shared@3.5.45'
   - vue@3.5.45
-overrides:
-  rolldown: 1.4.0
-  webworkify-webpack: 2.1.5
-peerDependencyRules:
-  allowedVersions:
-    # vuepress-theme-plume requires katex ^0.19, while @vuepress/plugin-markdown-math still declares ^0.16 || ^0.18
-    '@vuepress/plugin-markdown-math>katex': '0.19'
 permissions:
   vuepress-theme-plume:
     skills: [vuepress-plume-config, vuepress-plume-markdown]

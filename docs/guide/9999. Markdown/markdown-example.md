@@ -290,6 +290,14 @@ app.appendChild(window.document.createElement("small")).textContent = a;
 :::
 ::::
 
+
+**code symbols：**
+
+```
+@ $ % & Q ->
+ijklx
+```
+
 **tab card：**
 
 ::: tabs

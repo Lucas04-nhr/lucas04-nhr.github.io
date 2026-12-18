@@ -229,8 +229,21 @@ jobs:
         env:
           NODE_OPTIONS: --max_old_space_size=8192
         run: |
+          set -o pipefail
           pnpm approve-builds --all
-          pnpm run docs:build
+          pnpm run docs:build 2>&1 | tee "$RUNNER_TEMP/build.log"
+
+      # VuePress exits with 0 even if pages throw during SSR, so broken pages would be deployed
+      - name: Check build log for SSR errors
+        run: |
+          log=$(sed $'s/\x1b\\[[0-9;]*m//g' "$RUNNER_TEMP/build.log")
+          errors=$(grep -E '^[[:space:]]*[A-Za-z]*Error: |is called without provider' <<< "$log" || true)
+          if [ -n "$errors" ]; then
+            sort <<< "$errors" | uniq -c | sort -rn | head -n 20
+            echo "::error title=SSR errors::Pages threw $(grep -c '' <<< "$errors") error(s) while rendering. The site was not deployed."
+            exit 1
+          fi
+          echo "No SSR errors found."
 
       - name: Configure Pages
         uses: actions/configure-pages@v6

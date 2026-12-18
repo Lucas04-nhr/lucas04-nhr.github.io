@@ -1,6 +1,6 @@
 :root {
-  --vp-font-family-mono: "Maple Mono NF CN", "Maple Mono", ui-monospace,
-    SFMono-Regular, SFMono-Medium, SFMono, Menlo, Monaco, Consolas,
+  --vp-font-family-mono: "Maple Mono NF CN", "Maple Mono", "Maple Mono Normal",
+    ui-monospace, SFMono-Regular, SFMono-Medium, SFMono, Menlo, Monaco, Consolas,
     "Liberation Mono", "Courier New", monospace;
   --vp-font-weight-mono: 500;
 

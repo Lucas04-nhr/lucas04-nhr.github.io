@@ -109,17 +109,7 @@
   border-radius: var(--radius-sm);
 }
 
-/* Hide the "Powered by Algolia" logo in the modal footer. */
-.DocSearch-Footer .DocSearch-Logo {
-  display: none;
-}
-
-/* On phones DocSearch already hides the key hints, so without the logo the footer is an empty bar. */
 @media (width <= 768px) {
-  .DocSearch-Footer:not(:has(.DocSearch-Footer-Action)) {
-    display: none;
-  }
-
   .DocSearch-Modal {
     border: 0;
   }

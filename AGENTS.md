@@ -157,7 +157,7 @@ The network tools use the Cloudflare Worker at `ip.lucas04.top`, whose source is
 - VuePress automatically fills in titles and creation times. After an authorized server start or build, check for unrelated Markdown changes only when such checks are also authorized. Handle only changes introduced by the task and preserve user edits.
 - Report what changed, which authorized checks ran, and what remains unverified. If no verification was authorized, state that none was performed.
 - Pushing to `main` currently triggers deployment. The workflow runs `lint:fm`, `lint:md`, and `lint:code` first and deploys only if all three pass; otherwise it sends a ServerChan push naming the failed checks. Keep commits, pushes, publishing, and dependency upgrades within the user's requested scope; completing a local edit does not itself authorize deployment.
-- When the user explicitly asks Codex/Claude Code to push changes, include `Co-authored-by: Codex <noreply@openai.com>` or `Co-authored-by: Claude <noreply@anthropic.com>` in the commits created for that push by default, unless the user requests otherwise.
+- Never add a `Co-authored-by` trailer or any other AI attribution to commits unless the user explicitly requests it. Permission to commit or push does not imply permission to add one.
 
 ## Commit Conventions
 

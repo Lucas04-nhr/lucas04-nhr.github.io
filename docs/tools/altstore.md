@@ -47,6 +47,7 @@ https://static.lucas04.top/altstore.json
 | App | Description | Requirements |
 | --- | --- | --- |
 | [GestaltX](https://github.com/Lucas04-nhr/GestaltX) | My unofficial fork of [huamidev/GestaltX](https://github.com/huamidev/GestaltX), a MobileGestalt editor with region-code tweaks, device presets, a field editor and automatic backups. The fork adds a unified Backups tab, a read-only check for unofficial settings, and builds with the App Group entitlements embedded. | Installs on iOS 26.0+; editing MobileGestalt on the device requires iOS / iPadOS 27.x. |
+| [WQ Files](https://github.com/kolbicz/WQFiles) | A file browser, app data manager and cache cleaner that reaches other apps' containers through sandbox escapes, without a jailbreak. It can change or delete other apps' data, so back up first. | iOS 15.0+; on iOS 26, and iOS 27 up to 27.3 beta 1, sign it with an App Group for full access. |
 | [LiveContainer](https://github.com/LiveContainer/LiveContainer) | Runs iOS apps without actually installing them. This is the standalone build, without the built-in SideStore. | iOS 15.0+ |
 | [SideStore](https://github.com/SideStore/SideStore) | An untethered alternative app store that re-signs and refreshes apps with your own Apple ID, without AltServer. | iOS 15.0+ |
 | [Kelivo](https://github.com/Chevey339/kelivo) | A Flutter LLM chat client for mobile and desktop. | iOS 15.0+ |
@@ -70,7 +71,7 @@ GestaltX changes system capability flags, and the effects depend on the device a
 
 The full AltGallery list is included as published. See the [AltGallery README](https://github.com/bebound/AltGallery#available-apps) for the current list. To request an app there, open an issue in that repository.
 
-If an app in my picks has the same bundle identifier as an AltGallery app, my entry is used. Asspp and Zhihu-- are listed this way: AltGallery also has them, but their versions here come straight from the projects' GitHub Releases. The Zhihu-- entry here also declares the app's privacy permissions and its iOS 16.4 requirement, which AltGallery's entry leaves out. This is also why AltGallery's LiveContainer+SideStore is not listed: it shares a bundle identifier with the standalone LiveContainer above, and one source can list only one of them.
+If an app in my picks has the same bundle identifier as an AltGallery app, my entry is used. Asspp, Zhihu-- and WQ Files are listed this way: AltGallery also has them, but their versions here come straight from the projects' GitHub Releases. The Zhihu-- entry here also declares the app's privacy permissions and its iOS 16.4 requirement, which AltGallery's entry leaves out. The WQ Files entry lists its actual minimum, iOS 15.0, where AltGallery's says 26.0. This is also why AltGallery's LiveContainer+SideStore is not listed: it shares a bundle identifier with the standalone LiveContainer above, and one source can list only one of them.
 
 ## Updates {#updates}
 

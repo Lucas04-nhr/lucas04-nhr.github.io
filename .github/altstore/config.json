@@ -40,6 +40,33 @@
       }
     },
     {
+      "github": "kolbicz/WQFiles",
+      "assetPattern": "^WQFiles\\.ipa$",
+      "maxVersions": 5,
+      "minOSVersion": "15.0",
+      "app": {
+        "name": "WQ Files",
+        "bundleIdentifier": "cz.kolbi.wqfiles",
+        "developerName": "kolbicz",
+        "subtitle": "File browser and app data manager for iOS 15 to 27",
+        "localizedDescription": "A file browser, app data manager and cache cleaner that reaches other apps' containers without a jailbreak or kernel exploit, through the worse_query and hotd0g sandbox escapes. It can edit plist, hex and SQLite files, and back up, restore or clear app data.\n\nRequires iOS / iPadOS 15 or later; Shortcuts actions need iOS 16.\n\n• iOS 26, and iOS 27 up to 27.3 beta 1: uses worse_query, which needs an App Group. AltStore and SideStore set it up themselves. Without one, the app falls back to hotd0g.\n• iOS 15 to 18, and iOS 27.3 beta 2 or later: uses hotd0g, which needs an application-identifier that matches the installed bundle ID. On iOS 18 and 27 it also needs iCloud Drive turned on, or a folder chosen once in hotd0g Local Setup.\n\nWith TrollStore, install WQFiles-trollstore.tipa from the project's GitHub Releases instead.\n\nThe app can change or delete other apps' data. Back up first, and use it only on devices you own or are authorized to manage.",
+        "iconURL": "https://raw.githubusercontent.com/kolbicz/WQFiles/main/icons/AppIcon1024.png",
+        "screenshots": [
+          "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/WQFiles/images/home.webp"
+        ],
+        "appPermissions": {
+          "entitlements": [
+            "com.apple.security.application-groups"
+          ],
+          "privacy": {
+            "NSLocalNetworkUsageDescription": "Wi-Fi Sharing lets browsers on your network open the folder you share."
+          }
+        },
+        "tintColor": "#1E8FC7",
+        "category": "utilities"
+      }
+    },
+    {
       "github": "LiveContainer/LiveContainer",
       "assetPattern": "^LiveContainer\\.ipa$",
       "maxVersions": 5,

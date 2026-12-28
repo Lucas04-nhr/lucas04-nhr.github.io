@@ -13,6 +13,14 @@ copyright: false
 </picture>
 :::
 
+<p align="center">
+    <img src="https://komarev.com/ghpvc/?username=lucas04-nhr&label=Profile%20views&color=0e75b6&style=flat" alt="lucas04-nhr" />
+    <img alt="GitHub User's stars" src="https://img.shields.io/github/stars/Lucas04-nhr?style=flat">
+    <img alt="GitHub followers" src="https://img.shields.io/github/followers/Lucas04-nhr?style=flat">
+</p>
+
+---
+
 I'm Haoran Nie (Lucas), an MSc Bioinformatics student at the University of Copenhagen (Københavns Universitet, KU). I'm interested in microbial genomics, microbiome metabolic modelling, and evolutionary bioinformatics.
 
 This blog is where I keep my course notes, analyses, and notes on the tools I build and use.
@@ -47,9 +55,60 @@ The first three are coursework from Advanced Bioinformatics for NGS at KU.
 
 ## Tools I Use {#technologies}
 
+::: flex around end
+
+![Cloudflare](https://github.com/Lucas04-nhr/ServiceLogos/blob/main/Cloudflare/Cloudflare.png?raw=true)
+
+![Flutter](https://github.com/Lucas04-nhr/ServiceLogos/blob/main/Flutter/FlutterTransparent.png?raw=true)
+
+![GitHub](https://github.com/Lucas04-nhr/ServiceLogos/blob/main/GitHub/GitHub.png?raw=true)
+
+![GitLab](https://github.com/Lucas04-nhr/ServiceLogos/blob/main/GitLab/GitLab.png?raw=true)
+
+:::
+
+::: flex around end
+
+![HTML](https://github.com/Lucas04-nhr/ServiceLogos/blob/main/Html/HTML.png?raw=true)
+
+![Node.js](https://github.com/Lucas04-nhr/ServiceLogos/blob/main/Node.js/Node.js.png?raw=true)
+
+![Photoshop](https://github.com/Lucas04-nhr/ServiceLogos/blob/main/Photoshop/Photoshop.png?raw=true)
+
+![Python](https://github.com/Lucas04-nhr/ServiceLogos/blob/main/Python/Python.png?raw=true)
+
+:::
+
+::: flex around end
+
+![R](https://github.com/Lucas04-nhr/ServiceLogos/blob/main/Rstudio/RStudio.png?raw=true)
+
+![Ubuntu](https://github.com/Lucas04-nhr/ServiceLogos/blob/main/Ubuntu/Ubuntu.png?raw=true)
+
+![VisualStudioCode](https://github.com/Lucas04-nhr/ServiceLogos/blob/main/VisualStudioCode/VisualStudioCode.png?raw=true)
+
+![Vue](https://github.com/Lucas04-nhr/ServiceLogos/blob/main/Vue/Vue.png?raw=true)
+
+:::
+
 - **Languages:** Python, R, shell, JavaScript, and TypeScript.
 - **Bioinformatics:** SAMtools, PSMC, NGSadmix, hmmix, IQ-TREE, MUMmer, and SnpEff.
 - **Web and infrastructure:** Vue, VuePress, Cloudflare, GitHub Actions, and Linux servers.
+
+::: note
+
+Thanks to [@sawaratsuki1004](https://twitter.com/sawaratsuki1004) for creating the Service Logos repository, which provides these awesome technology logos!
+
+<LinkCard
+  icon="mdi:twitter"
+  title="Twitter"
+  href="https://twitter.com/sawaratsuki1004" >
+
+Creator's Twitter Profile
+
+</LinkCard>
+
+:::
 
 ## Let's Connect {#connect}
 

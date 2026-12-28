@@ -31,6 +31,7 @@ import { installContentInteractionGuards } from "./theme/utils/contentInteractio
 import { initializeDebugPreference } from "./theme/utils/debugPreference";
 import { initializeScriptPreference } from "./theme/utils/localeScriptPreference";
 import { initializeMathFontPreference } from "./theme/utils/mathFontPreference";
+import { installShortLinkTracking } from "./theme/utils/shortLinkTracking";
 import { initializeThemeAppearancePreference } from "./theme/utils/themeAppearancePreference";
 // import CustomComponent from './theme/components/Custom.vue'
 import "./theme/styles/fonts_body.css";
@@ -167,6 +168,7 @@ export default defineClientConfig({
     initializeScriptPreference();
     initializeThemeAppearancePreference();
     initializeInternalRuleBypassPreference();
+    installShortLinkTracking();
     installContentInteractionGuards();
     initializeDebugPreference();
     initializeAiAssistantPreference();

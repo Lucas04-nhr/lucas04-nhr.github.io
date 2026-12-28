@@ -1,6 +1,6 @@
 ---
 title: Content-Based Image Retrieval with Bags of Visual Words
-createTime: 2026/12/28 13:48:17
+createTime: 2026/12/12 13:48:17
 permalink: /blog/ku-vip-content-based-image-retrieval/
 excerpt: How local descriptors are clustered into a visual vocabulary, how images become histograms of visual words, and how tf-idf weighting and histogram distances rank a database against a query image.
 tags:

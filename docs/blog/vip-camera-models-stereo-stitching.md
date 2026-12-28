@@ -1,6 +1,6 @@
 ---
 title: Camera Models, Stereo and Image Stitching
-createTime: 2026/12/28 13:48:18
+createTime: 2026/12/19 13:48:18
 permalink: /blog/ku-vip-camera-models-stereo-stitching/
 excerpt: Homogeneous coordinates and the camera matrix, linear calibration with SVD, triangulation, stereo correspondence and epipolar geometry, and homographies for rectification and stitching.
 tags:

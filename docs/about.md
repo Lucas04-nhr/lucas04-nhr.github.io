@@ -99,13 +99,13 @@ You can contact me via [email](https://go.lucas04.top/connect){.no-icon}, and so
 <LinkCard
   icon="mdi:twitter"
   title="Twitter"
-  href="https://twitter.com/__lucas04__" >
+  href="https://go.lucas04.top/twitter" >
 </LinkCard>
 
 <LinkCard
   icon="ri:bluesky-fill"
   title="Bluesky"
-  href="https://bsky.app/profile/lucas.lucas04.top" >
+  href="https://go.lucas04.top/bluesky" >
 </LinkCard>
 
 <!-- 
@@ -125,24 +125,24 @@ You can contact me via [email](https://go.lucas04.top/connect){.no-icon}, and so
 <LinkCard
   icon="ic:baseline-discord"
   title="Discord"
-  href="https://discord.com/users/1078951739576815626" >
+  href="https://go.lucas04.top/discord" >
 </LinkCard>
 
 <LinkCard
   icon="mingcute:bilibili-line"
   title="Bilibili"
-  href="https://space.bilibili.com/474539451" >
+  href="https://go.lucas04.top/bilibili" >
 </LinkCard>
 
 <LinkCard
   icon="ri:zhihu-fill"
   title="Zhihu"
-  href="https://www.zhihu.com/people/NHR-zh-cn" >
+  href="https://go.lucas04.top/zhihu" >
 </LinkCard>
 
 ## Contact Me {#contact}
 
-If you have any questions regarding my products, such as [New API self-hosted](https://chat.lucas04.top), or if you have any inquiries about my projects, feel free to reach out to me via [email](mailto:lucas@lucas04.top){.no-icon}. I will do my best to respond promptly and assist you with any concerns you may have.
+If you have any questions regarding my products, such as [New API self-hosted](https://go.lucas04.top/chat), or if you have any inquiries about my projects, feel free to reach out to me via [email](https://go.lucas04.top/connect){.no-icon}. I will do my best to respond promptly and assist you with any concerns you may have.
 
 ## Support {#support}
 

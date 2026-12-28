@@ -50,5 +50,16 @@ list:
       -
         icon: mdi:twitter
         link: https://twitter.com/lwstkhyl
+  -
+    name: Louis
+    link: https://louis-wemby.github.io/
+    avatar: https://github.com/Louis-wemby.png
+    socials:
+      -
+        icon: github
+        link: https://github.com/Louis-wemby
+      -
+        icon: mdi:twitter
+        link: https://twitter.com/yihanlouisxiong
 ---
 

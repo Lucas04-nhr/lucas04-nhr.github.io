@@ -102,15 +102,3 @@ series: graduation-thesis
     通过 Bootstrap 支持率、与已知分类一致性、交叉工具验证（如 `IQ-TREE` vs `RAxML`）；模拟数据测试管道准确率；与文献树比较（如特定病原体进化）。具体的指标包括 Bootstrap 值，以及树的拓扑一致性等。
 
 :::
-
-## 演示文稿 {#slides}
-
-::: info
-The name section in the PDF file is redacted to protect privacy.
-:::
-
-<LinkCard
-  icon="ic:baseline-picture-as-pdf"
-  title="View the PDF version of the presentation"
-  href="https://go.lucas04.top/Gc63AX" >
-</LinkCard>

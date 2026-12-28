@@ -21,26 +21,21 @@ copyright: false
 
 ---
 
-I'm a passionate graduate student at University of Copenhagen (Københavns Universitet, KU), majoring in Bioinformatics.
+I'm Lucas, an MSc Bioinformatics student at the University of Copenhagen (Københavns Universitet, KU). I'm interested in microbial genomics, microbiome metabolic modelling, and evolutionary bioinformatics.
 
 ## About Me {#basic}
 
-- 🎓 **Education:** Studying Bioinformatics at UCPH.
-- 💻 **Programming Languages:** Proficient in Python and C++, and actively engaged in crafting interesting projects.
-- 📊 **Data Analysis:** Utilizing R for in-depth analysis and visualization of biological data.
-- 🌐 **Web Development:** Experienced in JavaScript and contributed to building Wiki web pages for iGEM HUST-China [2023](https://2023.igem.wiki/hust-china), [2024](https://2024.igem.wiki/hust-china), also be an advisor to build Wiki web pages for iGEM HUST-China [2025](https://2025.igem.wiki/hust-china).
+- **Education:** I started the MSc in Bioinformatics at KU in autumn 2026. Before that, I completed my undergraduate degree in Bioinformatics at Huazhong University of Science and Technology (HUST).
+- **Programming:** I use Python, R, and shell on Linux servers for everyday work.
+- **Web development:** I work with JavaScript, TypeScript, and Vue. I helped build the iGEM HUST-China wikis in [2023](https://2023.igem.wiki/hust-china) and [2024](https://2024.igem.wiki/hust-china), and advised the team on its [2025](https://2025.igem.wiki/hust-china) wiki.
 
-## What I Do {#what-i-do}
+## Research {#research}
 
-I enjoy exploring the intersection of biology and technology, constantly seeking innovative ways to apply programming skills to solve biological challenges. Whether it's coding algorithms, analyzing datasets, or creating web pages, I'm always up for a coding adventure.
+My research interests cover three related areas:
 
-## Currently Exploring {#currently-exploring}
-
-I am currently diving deeper into the realms of bioinformatics, exploring new tools and technologies to enhance my understanding and skills in the field. Additionally, I'm keen on expanding my knowledge in JavaScript and web development.
-
-By the time, I'm also learning about the basics of machine learning and artificial intelligence, as well as basic knowledge of computer science, mainly focusing on front-end development using `vue.js`. I hope to integrate these skills with my bioinformatics knowledge to create innovative solutions.
-
-In my GitHub repositories, you can find a range of interesting projects, covering everything from basic bioinformatics tools to complex data analysis projects. These projects reflect my efforts to integrate technology with biology.
+- **Microbial genomics:** reconstructing microbial genomes from metagenomic data and comparing the functions they encode.
+- **Microbiome metabolic modelling:** using genome-scale metabolic models to study what individual microbes can do and how they interact as a community.
+- **Evolutionary bioinformatics:** using genomic variation to study how bacteria evolve and how strains are related. My undergraduate thesis was on SNP-based analysis of bacterial evolution.
 
 ## Technologies I Use {#technologies}
 

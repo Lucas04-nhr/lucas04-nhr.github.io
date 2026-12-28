@@ -35,15 +35,15 @@ If you find my work helpful and would like to support me, consider buying me a c
 
 ::: flex center start
 
-@[qrcode svg title="Patreon" align="center" dark="#1266AF" light="#EFF0F3"](https://patreon.com/lucas04)
+@[qrcode svg title="Patreon" align="center" dark="#1266AF" light="#EFF0F3"](https://go.lucas04.top/patreon?utm_source=blog)
 
 @[qrcode svg title="Alipay" align="center" dark="#015FFF" light="#EFF0F3"](https://qr.alipay.com/fkx13803nlme01oxzv3n7a7)
 
-@[qrcode svg title="Afdian" align="center" dark="#58CDF0" light="#EFF0F3"](https://afdian.com/a/lucas04)
+@[qrcode svg title="Afdian" align="center" dark="#58CDF0" light="#EFF0F3"](https://go.lucas04.top/afdian?utm_source=blog)
 
-@[qrcode svg title="Ko-Fi" align="center" dark="#FF7900" light="#EFF0F3"](https://ko-fi.com/lucas04)
+@[qrcode svg title="Ko-Fi" align="center" dark="#FF7900" light="#EFF0F3"](https://go.lucas04.top/ko-fi?utm_source=blog)
 
-@[qrcode svg title="Buy me a Coffee" align="center" dark="#FFDD04" light="#EFF0F3"](https://buymeacoffee.com/lucas04)
+@[qrcode svg title="Buy me a Coffee" align="center" dark="#FFDD04" light="#EFF0F3"](https://go.lucas04.top/buymeacoffee?utm_source=blog)
 
 :::
 
@@ -54,25 +54,25 @@ If you find my work helpful and would like to support me, consider buying me a c
   <LinkCard
     icon="ph:patreon-logo-fill"
     title="Patreon"
-    href="https://patreon.com/lucas04" >
+    href="https://go.lucas04.top/patreon" >
   </LinkCard>
 
   <LinkCard
     icon="simple-icons:afdian"
     title="Afdian"
-    href="https://afdian.com/a/lucas04" >
+    href="https://go.lucas04.top/afdian" >
   </LinkCard>
 
   <LinkCard
     icon="cib:ko-fi"
     title="Ko-Fi"
-    href="https://ko-fi.com/lucas04" >
+    href="https://go.lucas04.top/ko-fi" >
   </LinkCard>
 
   <LinkCard
     icon="simple-icons:buymeacoffee"
     title="Buy me a Coffee"
-    href="https://buymeacoffee.com/lucas04" >
+    href="https://go.lucas04.top/buymeacoffee" >
   </LinkCard>
 
 - I hate Weixin/WeChat due to several reasons, so no QR code for Weixin Pay.

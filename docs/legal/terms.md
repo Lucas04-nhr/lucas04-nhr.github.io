@@ -11,7 +11,7 @@ createTime: 2026/06/29 11:17:20
 ## Introduction & Acceptance of Terms
 
 Welcome to Lucas's Shop ("Lucas's Shop" / "we" / "us" / "our"), an individual / sole trader operating under the laws of mainland China & Hong Kong SAR.
-These Terms of Service ("Terms") govern your access to and use of our AI-powered services, including New API self-hosted, available [here](https://chat.lucas04.top) (the "Service"). They apply only to the Service. Articles and tools elsewhere on `lucas04.top` are covered by the [Copyright Statement](/legal/copyright/) and [Privacy Policy](/legal/privacy/).
+These Terms of Service ("Terms") govern your access to and use of our AI-powered services, including New API self-hosted, available [here](https://go.lucas04.top/chat) (the "Service"). They apply only to the Service. Articles and tools elsewhere on `lucas04.top` are covered by the [Copyright Statement](/legal/copyright/) and [Privacy Policy](/legal/privacy/).
 
 By creating an account, subscribing to any plan, purchasing credits, or otherwise using the Service, you confirm that you: (a) are at least 18 years of age; (b) have read, understood, and agree to be bound by these Terms; (c) agree to our Privacy Policy; and (d) are authorized to enter into this agreement on behalf of yourself or any organization you represent.
 
@@ -55,7 +55,7 @@ If you register on behalf of a company or organization, you represent that you h
 
 ## Plans & Credits
 
-We offer both subscription plans and credit packages. For current plan details and pricing, please visit [here](https://chat.lucas04.top/wallet).
+We offer both subscription plans and credit packages. For current plan details and pricing, please visit [here](https://go.lucas04.top/chat-wallet).
 
 ## Billing & Payment
 

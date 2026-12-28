@@ -9,11 +9,11 @@ Here lists some of my products and services that you can buy via ::simple-icons:
 
 ## Monthly Subscription {#monthly-subscription}
 
-Click [here](https://www.patreon.com/lucas04) to support me on Patreon and gain access to exclusive content, early releases, and behind-the-scenes updates.
+Click [here](https://go.lucas04.top/patreon) to support me on Patreon and gain access to exclusive content, early releases, and behind-the-scenes updates.
 
 <LinkCard
   title="Patreon Profile"
-  href="https://www.patreon.com/lucas04" >
+  href="https://go.lucas04.top/patreon" >
 </LinkCard>
 
 ## One-time Payment {#one-time-payment}
@@ -22,5 +22,5 @@ Click [here](https://www.patreon.com/lucas04) to support me on Patreon and gain 
 
 <LinkCard
   title="Buy via Patreon"
-  href="https://www.patreon.com/posts/guidance-related-151124855" >
+  href="https://go.lucas04.top/patreon-hust-gp" >
 </LinkCard>

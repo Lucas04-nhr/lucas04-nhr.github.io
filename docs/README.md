@@ -37,6 +37,6 @@ config:
         - theme: alt
           icon: mdi:github
           text: Source Code →
-          link: https://github.com/Lucas04-nhr/lucas04-nhr.github.io
+          link: https://go.lucas04.top/blog-source
 title: Home
 ---

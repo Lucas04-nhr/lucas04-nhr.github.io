@@ -19,7 +19,7 @@ const locale = computed(() => locales[lang.value]);
 
 <template>
   <div class="aside-nav-wrapper">
-    <VPLink class="link" no-icon href="https://github.com/lucas04-nhr/lucas04-nhr.github.io">
+    <VPLink class="link" no-icon href="https://go.lucas04.top/blog-source">
       <icon name="mdi:github" />
       <span class="link-text">{{ locale.gh }}</span>
       <span class="vpi-arrow-right" />

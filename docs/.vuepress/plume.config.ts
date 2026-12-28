@@ -36,10 +36,10 @@ export default defineThemeConfig({
   appearance: true, // 配置 深色模式
 
   social: [
-    { icon: "github", link: "https://github.com/Lucas04-nhr" },
-    { icon: "mdi:twitter", link: "https://twitter.com/__Lucas04__" },
-    { icon: "mdi:linkedin", link: "https://linkedin.com/in/lucas04" },
-    { icon: "bluesky", link: "https://bsky.app/profile/lucas.lucas04.top" },
+    { icon: "github", link: "https://go.lucas04.top/github" },
+    { icon: "mdi:twitter", link: "https://go.lucas04.top/twitter" },
+    { icon: "mdi:linkedin", link: "https://go.lucas04.top/linkedin" },
+    { icon: "bluesky", link: "https://go.lucas04.top/bluesky" },
     // { icon: "gitlab", link: "https://gitlab.com/Lucas04" },
     // { icon: "bilibili", link: "https://space.bilibili.com/474539451" },
     // { icon: "zhihu", link: "https://www.zhihu.com/people/NHR-zh-cn" },
@@ -151,7 +151,7 @@ export default defineThemeConfig({
         message:
           "Powered by <a target=\"_blank\" href=\"https://v2.vuepress.vuejs.org/\">VuePress</a> & <a target=\"_blank\" href=\"https://theme-plume.vuejs.press\">vuepress-theme-plume</a> <br>",
         copyright:
-          "All the contents are produced by Lucas under <a href=\"https://creativecommons.org/licenses/by-nc-sa/4.0/\" target=\"_blank\">CC BY-NC-SA 4.0</a> unless otherwise noted. <br> <span id=\"beian-cn\" style=\"display:none\"><a target=\"_blank\" href=\"https://beian.miit.gov.cn/\">赣 ICP 备 2025066001 号</a><br></span> See <a target=\"_blank\" href=\"https://status.lucas04.top/\">here</a> for page status information",
+          "All the contents are produced by Lucas under <a href=\"https://creativecommons.org/licenses/by-nc-sa/4.0/\" target=\"_blank\">CC BY-NC-SA 4.0</a> unless otherwise noted. <br> <span id=\"beian-cn\" style=\"display:none\"><a target=\"_blank\" href=\"https://beian.miit.gov.cn/\">赣 ICP 备 2025066001 号</a><br></span> See <a target=\"_blank\" href=\"https://go.lucas04.top/status\">here</a> for page status information",
       },
     },
   },

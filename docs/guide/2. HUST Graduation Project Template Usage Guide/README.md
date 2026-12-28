@@ -60,7 +60,7 @@ comments: false
 <LinkCard
   icon="ic:outline-file-download"
   title="下载"
-  href="https://github.com/Lucas04-nhr/HUST-GP-Template/releases" >
+  href="https://go.lucas04.top/hust-gp-releases" >
   
   点击卡片前往 GitHub 仓库的 Relese 页面，下载**最新版本**的模板并完成解压
 
@@ -170,7 +170,7 @@ latexmk sample.tex
 
 ## 问题反馈 {#issue-feedback}
 
-如果在使用过程中遇到任何问题，请先查看 [FAQ](/docs/hust-gp-template/faqs/) 页面，如果页面中没有你所遇到的情形，欢迎前往本仓库的 [Issues](https://github.com/Lucas04-nhr/HUST-GP-template/issues) 页面进行反馈。
+如果在使用过程中遇到任何问题，请先查看 [FAQ](/docs/hust-gp-template/faqs/) 页面，如果页面中没有你所遇到的情形，欢迎前往本仓库的 [Issues](https://go.lucas04.top/hust-gp-issues) 页面进行反馈。
 
 ::: flex around center
 <LinkCard
@@ -182,7 +182,7 @@ latexmk sample.tex
 <LinkCard
   icon="ic:round-question-answer"
   title="前往 GitHub Issues 页面反馈"
-  href="https://github.com/Lucas04-nhr/HUST-GP-template/issues" >
+  href="https://go.lucas04.top/hust-gp-issues" >
 </LinkCard>
 :::
 

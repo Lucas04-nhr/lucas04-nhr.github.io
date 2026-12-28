@@ -77,13 +77,13 @@ I'm happy to hear from people working on similar questions, or with ideas for wo
 <LinkCard 
   icon="mdi:facebook"
   title="Facebook"
-  href="https://fb.com/haorannie04" >
+  href="https://fb.com/haoran04" >
 </LinkCard>
 
 <LinkCard 
   icon="mdi:instagram"
   title="Instagram"
-  href="https://instagram.com/lucas04_11" >
+  href="https://instagram.com/lucasn.04" >
 </LinkCard>
  -->
 

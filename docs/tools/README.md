@@ -64,14 +64,14 @@ Sideload apps from AltGallery and my own picks with AltStore, SideStore and simi
 <LinkCard
   title="VERT Image Converter"
   icon="mdi:image-edit-outline"
-  href="https://vert.lucas04.top/">
+  href="https://go.lucas04.top/vert">
 Convert images to different formats.
 </LinkCard>
 
 <LinkCard
   title="Bento PDF Toolbox"
   icon="streamline-plump:convert-pdf-1"
-  href="https://pdf.lucas04.top/">
+  href="https://go.lucas04.top/pdf">
 Convert PDF files to different formats.
 </LinkCard>
 

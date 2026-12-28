@@ -46,7 +46,7 @@ https://static.lucas04.top/altstore.json
 
 | App | Description | Requirements |
 | --- | --- | --- |
-| [GestaltX](https://github.com/Lucas04-nhr/GestaltX) | My unofficial fork of [huamidev/GestaltX](https://github.com/huamidev/GestaltX), a MobileGestalt editor with region-code tweaks, device presets, a field editor and automatic backups. The fork adds a unified Backups tab, a read-only check for unofficial settings, and builds with the App Group entitlements embedded. | Installs on iOS 26.0+; editing MobileGestalt on the device requires iOS / iPadOS 27.x. |
+| [GestaltX](https://go.lucas04.top/gestaltx) | My unofficial fork of [huamidev/GestaltX](https://github.com/huamidev/GestaltX), a MobileGestalt editor with region-code tweaks, device presets, a field editor and automatic backups. The fork adds a unified Backups tab, a read-only check for unofficial settings, and builds with the App Group entitlements embedded. | Installs on iOS 26.0+; editing MobileGestalt on the device requires iOS / iPadOS 27.x. |
 | [WQ Files](https://github.com/kolbicz/WQFiles) | A file browser, app data manager and cache cleaner that reaches other apps' containers through sandbox escapes, without a jailbreak. It can change or delete other apps' data, so back up first. | iOS 15.0+; on iOS 26, and iOS 27 up to 27.3 beta 1, sign it with an App Group for full access. |
 | [LiveContainer](https://github.com/LiveContainer/LiveContainer) | Runs iOS apps without actually installing them. This is the standalone build, without the built-in SideStore. | iOS 15.0+ |
 | [SideStore](https://github.com/SideStore/SideStore) | An untethered alternative app store that re-signs and refreshes apps with your own Apple ID, without AltServer. | iOS 15.0+ |
@@ -64,7 +64,7 @@ https://static.lucas04.top/altstore.json
 Only stable releases are listed, except for GestaltX, which also includes beta builds of my fork for development use. Beta and nightly builds of the other apps, such as Provenance's `alpha` and Ksign's `beta` releases, are left out.
 
 ::: warning GestaltX
-GestaltX changes system capability flags, and the effects depend on the device and OS. It backs up the original values before every write, but use it only on devices you own or are authorized to manage. Report problems with the fork's changes to [Lucas04-nhr/GestaltX](https://github.com/Lucas04-nhr/GestaltX/issues) and all others [upstream](https://github.com/huamidev/GestaltX/issues). When re-signing it, keep its share extension and give the app and the extension the same App Group.
+GestaltX changes system capability flags, and the effects depend on the device and OS. It backs up the original values before every write, but use it only on devices you own or are authorized to manage. Report problems with the fork's changes to [Lucas04-nhr/GestaltX](https://go.lucas04.top/gestaltx-issues) and all others [upstream](https://github.com/huamidev/GestaltX/issues). When re-signing it, keep its share extension and give the app and the extension the same App Group.
 :::
 
 ### From AltGallery {#from-altgallery}

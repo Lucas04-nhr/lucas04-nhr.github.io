@@ -13,7 +13,7 @@ copyright: false
 </picture>
 :::
 
-I'm Lucas (Haoran Nie), an MSc Bioinformatics student at the University of Copenhagen (Københavns Universitet, KU). I'm interested in microbial genomics, microbiome metabolic modelling, and evolutionary bioinformatics.
+I'm Haoran Nie (Lucas), an MSc Bioinformatics student at the University of Copenhagen (Københavns Universitet, KU). I'm interested in microbial genomics, microbiome metabolic modelling, and evolutionary bioinformatics.
 
 This blog is where I keep my course notes, analyses, and notes on the tools I build and use.
 

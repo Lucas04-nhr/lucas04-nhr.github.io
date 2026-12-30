@@ -12,3 +12,5 @@ This section is used to have a better layout of the assignments uploaded in Absa
 ## Table of Contents {#table-of-contents}
 
 - [Assignment 01: Linear Algebra and Differential Calculus](/docs/ku/vip/as01/)
+- [Assignment 02: Filtering and Edge Detection](/docs/ku/vip/as02/)
+- [Assignment 03: Photometric Stereo](/docs/ku/vip/as03/)

@@ -67,6 +67,32 @@
       }
     },
     {
+      "github": "huami1314/WCLab",
+      "assetPattern": "^WCLab_.*\\.ipa$",
+      "maxVersions": 5,
+      "minOSVersion": "16.0",
+      "app": {
+        "name": "WCLab",
+        "bundleIdentifier": "com.huami.wclab",
+        "developerName": "huami1314",
+        "subtitle": "Toggle WeChat's experiment flags on iPhone",
+        "localizedDescription": "Turns WeChat's experimental features on or off by editing its local experiment cache, without injecting into or re-signing WeChat, and without a jailbreak. It can also import and export configurations, edit individual keys, and handle WeChat clones and multiple accounts. It backs up the cache before each write.\n\nRequires iOS 16 or later. It reaches WeChat's data through the hotd0g sandbox escape, which needs iCloud Drive to be usable on the device, or through worse_query, which needs an App Group. Run the sandbox self-check in the app to see whether it works on your device.\n\nQuit WeChat completely before making changes. Editing the cache may cause WeChat to malfunction, so back up your data first.\n\nWith TrollStore, install the .tipa file from the project's GitHub Releases instead.",
+        "iconURL": "https://raw.githubusercontent.com/huami1314/WCLab/main/Sources/Assets.xcassets/AppIcon.appiconset/AppIcon.png",
+        "screenshots": [
+          "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/WCLab/images/1.webp",
+          "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/WCLab/images/2.webp"
+        ],
+        "appPermissions": {
+          "entitlements": [
+            "com.apple.security.application-groups"
+          ],
+          "privacy": {}
+        },
+        "tintColor": "#07C160",
+        "category": "utilities"
+      }
+    },
+    {
       "github": "LiveContainer/LiveContainer",
       "assetPattern": "^LiveContainer\\.ipa$",
       "maxVersions": 5,

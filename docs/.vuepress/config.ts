@@ -103,22 +103,6 @@ export default defineUserConfig({
         href: "https://static.lucas04.top/googlefonts.css",
       },
     ],
-    // Google tag (gtag.js)
-    [
-      "script",
-      {
-        async: true,
-        src: "https://www.googletagmanager.com/gtag/js?id=G-DWLF5JZRCX",
-      },
-    ],
-    [
-      "script",
-      {},
-      `window.dataLayer = window.dataLayer || [];
-      function gtag(){dataLayer.push(arguments);}
-      gtag('js', new Date());
-      gtag('config', 'G-DWLF5JZRCX');`,
-    ],
   ],
 
   bundler: viteBundler(),
